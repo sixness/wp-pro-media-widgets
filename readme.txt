@@ -1,0 +1,137 @@
+=== WP Pro Media Widgets for Elementor ===
+By WP Pro Design. Requires Elementor (free is enough).
+Widgets appear in the Elementor panel under "WP Pro".
+
+Widgets
+- Justified Media Carousel
+- Media Box
+
+--------------------------------------------------------------------------------
+Justified Media Carousel
+--------------------------------------------------------------------------------
+Images and videos at one equal height; each item is as wide as its own aspect ratio.
+
+Content > Items
+- Type: Image | Vimeo video | YouTube video | Video file (MP4)
+- Vimeo URL (unlisted links with a hash work too) / YouTube URL (watch, youtu.be, shorts, embed)
+- Image / poster: the picture, or the cover shown while a video loads (optional for videos)
+- Aspect ratio (optional): empty = the media's own ratio (images and MP4 from the Media Library;
+  Vimeo and YouTube read from the provider and cached 30 days; YouTube Shorts = 9:16). E.g. 9:16 to override.
+- Link (optional)
+
+Content > Layout
+- Item height (desktop / tablet / mobile)
+- Space between items (desktop / tablet / mobile; px, em, rem, vw)
+- Snap items to: left edge / centre
+- Stretch to screen edge: No | Right side | Both sides — the first item stays lined up with the content.
+  (A parent section/container with "Overflow: hidden" will clip it.)
+- Shrink items wider than the carousel (on by default): on narrow screens wide items get shorter instead
+  of being cropped at the sides. Off = every item exactly the same height.
+- Side padding inside the track (when not stretched), Image size
+
+Content > Carousel
+- Infinite loop (on by default): endless — after the last item comes the first again, in both directions,
+  with arrows, dots, dragging, swiping and autoplay. Off = the carousel stops at the first and last item.
+- Autoplay, Seconds per item, Pause on hover. Autoplay also stops while the visitor drags/swipes or uses
+  the keyboard, when the carousel is off-screen or the tab is hidden, and for visitors who ask for
+  reduced motion.
+
+Content > Arrows & dots
+- Arrows on/off; Arrow icon: long arrow (thin / bold), short arrow, chevron (thin / bold), triangle,
+  arrow in a circle, or Custom.
+- Custom: pick any icon from the Elementor icon library, or Upload SVG, for the next arrow. The previous
+  arrow can have its own icon; leave it empty to use the next arrow mirrored.
+  Uploading SVG needs Elementor > Settings > Advanced > Enable Unfiltered File Uploads.
+  One-colour SVGs are recoloured with the arrow colour.
+- Dots on/off
+
+Style > Items
+- Corner radius
+
+Style > Arrows & dots
+- Colour (arrows & dots), Space above arrows & dots, Space between arrows and dots
+- Arrows: Icon size (responsive); Colour — Normal / Hover (empty hover colour = fades a little)
+- Dots: Dot size, Space between dots (responsive); Dot style (outline with the current one filled, or all
+  filled); Colour — Normal / Hover / Current, and size of the current dot
+
+Videos
+- Vimeo: background mode — autoplay, muted, loop, no controls, on every device
+- YouTube: autoplay, muted, loop, no controls (youtube-nocookie.com). YouTube may show its logo/title
+  briefly while starting; Vimeo is cleaner for background-style video.
+- MP4: autoplay muted loop playsinline, paused while off-screen
+- Videos load only when the carousel is near the screen
+
+--------------------------------------------------------------------------------
+Media Box
+--------------------------------------------------------------------------------
+One image or video in a box you size freely — like Elementor's Image / Video widgets, with more control.
+
+Content > Media
+- Type: Image | Video
+- Image from: Media Library | Custom field (the Media Library image is the fallback when the field is empty)
+- Video from: Media Library | URL (YouTube, Vimeo, MP4) | Custom field
+- Cover image (video): Media Library | Custom field; YouTube / Vimeo use their own thumbnail when empty
+- Image size, Alt text (empty = the Media Library alt)
+- Read custom fields from: Current post (the page, a single template, or a loop item) | A specific post ID |
+  Options page (ACF) / site option
+  The field can be plain post meta or an ACF / JetEngine / Meta Box / Pods field: an image or file field
+  (ID, array or URL), a URL or oEmbed field (YouTube / Vimeo / MP4 URL), or a gallery (the first item is used).
+- Elementor Pro dynamic tags also work on the image, video, URL, alt and link controls.
+
+Content > Size (every setting can differ per device / breakpoint)
+- Width and Max width (px, %, vw, em, rem)
+- Aspect ratio: Media's own, 1:1, 4:3, 3:4, 3:2, 2:3, 4:5, 5:4, 16:9, 9:16, 21:9, Custom (e.g. 5/2 or 1.85)
+- Height (px, vh, vw, %, em, rem) — when set, it wins over the ratio
+- Alignment; Fill the box: Cover (crop) | Contain (whole) | Stretch; Focus point (which part stays in view)
+  YouTube / Vimeo are scaled the same way (Cover crops the player, Contain letterboxes it).
+
+Content > Video playback
+- Play: Autoplay (muted, loop) | On mouse over (muted; on touch screens, tap to play) | On click
+- On click: plays In the box or In a lightbox; Start muted, Player controls, Loop
+- On mouse over: "Back to start when the mouse leaves" (MP4)
+- Play icon on/off, icon from the Elementor library or an uploaded SVG
+- Videos load only when needed; autoplaying videos pause while off-screen.
+
+Content > Link / lightbox
+- On click: Nothing | Open a link | Open in a lightbox (not for "On click" videos, which use the click to play)
+- Link from: URL | Custom field (URL, page link or link field) | Current post's page
+- Lightbox shows: this media full size, or another video (URL); lightbox background colour
+- Lightbox closes with Esc, the × button or a click outside; keyboard focus stays inside while it's open.
+
+Style
+- Box: border radius, border, shadow, background (seen with Contain), zoom on hover
+- Play icon: icon size, background shape size and roundness, colours for Normal / Hover
+
+Notes
+- Uploading SVG icons needs Elementor > Settings > Advanced > Enable Unfiltered File Uploads.
+- iPhone/iPad may need a second tap to start a YouTube / Vimeo video with sound (browser rule).
+
+--------------------------------------------------------------------------------
+Moving from "WP Pro – Justified Media Carousel" 1.0.0
+--------------------------------------------------------------------------------
+1. Install and activate WP Pro Media Widgets for Elementor.
+2. Deactivate, then delete, WP Pro – Justified Media Carousel. (While both are active this plugin leaves the
+   widget to the old one and shows a notice.)
+3. Elementor > Tools > Regenerate CSS & Data (the styling class changed from .wpp-jc to .wppmw).
+The widget keeps its internal name (wpp-justified-carousel), so existing pages keep all their settings.
+
+--------------------------------------------------------------------------------
+Adding a widget (developers)
+--------------------------------------------------------------------------------
+- Class in includes/widgets/class-wppmw-{slug}.php, category 'wp-pro', style/script handle 'wppmw-{slug}'
+- CSS in assets/css/{slug}.css, JS in assets/js/{slug}.js
+- Add it to wppmw_widgets() in wp-pro-media-widgets.php
+- Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
+
+Changelog
+1.3.0 – Updates from GitHub Releases ("Update now" on the Plugins page, "Check for updates" link).
+1.2.1 – Justified Media Carousel: infinite loop (endless, no jump back to the start); arrows and dots no
+        longer shift when the mouse is over an arrow.
+1.2.0 – New widget: Media Box (image or video; width / height / ratio per breakpoint; autoplay, hover or
+        click to play; link or lightbox; media and links from custom fields). Shared lightbox.
+1.1.0 – Now "WP Pro Media Widgets for Elementor", a plugin for several widgets (slug wp-pro-media-widgets,
+        prefix wppmw). Justified Media Carousel: YouTube videos; Stretch to screen edge; shrink wide items
+        instead of cropping; autoplay; arrow icon choice incl. icon library and SVG upload; arrow & dot
+        colours for normal / hover / current, sizes and spacing; dot style; more units for item spacing;
+        arrows and dots snap correctly when the track has side padding.
+1.0.0 – First release, as the single-widget plugin "WP Pro – Justified Media Carousel".

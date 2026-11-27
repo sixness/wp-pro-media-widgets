@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.3.0 — 2026-11-27
+- Updates from GitHub Releases: "Update now" appears on the Plugins page, plus a "Check for updates" link under the plugin name.
+
+## 1.2.1 — 2026-11-27
+- Justified Media Carousel: infinite loop — endless in both directions, with arrows, dots, dragging, swiping and autoplay (no jump back to the start).
+- Justified Media Carousel: arrows and dots no longer shift when the mouse is over an arrow.
+
+## 1.2.0 — 2026-11-27
+- New widget: **Media Box** — one image or video in a box sized by width, height or aspect ratio, per breakpoint; autoplay, play on hover or play on click (in the box or a lightbox) with a custom play icon; link or lightbox; image, video, cover and link from custom fields (ACF, JetEngine, Meta Box, Pods, post meta, ACF options).
+- Shared lightbox.
+
+## 1.1.0 — 2026-11-27
+- Now **WP Pro Media Widgets for Elementor**, a plugin for several widgets (slug `wp-pro-media-widgets`), replacing "WP Pro – Justified Media Carousel". Existing carousels keep working.
+- Justified Media Carousel: YouTube videos, Stretch to screen edge, shrink wide items instead of cropping, autoplay, arrow icon choice (built-in, icon library or SVG upload), arrow and dot colours for normal / hover / current, sizes and spacing, dot style.
+
+## 1.0.0 — 2026-11-27
+- First release, as "WP Pro – Justified Media Carousel".

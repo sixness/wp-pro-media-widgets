@@ -1,0 +1,45 @@
+# WP Pro Media Widgets for Elementor
+
+Elementor widgets by **WP Pro Design**. Requires Elementor (free is enough), WordPress 6.0+ and PHP 7.4+.
+
+## Widgets
+
+### Justified Media Carousel
+Images and videos (Vimeo, YouTube, MP4) at one equal height, each item as wide as its own aspect ratio.
+- **Infinite loop**, arrows, dots, mouse drag, swipe, keyboard, autoplay (pauses on hover / off-screen).
+- Videos autoplay muted with no controls on every device, and load only when near the screen.
+- Item height and spacing per device; **stretch to the screen edge** while the first item lines up with your content; wide items shrink on narrow screens instead of being cropped.
+- Arrow icons: built-in styles, the Elementor icon library or your own SVG. Colours for normal / hover / current, sizes and spacing for arrows and dots.
+
+### Media Box
+One image or video in a box you size freely.
+- **Width, height and aspect ratio** (1:1, 4:3, 3:4, 3:2, 2:3, 4:5, 5:4, 16:9, 9:16, 21:9 or custom) **per breakpoint**; cover / contain / stretch and focus point.
+- Video: **autoplay**, **play on mouse over** or **play on click** (in the box or a lightbox), with a custom play icon.
+- **Link** or **lightbox** (the media itself, or another video).
+- **Custom fields**: image, video, cover image and link can come from ACF, JetEngine, Meta Box, Pods, plain post meta or an ACF options page — from the current post (single template or loop item) or a given post ID.
+
+Updates come from GitHub Releases: "Update now" appears on the Plugins page.
+
+## Install
+
+1. Download `wp-pro-media-widgets.zip` from the [latest release](https://github.com/sixness/wp-pro-media-widgets/releases/latest).
+2. WordPress admin → **Plugins → Add New → Upload Plugin** → choose the zip → **Install Now** → **Activate**.
+3. In Elementor, find the widgets in the **WP Pro** category.
+
+Full settings reference: [readme.txt](readme.txt).
+
+## Adding a widget
+
+Class in `includes/widgets/class-wppmw-{slug}.php`, CSS in `assets/css/{slug}.css`, JS in `assets/js/{slug}.js`, then add it to `wppmw_widgets()` in `wp-pro-media-widgets.php`. Shared helpers are in `includes/helpers.php`.
+
+## Releasing a new version
+
+1. In `wp-pro-media-widgets.php` bump **both** the `Version:` header and `WPPMW_VERSION` to the same number (and `Last Updated:`).
+2. Add a `## X.Y.Z — YYYY-MM-DD` section at the top of `CHANGELOG.md`.
+3. Commit to `main` (locally or in GitHub's web editor).
+
+The **Release** workflow then builds `wp-pro-media-widgets.zip`, creates Release `vX.Y.Z` with the changelog notes and attaches the zip. Sites pick it up within ~6 hours, or immediately via **Check for updates** under the plugin name.
+
+## License
+
+GPL-2.0-or-later

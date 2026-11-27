@@ -1,0 +1,52 @@
+/* WP Pro Media Widgets for Elementor — Justified Media Carousel */
+.wppmw{--wppmw-h:560px;--wppmw-gap:30px;--wppmw-radius:0px;--wppmw-color:#4a4038;--wppmw-bl:0px;--wppmw-br:0px;position:relative;width:100%}
+.wppmw__track{display:flex;align-items:center;gap:var(--wppmw-gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;box-sizing:border-box}
+.wppmw__track::-webkit-scrollbar{display:none}
+.wppmw.is-dragging .wppmw__track{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.wppmw[data-align="center"] .wppmw__item{scroll-snap-align:center}
+.wppmw__item{position:relative;flex:0 0 auto;height:var(--wppmw-h);aspect-ratio:var(--wppmw-r,1);width:auto;max-width:100%;scroll-snap-align:start;overflow:hidden;border-radius:var(--wppmw-radius);background:rgba(0,0,0,.06);margin:0}
+
+/* Shrink items wider than the carousel instead of cropping them (track content width = 100cqw) */
+@supports (width:1cqw){
+	.wppmw[data-fit="yes"] .wppmw__track{container-type:inline-size}
+	.wppmw[data-fit="yes"] .wppmw__item{height:min(var(--wppmw-h),calc(100cqw / var(--wppmw-r,1)));max-width:none}
+}
+
+/* Stretch to the screen edge; the JS measures the distance to each edge (--wppmw-bl / --wppmw-br) */
+.wppmw[data-bleed="both"] .wppmw__track{margin-left:calc(-1 * var(--wppmw-bl));padding-left:var(--wppmw-bl);scroll-padding-left:var(--wppmw-bl)}
+.wppmw[data-bleed="both"] .wppmw__track,.wppmw[data-bleed="right"] .wppmw__track{margin-right:calc(-1 * var(--wppmw-br));padding-right:var(--wppmw-br);scroll-padding-right:var(--wppmw-br)}
+
+.wppmw__item>a,.wppmw__media{position:absolute;inset:0;display:block}
+.wppmw__item img,.wppmw__item video,.wppmw__item iframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border:0;display:block;-webkit-user-drag:none;user-select:none}
+.wppmw__item iframe{pointer-events:none;transform:scale(1.02);opacity:0;transition:opacity .5s ease}
+.wppmw__media--youtube iframe{transform:scale(1.04)}
+.wppmw__item iframe.is-ready{opacity:1}
+.wppmw__nav{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:36px;color:var(--wppmw-color)}
+/* reset theme / Elementor kit button styles */
+.wppmw .wppmw__arrow,.wppmw .wppmw__arrow:hover,.wppmw .wppmw__arrow:focus,.wppmw .wppmw__arrow:active,.wppmw .wppmw__dot,.wppmw .wppmw__dot:hover,.wppmw .wppmw__dot:focus,.wppmw .wppmw__dot:active{-webkit-appearance:none;appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;font-size:0!important;line-height:0!important;text-decoration:none!important;cursor:pointer}
+
+/* Arrows: --wppmw-arrow-s = icon size (unset = 34px long arrow / 24px other icons) */
+.wppmw .wppmw__arrow,.wppmw .wppmw__arrow:hover,.wppmw .wppmw__arrow:focus,.wppmw .wppmw__arrow:active{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:44px!important;min-height:44px!important;border-radius:0!important;color:var(--wppmw-arrow,var(--wppmw-color))!important;opacity:1;transition:color .2s,opacity .2s}
+.wppmw .wppmw__arrow:hover{color:var(--wppmw-arrow-h,var(--wppmw-arrow,var(--wppmw-color)))!important;opacity:var(--wppmw-arrow-ho,.6)}
+.wppmw__arrow svg{display:block;width:var(--wppmw-arrow-s,24px);height:auto;max-width:none}
+.wppmw__arrow .wppmw__icon--line{width:var(--wppmw-arrow-s,34px)}
+.wppmw__arrow i{display:block;font-size:var(--wppmw-arrow-s,24px)!important;line-height:1!important;width:auto;height:auto}
+.wppmw__arrow i::before{display:block}
+.wppmw__mirror{display:inline-flex;transform:scaleX(-1)}
+/* one-colour custom SVGs follow the arrow colour */
+.wppmw__arrow svg:not(.wppmw__icon) [fill]:not([fill="none"]),.wppmw__arrow svg:not(.wppmw__icon)[fill]:not([fill="none"]){fill:currentColor}
+.wppmw__arrow svg:not(.wppmw__icon) [stroke]:not([stroke="none"]){stroke:currentColor}
+.wppmw__arrow svg:not(.wppmw__icon):not([fill]) path:not([fill]):not([stroke]){fill:currentColor}
+.wppmw .wppmw__arrow:focus-visible,.wppmw .wppmw__dot:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wppmw .wppmw__arrow[disabled]{opacity:.3;cursor:default}
+
+/* Dots: --wppmw-dot-s size, --wppmw-dot-as current size, --wppmw-dot-gap spacing */
+.wppmw__dots{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--wppmw-dot-gap,12px)}
+.wppmw .wppmw__dot,.wppmw .wppmw__dot:hover,.wppmw .wppmw__dot:focus,.wppmw .wppmw__dot:active{--c:var(--wppmw-dot,var(--wppmw-color));display:block;width:var(--wppmw-dot-s,12px);height:var(--wppmw-dot-s,12px);border:1px solid var(--c)!important;border-radius:50%!important;box-sizing:border-box;opacity:.75;transition:background-color .2s,border-color .2s,opacity .2s,width .2s,height .2s}
+.wppmw[data-dot-style="filled"] .wppmw__dot,.wppmw[data-dot-style="filled"] .wppmw__dot:hover,.wppmw[data-dot-style="filled"] .wppmw__dot:focus{background:var(--c)!important;opacity:.4}
+.wppmw .wppmw__dots .wppmw__dot:hover{--c:var(--wppmw-dot-h,var(--wppmw-dot,var(--wppmw-color)));opacity:1}
+.wppmw .wppmw__dot.is-active,.wppmw .wppmw__dot.is-active:hover,.wppmw .wppmw__dot.is-active:focus{--c:var(--wppmw-dot-a,var(--wppmw-dot,var(--wppmw-color)));background:var(--c)!important;opacity:1;width:var(--wppmw-dot-as,var(--wppmw-dot-s,12px));height:var(--wppmw-dot-as,var(--wppmw-dot-s,12px))}
+.wppmw[data-arrows="no"] .wppmw__arrow,.wppmw[data-dots="no"] .wppmw__dots{display:none}
+.wppmw[data-arrows="no"][data-dots="no"] .wppmw__nav{display:none}
+@media (max-width:767px){.wppmw__nav{gap:16px;margin-top:24px}.wppmw{--wppmw-dot-gap:8px;--wppmw-dot-s:9px}}
+@media (prefers-reduced-motion:reduce){.wppmw__track{scroll-behavior:auto}}

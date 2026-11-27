@@ -1,0 +1,32 @@
+/* WP Pro Media Widgets for Elementor — Media Box
+ * Size comes from CSS variables set by the widget controls (per breakpoint):
+ * --wppmw-box-w width, --wppmw-box-h height, --wppmw-box-r ratio (the media's own --wppmw-box-own by default),
+ * --wppmw-box-fit object-fit, --wppmw-box-pos object-position. */
+.wppmw-box{--wppmw-box-fit:cover;--wppmw-box-pos:center center;position:relative;display:block;box-sizing:border-box;width:var(--wppmw-box-w,100%);max-width:100%;height:var(--wppmw-box-h,auto);aspect-ratio:var(--wppmw-box-r,var(--wppmw-box-own,auto));overflow:hidden;isolation:isolate;color:inherit;text-decoration:none}
+a.wppmw-box,.wppmw-box[role="button"]{cursor:pointer}
+.wppmw-box .wppmw-box__media,.wppmw-box .wppmw-box__poster,.wppmw-box iframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;object-fit:var(--wppmw-box-fit);object-position:var(--wppmw-box-pos);display:block}
+.wppmw-box--natural .wppmw-box__media{position:relative;height:auto}
+.wppmw-box__embed{position:absolute;inset:0;overflow:hidden}
+/* iframes are sized to the video's own ratio and centred; "Cover" crops, "Contain" letterboxes */
+.wppmw-box__embed iframe{opacity:0;transition:opacity .4s ease;pointer-events:none}
+.wppmw-box__embed iframe.is-ready{opacity:1}
+.wppmw-box[data-play="click"].is-playing .wppmw-box__embed iframe{pointer-events:auto}
+.wppmw-box__poster{z-index:1;transition:opacity .4s ease;pointer-events:none}
+.wppmw-box.is-playing .wppmw-box__poster,.wppmw-box.is-loaded[data-play="auto"] .wppmw-box__poster{opacity:0}
+.wppmw-box[data-play="hover"]:not(.is-playing) .wppmw-box__embed iframe{opacity:0!important}
+
+/* play icon: --wppmw-icon-s icon, --wppmw-icon-bs background shape, --wppmw-icon-r roundness */
+.wppmw-box__icon{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .3s ease}
+.wppmw-box__icon-in{display:flex;align-items:center;justify-content:center;width:var(--wppmw-icon-bs,72px);height:var(--wppmw-icon-bs,72px);border-radius:var(--wppmw-icon-r,50%);background:var(--wppmw-icon-bg,rgba(0,0,0,.45));color:var(--wppmw-icon-c,#fff);font-size:var(--wppmw-icon-s,28px);line-height:1;transition:background-color .2s,color .2s,transform .2s}
+.wppmw-box__icon-in svg{width:var(--wppmw-icon-s,28px);height:var(--wppmw-icon-s,28px);fill:currentColor}
+.wppmw-box__icon-in svg [fill]:not([fill="none"]){fill:currentColor}
+.wppmw-box__icon-in svg [stroke]:not([stroke="none"]){stroke:currentColor}
+.wppmw-box__icon-in i{font-size:var(--wppmw-icon-s,28px)}
+.wppmw-box:hover .wppmw-box__icon-in,.wppmw-box:focus-visible .wppmw-box__icon-in{background:var(--wppmw-icon-bg-h,var(--wppmw-icon-bg,rgba(0,0,0,.6)));color:var(--wppmw-icon-c-h,var(--wppmw-icon-c,#fff));transform:scale(1.06)}
+.wppmw-box.is-playing .wppmw-box__icon{opacity:0}
+.wppmw-box:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.wppmw-box--zoom .wppmw-box__media,.wppmw-box--zoom .wppmw-box__poster{transition:transform .6s ease,opacity .4s ease}
+.wppmw-box--zoom:hover .wppmw-box__media,.wppmw-box--zoom:hover .wppmw-box__poster{transform:scale(1.06)}
+.wppmw-box--empty{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:1em;text-align:center;font-size:13px;background:#f1f1f1;color:#777;border:1px dashed #ccc}
+@media (prefers-reduced-motion:reduce){.wppmw-box--zoom:hover .wppmw-box__media,.wppmw-box--zoom:hover .wppmw-box__poster{transform:none}}

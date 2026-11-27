@@ -1,0 +1,108 @@
+<?php
+/**
+ * Plugin Name:       WP Pro Media Widgets for Elementor
+ * Description:       Media widgets for Elementor by WP Pro Design: Justified Media Carousel (images and videos at one height, each as wide as its own ratio) and Media Box (an image or video in a box sized by width, height or aspect ratio per device, with autoplay / hover / click-to-play, link or lightbox, and custom-field sources).
+ * Version:           1.3.0
+ * Last Updated:      2026-11-27
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * Requires Plugins:  elementor
+ * Author:            WP Pro Design
+ * Plugin URI:        https://github.com/sixness/wp-pro-media-widgets
+ * Update URI:        https://github.com/sixness/wp-pro-media-widgets
+ * License:           GPL-2.0-or-later
+ * Text Domain:       wp-pro-media-widgets
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'WPPMW_VERSION', '1.3.0' );
+define( 'WPPMW_GITHUB_REPO', 'sixness/wp-pro-media-widgets' );
+define( 'WPPMW_FILE', __FILE__ );
+define( 'WPPMW_URL', plugin_dir_url( __FILE__ ) );
+define( 'WPPMW_PATH', plugin_dir_path( __FILE__ ) );
+
+require_once WPPMW_PATH . 'includes/helpers.php';
+require_once WPPMW_PATH . 'includes/updater.php';
+
+/**
+ * The widgets in this plugin. To add one: put its class in includes/widgets/, its CSS/JS in assets/css|js/
+ * named after the slug, and add a line here.
+ *
+ * slug => array( class, file, has_css, has_js )
+ */
+function wppmw_widgets() {
+	return array(
+		'justified-carousel' => array( 'WPPMW_Justified_Carousel', 'class-wppmw-justified-carousel.php', true, true ),
+		'media-box'          => array( 'WPPMW_Media_Box', 'class-wppmw-media-box.php', true, true ),
+	);
+}
+
+add_action( 'wp_enqueue_scripts', 'wppmw_register_assets' );
+add_action( 'elementor/frontend/after_register_scripts', 'wppmw_register_assets' );
+add_action( 'elementor/frontend/after_register_styles', 'wppmw_register_assets' );
+
+/**
+ * Registers each widget's own CSS/JS as "wppmw-{slug}"; Elementor loads them only where the widget is used.
+ */
+function wppmw_register_assets() {
+	// Shared by several widgets.
+	if ( ! wp_style_is( 'wppmw-lightbox', 'registered' ) ) {
+		wp_register_style( 'wppmw-lightbox', WPPMW_URL . 'assets/css/lightbox.css', array(), WPPMW_VERSION );
+		wp_register_script( 'wppmw-lightbox', WPPMW_URL . 'assets/js/lightbox.js', array(), WPPMW_VERSION, true );
+	}
+	foreach ( wppmw_widgets() as $slug => $w ) {
+		$handle = 'wppmw-' . $slug;
+		if ( $w[2] && ! wp_style_is( $handle, 'registered' ) ) {
+			wp_register_style( $handle, WPPMW_URL . 'assets/css/' . $slug . '.css', array(), WPPMW_VERSION );
+		}
+		if ( $w[3] && ! wp_script_is( $handle, 'registered' ) ) {
+			wp_register_script( $handle, WPPMW_URL . 'assets/js/' . $slug . '.js', array(), WPPMW_VERSION, true );
+		}
+	}
+}
+
+add_action(
+	'elementor/elements/categories_registered',
+	function ( $manager ) {
+		$manager->add_category(
+			'wp-pro',
+			array(
+				'title' => esc_html__( 'WP Pro', 'wp-pro-media-widgets' ),
+				'icon'  => 'eicon-favorite',
+			)
+		);
+	}
+);
+
+/**
+ * The old single-widget plugin "WP Pro – Justified Media Carousel" registers the same widget name.
+ */
+function wppmw_old_plugin_active() {
+	return defined( 'WPP_JC_VERSION' );
+}
+
+add_action(
+	'elementor/widgets/register',
+	function ( $widgets_manager ) {
+		foreach ( wppmw_widgets() as $slug => $w ) {
+			if ( 'justified-carousel' === $slug && wppmw_old_plugin_active() ) {
+				continue; // Old plugin still active: let it keep the widget until it's deactivated.
+			}
+			require_once WPPMW_PATH . 'includes/widgets/' . $w[1];
+			$widgets_manager->register( new $w[0]() );
+		}
+	}
+);
+
+add_action(
+	'admin_notices',
+	function () {
+		if ( ! wppmw_old_plugin_active() || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'WP Pro Media Widgets for Elementor now includes Justified Media Carousel. Please deactivate the old "WP Pro – Justified Media Carousel" plugin (pages that use it keep working), then go to Elementor → Tools and click Regenerate CSS & Data.', 'wp-pro-media-widgets' ) . '</p></div>';
+	}
+);
