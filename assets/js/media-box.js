@@ -131,6 +131,84 @@
     /* ---------- on click ---------- */
     if (mode === 'click') {
       var target = box.getAttribute('data-click');
+      var again = box.getAttribute('data-again') || 'player'; // reset | pause | player (in the box)
+      var loops = box.getAttribute('data-loop') === 'yes';
+      var playLabel = box.getAttribute('aria-label') || 'Play video';
+      var setLabel = function (t) { box.setAttribute('aria-label', t); };
+
+      // back to how the page loaded: cover image + play icon, video stopped
+      var reset = function () {
+        box.classList.remove('is-playing', 'is-paused', 'is-loaded');
+        if (isEmbed) {
+          var wrap = box.querySelector('.wppmw-box__embed');
+          var f = wrap && wrap.querySelector('iframe');
+          if (f) wrap.removeChild(f); // removing the player stops it completely
+        } else if (video) {
+          video.pause();
+          video.controls = false;
+          try { video.currentTime = 0; } catch (x) {}
+          video.load(); // shows the poster again
+        }
+        setLabel(playLabel);
+      };
+      var pause = function () {
+        box.classList.add('is-paused');
+        if (isEmbed) cmd(box, 'pause'); else if (video) video.pause();
+        setLabel(playLabel);
+      };
+      var resume = function () {
+        box.classList.remove('is-paused');
+        if (isEmbed) cmd(box, 'play'); else if (video) playFile(video);
+        setLabel('Pause video');
+      };
+      var start = function () {
+        box.classList.add('is-playing');
+        box.classList.remove('is-paused');
+        if (again === 'player') {
+          box.removeAttribute('role');
+          box.removeAttribute('tabindex');
+        } else {
+          setLabel(again === 'reset' ? 'Stop video' : 'Pause video');
+        }
+        if (isEmbed) {
+          var f = makeIframe(box);
+          if (f && again === 'player') setTimeout(function () { try { f.focus(); } catch (x) {} }, 400);
+          if (f && again === 'reset' && !loops) listenForEnd(f);
+        } else if (video) {
+          if (again === 'player' && box.getAttribute('data-controls') !== 'no') video.controls = true;
+          video.preload = 'auto';
+          playFile(video);
+        }
+      };
+
+      // when a non-looping video ends, go back to the cover
+      if (video && again === 'reset' && !loops) video.addEventListener('ended', reset);
+      var listenForEnd = function (f) {
+        var type = box.getAttribute('data-video');
+        f.addEventListener('load', function () {
+          try {
+            if (type === 'vimeo') {
+              f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'ended' }), '*');
+              f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'finish' }), '*');
+            } else {
+              f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*');
+            }
+          } catch (x) {}
+        });
+        var onMsg = function (e) {
+          if (!f.parentNode) { window.removeEventListener('message', onMsg); return; }
+          if (e.source !== f.contentWindow) return;
+          var d = e.data;
+          if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+          if (!d) return;
+          var ended = d.event === 'ended' || d.event === 'finish' ||
+            (d.event === 'onStateChange' && d.info === 0) ||
+            (d.event === 'infoDelivery' && d.info && d.info.playerState === 0);
+          if (ended) { window.removeEventListener('message', onMsg); reset(); }
+        };
+        window.addEventListener('message', onMsg);
+      };
+
       var go = function (e) {
         if (target === 'lightbox') {
           if (e) e.preventDefault();
@@ -147,25 +225,17 @@
           return;
         }
         if (box.classList.contains('is-playing')) {
-          // MP4 without controls: click toggles pause / play
+          if (again === 'reset') { if (e) e.preventDefault(); reset(); return; }
+          if (again === 'pause') { if (e) e.preventDefault(); if (box.classList.contains('is-paused')) resume(); else pause(); return; }
+          // player's own controls; an MP4 without controls still toggles pause / play
           if (video && box.getAttribute('data-controls') === 'no') { if (video.paused) playFile(video); else video.pause(); }
           return;
         }
         if (e) e.preventDefault();
-        box.classList.add('is-playing');
-        box.removeAttribute('role');
-        box.removeAttribute('tabindex');
-        if (isEmbed) {
-          var f = makeIframe(box);
-          if (f) setTimeout(function () { try { f.focus(); } catch (x) {} }, 400);
-        } else if (video) {
-          if (box.getAttribute('data-controls') !== 'no') video.controls = true;
-          video.preload = 'auto';
-          playFile(video);
-        }
+        start();
       };
       box.addEventListener('click', function (e) {
-        if (e.target.closest('video[controls]')) return; // let the player handle its own clicks
+        if (again === 'player' && e.target.closest('video[controls]')) return; // let the player handle its own clicks
         go(e);
       });
       box.addEventListener('keydown', function (e) {

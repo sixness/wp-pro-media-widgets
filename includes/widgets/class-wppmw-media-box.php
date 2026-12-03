@@ -440,6 +440,22 @@ class WPPMW_Media_Box extends Widget_Base {
 		);
 
 		$this->add_control(
+			'click_again',
+			array(
+				'label'       => esc_html__( 'Clicking again', 'wp-pro-media-widgets' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'reset',
+				'options'     => array(
+					'reset'  => esc_html__( 'Stops and goes back to the cover', 'wp-pro-media-widgets' ),
+					'pause'  => esc_html__( 'Pauses / resumes', 'wp-pro-media-widgets' ),
+					'player' => esc_html__( 'Uses the player\'s own controls', 'wp-pro-media-widgets' ),
+				),
+				'description' => esc_html__( 'What a click does while the video plays in the box. "Stops" and "Pauses" hide the player\'s controls so the whole box stays clickable.', 'wp-pro-media-widgets' ),
+				'condition'   => array( 'play_mode' => 'click', 'click_target' => 'inline' ),
+			)
+		);
+
+		$this->add_control(
 			'click_muted',
 			array(
 				'label'        => esc_html__( 'Start muted', 'wp-pro-media-widgets' ),
@@ -457,7 +473,19 @@ class WPPMW_Media_Box extends Widget_Base {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'return_value' => 'yes',
-				'condition'    => array( 'play_mode' => 'click' ),
+				'conditions'   => array(
+					'relation' => 'and',
+					'terms'    => array(
+						array( 'name' => 'play_mode', 'value' => 'click' ),
+						array(
+							'relation' => 'or',
+							'terms'    => array(
+								array( 'name' => 'click_target', 'value' => 'lightbox' ),
+								array( 'name' => 'click_again', 'value' => 'player' ),
+							),
+						),
+					),
+				),
 			)
 		);
 
@@ -906,6 +934,12 @@ class WPPMW_Media_Box extends Widget_Base {
 				'controls' => ! isset( $s['click_controls'] ) || 'yes' === $s['click_controls'],
 				'muted'    => ! empty( $s['click_muted'] ) && 'yes' === $s['click_muted'],
 			);
+			// In the box, "stop" / "pause" on the next click need the whole box clickable: no player controls.
+			$again = 'player';
+			if ( 'click' === $play && ( ! isset( $s['click_target'] ) || 'lightbox' !== $s['click_target'] ) ) {
+				$again = isset( $s['click_again'] ) && in_array( $s['click_again'], array( 'pause', 'player' ), true ) ? $s['click_again'] : 'reset';
+			}
+			$box_opts = 'player' === $again ? $opts : array_merge( $opts, array( 'controls' => false ) );
 
 			$attrs['data-play']  = $play;
 			$attrs['data-video'] = $video['type'];
@@ -914,6 +948,10 @@ class WPPMW_Media_Box extends Widget_Base {
 			}
 			if ( 'click' === $play ) {
 				$attrs['data-click'] = isset( $s['click_target'] ) && 'lightbox' === $s['click_target'] ? 'lightbox' : 'inline';
+				if ( 'inline' === $attrs['data-click'] ) {
+					$attrs['data-again'] = $again;
+					$attrs['data-loop']  = $opts['loop'] ? 'yes' : 'no';
+				}
 			}
 
 			$poster_html = $p_url ? sprintf( '<img class="wppmw-box__poster" src="%s" alt="" loading="lazy" decoding="async">', esc_url( $p_url ) ) : '';
@@ -928,11 +966,11 @@ class WPPMW_Media_Box extends Widget_Base {
 					'auto' === $play ? 'metadata' : ( $click ? 'none' : 'metadata' )
 				);
 				if ( $click ) {
-					$attrs['data-controls'] = $opts['controls'] ? 'yes' : 'no';
+					$attrs['data-controls'] = $box_opts['controls'] ? 'yes' : 'no';
 				}
 			} else {
 				$bg    = wppmw_embed_url( $video, 'background' );
-				$on    = wppmw_embed_url( $video, 'play', $opts );
+				$on    = wppmw_embed_url( $video, 'play', $box_opts );
 				$inner = sprintf(
 					'<div class="wppmw-box__embed" data-src="%s" data-ratio="%s" data-title="%s"></div>%s',
 					esc_url( 'click' === $play ? $on : $bg ),

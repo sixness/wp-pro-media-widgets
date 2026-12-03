@@ -10,7 +10,10 @@ a.wppmw-box,.wppmw-box[role="button"]{cursor:pointer}
 /* iframes are sized to the video's own ratio and centred; "Cover" crops, "Contain" letterboxes */
 .wppmw-box__embed iframe{opacity:0;transition:opacity .4s ease;pointer-events:none}
 .wppmw-box__embed iframe.is-ready{opacity:1}
-.wppmw-box[data-play="click"].is-playing .wppmw-box__embed iframe{pointer-events:auto}
+.wppmw-box[data-play="click"]:not([data-again="reset"]):not([data-again="pause"]).is-playing .wppmw-box__embed iframe{pointer-events:auto}
+/* "Clicking again" stops / pauses: the box keeps the clicks; a paused video shows the play icon again */
+.wppmw-box[data-again="reset"],.wppmw-box[data-again="pause"]{cursor:pointer}
+.wppmw-box.is-playing.is-paused .wppmw-box__icon{opacity:1}
 .wppmw-box__poster{z-index:1;transition:opacity .4s ease;pointer-events:none}
 .wppmw-box.is-playing .wppmw-box__poster,.wppmw-box.is-loaded[data-play="auto"] .wppmw-box__poster{opacity:0}
 .wppmw-box[data-play="hover"]:not(.is-playing) .wppmw-box__embed iframe{opacity:0!important}

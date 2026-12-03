@@ -88,6 +88,8 @@ Content > Size (every setting can differ per device / breakpoint)
 Content > Video playback
 - Play: Autoplay (muted, loop) | On mouse over (muted; on touch screens, tap to play) | On click
 - On click: plays In the box or In a lightbox; Start muted, Player controls, Loop
+- Clicking again (in the box): Stops and goes back to the cover (default) | Pauses / resumes | Uses the player's
+  own controls. Stop and pause keep the whole box clickable, so the player's controls are hidden.
 - On mouse over: "Back to start when the mouse leaves" (MP4)
 - Play icon on/off, icon from the Elementor library or an uploaded SVG
 - Videos load only when needed; autoplaying videos pause while off-screen.
@@ -124,6 +126,7 @@ Adding a widget (developers)
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
 Changelog
+1.3.1 – Media Box: "Clicking again" stops (back to the cover) or pauses a video playing in the box.
 1.3.0 – Updates from GitHub Releases ("Update now" on the Plugins page, "Check for updates" link).
 1.2.1 – Justified Media Carousel: infinite loop (endless, no jump back to the start); arrows and dots no
         longer shift when the mouse is over an arrow.

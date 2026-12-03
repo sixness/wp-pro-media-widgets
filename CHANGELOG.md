@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-03
+- Media Box: new **Clicking again** setting for videos that play on click in the box — *Stops and goes back to the cover* (default), *Pauses / resumes*, or *Uses the player's own controls* (the old behaviour). Before, once a YouTube/Vimeo video was playing, the player took every click so the box could not be stopped.
+- Media Box: a non-looping video set to "Stops" returns to the cover when it ends.
+
 ## 1.3.0 — 2026-11-27
 - Updates from GitHub Releases: "Update now" appears on the Plugins page, plus a "Check for updates" link under the plugin name.
 
