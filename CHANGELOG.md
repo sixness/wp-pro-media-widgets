@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0 — 2026-12-10
+- Media Box: new **When there's no video** setting (Content › Media, for videos) — *Show nothing* (default, as before) or *Show the cover image*. Handy when the video comes from a custom field that is empty on some posts: those posts show the cover image (from the Media Library or its own custom field) in the same box, with the same size, ratio, corners and link / lightbox.
+
 ## 1.4.2 — 2026-12-04
 - Interactive Map: new **Image marker blending** (Style › Markers) — Multiply or Darken blends marker pictures that have a white or light background into the map.
 

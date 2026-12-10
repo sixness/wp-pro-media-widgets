@@ -16,6 +16,7 @@ One image or video in a box you size freely.
 - **Width, height and aspect ratio** (1:1, 4:3, 3:4, 3:2, 2:3, 4:5, 5:4, 16:9, 9:16, 21:9 or custom) **per breakpoint**; cover / contain / stretch and focus point.
 - Video: **autoplay**, **play on mouse over** or **play on click** (in the box or a lightbox), with a custom play icon.
 - **Link** or **lightbox** (the media itself, or another video).
+- **No video? Show the cover image** — when the video (e.g. from a custom field) is empty, the box can show the cover image instead of nothing.
 - **Custom fields**: image, video, cover image and link can come from ACF, JetEngine, Meta Box, Pods, plain post meta or an ACF options page — from the current post (single template or loop item) or a given post ID.
 
 Updates come from GitHub Releases: "Update now" appears on the Plugins page.

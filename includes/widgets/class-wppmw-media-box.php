@@ -161,6 +161,21 @@ class WPPMW_Media_Box extends Widget_Base {
 		);
 
 		$this->add_control(
+			'no_video',
+			array(
+				'label'       => esc_html__( 'When there\'s no video', 'wp-pro-media-widgets' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'hide',
+				'options'     => array(
+					'hide'   => esc_html__( 'Show nothing', 'wp-pro-media-widgets' ),
+					'poster' => esc_html__( 'Show the cover image', 'wp-pro-media-widgets' ),
+				),
+				'description' => esc_html__( 'E.g. a custom field that is empty on some posts: those posts show the cover image (from the Media Library or its custom field) in the same box instead.', 'wp-pro-media-widgets' ),
+				'condition'   => array( 'media_type' => 'video' ),
+			)
+		);
+
+		$this->add_control(
 			'image_size',
 			array(
 				'label'     => esc_html__( 'Image size', 'wp-pro-media-widgets' ),
@@ -880,9 +895,23 @@ class WPPMW_Media_Box extends Widget_Base {
 		$lightbox = null; // array( type, src, ratio )
 		$play     = 'auto';
 		$video    = null;
+		$fallback = null; // cover image shown instead of a missing video
+
+		if ( 'video' === $type ) {
+			$video = $this->pick_video( $s );
+			if ( ! $video && isset( $s['no_video'] ) && 'poster' === $s['no_video'] ) {
+				$cover = $this->pick_media( $s, 'poster_source', 'poster_field', 'poster' );
+				if ( $cover['id'] || $cover['url'] ) {
+					$fallback         = $cover;
+					$type             = 'image';
+					$attrs['class'][1] = 'wppmw-box--image';
+					$attrs['class'][]  = 'wppmw-box--fallback';
+				}
+			}
+		}
 
 		if ( 'image' === $type ) {
-			$img = $this->pick_media( $s, 'image_source', 'image_field', 'image' );
+			$img = $fallback ? $fallback : $this->pick_media( $s, 'image_source', 'image_field', 'image' );
 			if ( ! $img['id'] && ! $img['url'] ) {
 				if ( ! self::is_editor() ) {
 					return;
@@ -890,7 +919,7 @@ class WPPMW_Media_Box extends Widget_Base {
 				$img['url'] = \Elementor\Utils::get_placeholder_image_src();
 			}
 			$own = self::attachment_ratio( $img['id'] );
-			$alt = isset( $s['alt'] ) && '' !== trim( (string) $s['alt'] ) ? trim( (string) $s['alt'] ) : null;
+			$alt = ! $fallback && isset( $s['alt'] ) && '' !== trim( (string) $s['alt'] ) ? trim( (string) $s['alt'] ) : null;
 			if ( $img['id'] ) {
 				$a = array( 'class' => 'wppmw-box__media', 'decoding' => 'async' );
 				if ( null !== $alt ) {
@@ -905,11 +934,13 @@ class WPPMW_Media_Box extends Widget_Base {
 			$lightbox = array( 'image', $full ? $full : $img['url'], $own );
 
 		} else {
-			$video = $this->pick_video( $s );
 			$play  = isset( $s['play_mode'] ) && in_array( $s['play_mode'], array( 'hover', 'click' ), true ) ? $s['play_mode'] : 'auto';
 			if ( ! $video ) {
 				if ( self::is_editor() ) {
-					echo '<div class="wppmw-box wppmw-box--empty">' . esc_html__( 'Media Box: add a video (or check the custom field name).', 'wp-pro-media-widgets' ) . '</div>';
+					$msg = isset( $s['no_video'] ) && 'poster' === $s['no_video']
+						? esc_html__( 'Media Box: no video and no cover image here (check the custom field names).', 'wp-pro-media-widgets' )
+						: esc_html__( 'Media Box: add a video (or check the custom field name).', 'wp-pro-media-widgets' );
+					echo '<div class="wppmw-box wppmw-box--empty">' . $msg . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 				}
 				return;
 			}

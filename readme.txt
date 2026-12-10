@@ -72,6 +72,8 @@ Content > Media
 - Image from: Media Library | Custom field (the Media Library image is the fallback when the field is empty)
 - Video from: Media Library | URL (YouTube, Vimeo, MP4) | Custom field
 - Cover image (video): Media Library | Custom field; YouTube / Vimeo use their own thumbnail when empty
+- When there's no video: Show nothing | Show the cover image (e.g. the video field is empty on some posts —
+  those show the cover image in the same box instead)
 - Image size, Alt text (empty = the Media Library alt)
 - Read custom fields from: Current post (the page, a single template, or a loop item) | A specific post ID |
   Options page (ACF) / site option
@@ -145,6 +147,7 @@ Adding a widget (developers)
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
 Changelog
+1.5.0 – Media Box: "When there's no video" — show the cover image instead of nothing.
 1.4.2 – Interactive Map: Image marker blending (Multiply / Darken) for marker pictures with a light background.
 1.4.1 – Interactive Map: markers no longer get the theme's button background, border and padding.
 1.4.0 – New widget: Interactive Map (markers linked to an info card, drag markers in the editor).
