@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.2 — 2026-12-04
+- Interactive Map: new **Image marker blending** (Style › Markers) — Multiply or Darken blends marker pictures that have a white or light background into the map.
+
+## 1.4.1 — 2026-12-04
+- Interactive Map: markers no longer pick up the theme's or Elementor kit's button background, border and padding.
+
+## 1.4.0 — 2026-12-04
+- New widget: **Interactive Map** — markers on a map image linked to an info card: click (or hover) a marker and the card shows that place, with previous / next buttons, a counter, swipe on the card and optional autoplay.
+- Three marker styles: built-in pin with an icon, colours for normal / selected, size, selected size and hover effect (lift, grow, shadow) — or your own marker images.
+- Info card: notched double frame, double frame or plain box; label, name, image, divider image, text and button, each styled.
+- In the Elementor editor, drag a marker to move it; Alt (Option) + click on the map adds a marker there.
+
 ## 1.3.1 — 2026-12-03
 - Media Box: new **Clicking again** setting for videos that play on click in the box — *Stops and goes back to the cover* (default), *Pauses / resumes*, or *Uses the player's own controls* (the old behaviour). Before, once a YouTube/Vimeo video was playing, the player took every click so the box could not be stopped.
 - Media Box: a non-looping video set to "Stops" returns to the cover when it ends.

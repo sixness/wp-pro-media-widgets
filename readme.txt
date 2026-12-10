@@ -5,6 +5,7 @@ Widgets appear in the Elementor panel under "WP Pro".
 Widgets
 - Justified Media Carousel
 - Media Box
+- Interactive Map
 
 --------------------------------------------------------------------------------
 Justified Media Carousel
@@ -118,6 +119,24 @@ Moving from "WP Pro – Justified Media Carousel" 1.0.0
 The widget keeps its internal name (wpp-justified-carousel), so existing pages keep all their settings.
 
 --------------------------------------------------------------------------------
+Interactive Map
+--------------------------------------------------------------------------------
+Markers on a map image, linked to an info card: click (or hover) a marker and the card shows that place.
+
+Content > Map: map image, image size, alt text, note on the map ("Illustrative map, not to scale").
+Content > Markers
+- Each marker: name, small label, marker style (1-3), left/top in %, card image, description, button link and text
+- In the editor preview: drag a marker to move it; Alt (Option) + click on the map adds a marker there
+- Marker shown first, show on click or mouse over, go through places automatically
+- Style 1-3: icon in the built-in pin, or your own marker image (+ image when selected)
+Content > Info card & layout: card right / left / below / none, column width, max width, gap,
+  stack on tablet / mobile, label, name tag, image + ratio, divider image, button text, prev/next, counter.
+Style > Markers: size, size when selected, icon size, hover effect (lift, grow, shadow, none),
+  selected colours on hover, image marker blending (multiply / darken), speed, pin and icon colours per style (normal / selected), note text.
+Style > Info card: frame (notched / double / plain), colours, frame thickness, notch size, padding,
+  alignment, label / name / description / counter typography and colours, image border, button, prev/next.
+
+--------------------------------------------------------------------------------
 Adding a widget (developers)
 --------------------------------------------------------------------------------
 - Class in includes/widgets/class-wppmw-{slug}.php, category 'wp-pro', style/script handle 'wppmw-{slug}'
@@ -126,6 +145,9 @@ Adding a widget (developers)
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
 Changelog
+1.4.2 – Interactive Map: Image marker blending (Multiply / Darken) for marker pictures with a light background.
+1.4.1 – Interactive Map: markers no longer get the theme's button background, border and padding.
+1.4.0 – New widget: Interactive Map (markers linked to an info card, drag markers in the editor).
 1.3.1 – Media Box: "Clicking again" stops (back to the cover) or pauses a video playing in the box.
 1.3.0 – Updates from GitHub Releases ("Update now" on the Plugins page, "Check for updates" link).
 1.2.1 – Justified Media Carousel: infinite loop (endless, no jump back to the start); arrows and dots no

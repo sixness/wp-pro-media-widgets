@@ -1,0 +1,175 @@
+/* WP Pro – Interactive Map */
+.wppmw-map {
+	--wppmw-map-card-w: 29%;
+	--wppmw-map-card-max: 420px;
+	--wppmw-map-gap: 40px;
+	--wppmw-map-img-r: 16/9;
+	--wppmw-pin-s: 32px;
+	--wppmw-pin-as: 44px;
+	--wppmw-pin-is: 44%;
+	--wppmw-pin-t: 300ms;
+	--wppmw-s1-pin: #8A8478; --wppmw-s1-ic: #fff; --wppmw-s1-pin-a: #B8963E; --wppmw-s1-ic-a: #fff;
+	--wppmw-s2-pin: #6E6A63; --wppmw-s2-ic: #fff; --wppmw-s2-pin-a: #B8963E; --wppmw-s2-ic-a: #fff;
+	--wppmw-s3-pin: #8A8478; --wppmw-s3-ic: #fff; --wppmw-s3-pin-a: #B8963E; --wppmw-s3-ic-a: #fff;
+	--wppmw-card-bg: #111;
+	--wppmw-card-outer: #4D4D4D;
+	--wppmw-card-line: #8A7444;
+	--wppmw-card-fw: 8px;
+	--wppmw-notch-w: 30px;
+	--wppmw-notch-d: 14px;
+	--wppmw-btn: #F5F5F5;
+	--wppmw-btn-h: #EBD091;
+	--wppmw-nav-s: 36px;
+	--wppmw-nav: #F5F5F5;
+	--wppmw-nav-h: #EBD091;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) min(var(--wppmw-map-card-w), var(--wppmw-map-card-max));
+	gap: var(--wppmw-map-gap);
+	align-items: center;
+	width: 100%;
+}
+.wppmw-map--card-left { grid-template-columns: min(var(--wppmw-map-card-w), var(--wppmw-map-card-max)) minmax(0, 1fr); }
+.wppmw-map--card-left .wppmw-map__card { order: -1; }
+.wppmw-map--card-below,
+.wppmw-map--card-none { grid-template-columns: minmax(0, 1fr); }
+.wppmw-map--card-below .wppmw-map__card { width: 100%; max-width: var(--wppmw-map-card-max); justify-self: center; }
+
+@media (max-width: 1024px) {
+	.wppmw-map--stack-tablet { grid-template-columns: minmax(0, 1fr); }
+	.wppmw-map--stack-tablet .wppmw-map__card { order: 0; width: 100%; max-width: var(--wppmw-map-card-max); justify-self: center; }
+}
+@media (max-width: 767px) {
+	.wppmw-map--stack-mobile { grid-template-columns: minmax(0, 1fr); }
+	.wppmw-map--stack-mobile .wppmw-map__card { order: 0; width: 100%; max-width: var(--wppmw-map-card-max); justify-self: center; }
+}
+
+/* ---------- Map ---------- */
+.wppmw-map__stage { position: relative; line-height: 0; min-width: 0; -webkit-user-select: none; user-select: none; }
+.wppmw-map__img { display: block; width: 100%; height: auto; max-width: none; border: 0; border-radius: 0; box-shadow: none; pointer-events: none; }
+.wppmw-map__note { position: absolute; right: 4%; bottom: 2%; margin: 0; font-size: 11px; line-height: 1.3; color: #8A8478; pointer-events: none; }
+
+/* ---------- Markers ---------- */
+/* Reset theme / Elementor kit button styles (background, border, padding) on every state. */
+.wppmw-map .wppmw-map__stage .wppmw-map__pin,
+.wppmw-map .wppmw-map__stage .wppmw-map__pin:hover,
+.wppmw-map .wppmw-map__stage .wppmw-map__pin:focus,
+.wppmw-map .wppmw-map__stage .wppmw-map__pin:active {
+	background: none !important; background-color: transparent !important; background-image: none !important;
+	border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+	padding: 0 !important; margin: 0 !important; min-width: 0 !important; min-height: 0 !important;
+	outline-offset: 3px; text-decoration: none !important;
+}
+.wppmw-map .wppmw-map__pin {
+	--pin: var(--wppmw-s1-pin); --ic: var(--wppmw-s1-ic);
+	position: absolute; z-index: 1;
+	width: var(--wppmw-pin-s); height: auto; aspect-ratio: 32/44;
+	margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; min-height: 0;
+	line-height: 0; cursor: pointer; color: var(--pin);
+	transform: translate(-50%, -96%); transform-origin: 50% 100%;
+	transition: width var(--wppmw-pin-t) ease, transform var(--wppmw-pin-t) ease, filter var(--wppmw-pin-t) ease, color var(--wppmw-pin-t) ease;
+	filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
+	-webkit-tap-highlight-color: transparent;
+}
+.wppmw-map .wppmw-map__pin--image { aspect-ratio: auto; }
+.wppmw-map .wppmw-map__pin--s2 { --pin: var(--wppmw-s2-pin); --ic: var(--wppmw-s2-ic); }
+.wppmw-map .wppmw-map__pin--s3 { --pin: var(--wppmw-s3-pin); --ic: var(--wppmw-s3-ic); }
+.wppmw-map .wppmw-map__pin.is-active { width: var(--wppmw-pin-as); z-index: 3; }
+.wppmw-map .wppmw-map__pin--s1.is-active { --pin: var(--wppmw-s1-pin-a); --ic: var(--wppmw-s1-ic-a); }
+.wppmw-map .wppmw-map__pin--s2.is-active { --pin: var(--wppmw-s2-pin-a); --ic: var(--wppmw-s2-ic-a); }
+.wppmw-map .wppmw-map__pin--s3.is-active { --pin: var(--wppmw-s3-pin-a); --ic: var(--wppmw-s3-ic-a); }
+.wppmw-map--hover-color .wppmw-map__pin--s1:hover { --pin: var(--wppmw-s1-pin-a); --ic: var(--wppmw-s1-ic-a); }
+.wppmw-map--hover-color .wppmw-map__pin--s2:hover { --pin: var(--wppmw-s2-pin-a); --ic: var(--wppmw-s2-ic-a); }
+.wppmw-map--hover-color .wppmw-map__pin--s3:hover { --pin: var(--wppmw-s3-pin-a); --ic: var(--wppmw-s3-ic-a); }
+.wppmw-map .wppmw-map__pin:hover,
+.wppmw-map .wppmw-map__pin:focus-visible { z-index: 4; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+.wppmw-map--hover-lift .wppmw-map__pin:hover { transform: translate(-50%, calc(-96% - 4px)); }
+.wppmw-map--hover-grow .wppmw-map__pin:hover { transform: translate(-50%, -96%) scale(1.15); }
+.wppmw-map .wppmw-map__pin:focus { outline: none; }
+.wppmw-map .wppmw-map__pin:focus-visible { outline: 2px solid var(--wppmw-btn-h); outline-offset: 3px; }
+
+/* Image markers with a white / light background: blend them into the map. */
+.wppmw-map--blend-multiply .wppmw-map__stage .wppmw-map__pin--image { mix-blend-mode: multiply; }
+.wppmw-map--blend-darken .wppmw-map__stage .wppmw-map__pin--image { mix-blend-mode: darken; }
+.wppmw-map[class*="wppmw-map--blend-"] .wppmw-map__stage .wppmw-map__pin--image,
+.wppmw-map[class*="wppmw-map--blend-"] .wppmw-map__stage .wppmw-map__pin--image:hover,
+.wppmw-map[class*="wppmw-map--blend-"] .wppmw-map__stage .wppmw-map__pin--image:focus-visible { filter: none; }
+
+.wppmw-map__pin-shape { display: block; width: 100%; height: 100%; fill: var(--pin); transition: fill var(--wppmw-pin-t) ease; }
+.wppmw-map__pin-icon {
+	position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%);
+	width: var(--wppmw-pin-is); display: flex; align-items: center; justify-content: center;
+	color: var(--ic); line-height: 1; font-size: calc(var(--wppmw-pin-s) * .4);
+}
+.wppmw-map__pin.is-active .wppmw-map__pin-icon { font-size: calc(var(--wppmw-pin-as) * .4); }
+.wppmw-map__pin-icon svg { width: 100%; height: auto; fill: currentColor; }
+.wppmw-map__pin-icon i { font-size: inherit; color: inherit; }
+
+.wppmw-map__pin-img { display: block; transition: opacity var(--wppmw-pin-t) ease; }
+.wppmw-map__pin-img img { display: block; width: 100%; height: auto; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.wppmw-map__pin-img--a { position: absolute; inset: 0; opacity: 0; }
+.wppmw-map__pin.has-active-img.is-active .wppmw-map__pin-img--a,
+.wppmw-map--hover-color .wppmw-map__pin.has-active-img:hover .wppmw-map__pin-img--a { opacity: 1; }
+.wppmw-map__pin.has-active-img.is-active .wppmw-map__pin-img:not(.wppmw-map__pin-img--a),
+.wppmw-map--hover-color .wppmw-map__pin.has-active-img:hover .wppmw-map__pin-img:not(.wppmw-map__pin-img--a) { opacity: 0; }
+
+/* ---------- Card ---------- */
+.wppmw-map__card { position: relative; width: 100%; min-width: 0; isolation: isolate; }
+.wppmw-map__frame, .wppmw-map__frame span { position: absolute; inset: 0; display: block; pointer-events: none; }
+.wppmw-map__frame { z-index: -1; }
+.wppmw-map__frame span:nth-child(1) { background: var(--wppmw-card-outer); }
+.wppmw-map__frame span:nth-child(2) { inset: var(--wppmw-card-fw); background: var(--wppmw-card-line); }
+.wppmw-map__frame span:nth-child(3) { inset: calc(var(--wppmw-card-fw) + 1px); background: var(--wppmw-card-bg); }
+.wppmw-map--skin-notched .wppmw-map__frame span {
+	clip-path: polygon(0 0, calc(50% - var(--wppmw-notch-w)) 0, 50% var(--wppmw-notch-d), calc(50% + var(--wppmw-notch-w)) 0, 100% 0, 100% 100%, calc(50% + var(--wppmw-notch-w)) 100%, 50% calc(100% - var(--wppmw-notch-d)), calc(50% - var(--wppmw-notch-w)) 100%, 0 100%);
+}
+.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(1),
+.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(2) { display: none; }
+.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(3) { inset: 0; }
+
+.wppmw-map__card-in { padding: 52px 32px 34px; }
+.wppmw-map__slides { display: grid; }
+.wppmw-map__slide {
+	grid-area: 1 / 1; text-align: center;
+	opacity: 0; visibility: hidden; transform: translateY(6px);
+	transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+}
+.wppmw-map__slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .05s, transform .45s ease .05s, visibility 0s; }
+
+.wppmw-map .wppmw-map__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; line-height: 1.4; color: rgba(245,245,245,.6); }
+.wppmw-map .wppmw-map__title { margin: 0 0 18px; font-family: Forum, serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #C9AE73; }
+.wppmw-map__media { aspect-ratio: var(--wppmw-map-img-r); overflow: hidden; border: 1px solid rgba(158,132,83,.35); line-height: 0; }
+.wppmw-map__media img { width: 100%; height: 100%; object-fit: cover; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
+.wppmw-map__divider { display: block; width: min(170px, 70%); height: auto; margin: 18px auto 0; }
+.wppmw-map .wppmw-map__text { margin: 16px 0 0; font-size: 13px; line-height: 1.7; color: rgba(245,245,245,.85); }
+.wppmw-map .wppmw-map__btn {
+	display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 20px;
+	border: 1px solid var(--wppmw-btn); color: var(--wppmw-btn); background: transparent;
+	font-size: 13px; letter-spacing: .04em; line-height: 1.2; text-decoration: none; transition: color .3s, border-color .3s;
+}
+.wppmw-map .wppmw-map__btn:hover, .wppmw-map .wppmw-map__btn:focus-visible { color: var(--wppmw-btn-h); border-color: var(--wppmw-btn-h); }
+
+.wppmw-map__nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+.wppmw-map .wppmw-map__arrow {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: var(--wppmw-nav-s); height: var(--wppmw-nav-s); min-height: 0; margin: 0; padding: 0;
+	border: 1px solid var(--wppmw-nav) !important; border-radius: 50% !important;
+	background: transparent !important; color: var(--wppmw-nav) !important; box-shadow: none !important;
+	cursor: pointer; transition: color .3s, border-color .3s;
+}
+.wppmw-map .wppmw-map__arrow:hover, .wppmw-map .wppmw-map__arrow:focus-visible { color: var(--wppmw-nav-h) !important; border-color: var(--wppmw-nav-h) !important; }
+.wppmw-map__arrow--next { order: 3; }
+.wppmw-map__count { order: 2; min-width: 4em; text-align: center; font-family: Forum, serif; font-size: 16px; line-height: 1; color: rgba(245,245,245,.75); }
+
+/* ---------- Editor: drag markers ---------- */
+.wppmw-map.is-editing .wppmw-map__pin { cursor: grab; touch-action: none; }
+.wppmw-map.is-editing .wppmw-map__pin.is-dragging { cursor: grabbing; transition: none; z-index: 10; }
+.wppmw-map.is-editing .wppmw-map__stage.is-alt { cursor: crosshair; }
+.wppmw-map__coords {
+	position: absolute; z-index: 20; transform: translate(-50%, 8px);
+	padding: 3px 6px; border-radius: 3px; background: rgba(0,0,0,.8); color: #fff;
+	font: 11px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap; pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wppmw-map__slide, .wppmw-map .wppmw-map__pin { transition: none; }
+}
