@@ -1057,6 +1057,7 @@ class WPPMW_Media_Box extends Widget_Base {
 			$tag                          = 'a';
 			$attrs['href']                = $lightbox[1];
 			$attrs['data-wppmw-lightbox'] = $lightbox[0];
+			$attrs['data-e-disable-page-transition'] = 'true';
 			$attrs['data-lb-ratio']       = $lightbox[2] ? round( $lightbox[2], 5 ) : '';
 			$attrs['aria-label']          = 'image' === $type ? esc_html__( 'Open image', 'wp-pro-media-widgets' ) : esc_html__( 'Open video', 'wp-pro-media-widgets' );
 		}
