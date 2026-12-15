@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — 2026-12-15
+- New widget: **Thumbnail Gallery Carousel** — one large image at a time with a row of thumbnails under it (e.g. a room gallery).
+  - **Slide** or **Fade** transition, transition time, loop, autoplay, drag / swipe and keyboard arrows.
+  - Large image ratio per device (3:2, 4:3, 16:9 … or custom), fill or whole image.
+  - **Arrows**: always, on mouse over, or hidden; built-in icons or your own from the icon library or an **uploaded SVG**; size, button size, distance from the edge, colours and background for normal / hover.
+  - **Thumbnails**: width and ratio per device, spacing, faded until selected (opacity normal / hover), current-thumbnail border; the row follows the current image and gets arrows when it overflows.
+  - **Images from** a gallery, a dynamic tag (e.g. ACF Gallery), or a **custom field** (ACF, Meta Box, JetEngine, Pods, post meta) of the current post — works in pages, single templates and loop items — or of a given post / an options page.
+  - Click the large image to open the lightbox with previous / next.
+- Lightbox: galleries — previous / next buttons, counter, arrow keys and swipe.
+
 ## 1.5.0 — 2026-12-10
 - Media Box: new **When there's no video** setting (Content › Media, for videos) — *Show nothing* (default, as before) or *Show the cover image*. Handy when the video comes from a custom field that is empty on some posts: those posts show the cover image (from the Media Library or its own custom field) in the same box, with the same size, ratio, corners and link / lightbox.
 
