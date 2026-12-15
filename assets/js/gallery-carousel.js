@@ -207,6 +207,7 @@
         if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
         if (!window.WPPMWLightbox) return; // no lightbox script: the link opens the image
         e.preventDefault();
+        e.stopPropagation(); // keep page transitions and other link handlers from following the link
         stopAuto();
         var items = slides.map(function (s) { return { src: s.getAttribute('data-full'), alt: s.getAttribute('data-alt') || '' }; });
         window.WPPMWLightbox.open({
@@ -218,7 +219,7 @@
           opener: a,
           onChange: function (k) { go(k, false); }
         });
-      });
+      }, true); // capture: runs before handlers bound to the link itself
     }
 
     /* ---------- Autoplay ---------- */

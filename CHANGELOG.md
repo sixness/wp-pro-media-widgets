@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1 — 2026-12-15
+- Fix: on sites with Elementor Pro **Page Transitions**, clicking an image in the Thumbnail Gallery Carousel or Media Box opened the image file instead of the lightbox.
+
 ## 1.6.0 — 2026-12-15
 - New widget: **Thumbnail Gallery Carousel** — one large image at a time with a row of thumbnails under it (e.g. a room gallery).
   - **Slide** or **Fade** transition, transition time, loop, autoplay, drag / swipe and keyboard arrows.

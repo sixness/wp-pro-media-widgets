@@ -798,7 +798,7 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 				continue;
 			}
 			if ( $lightbox && $full ) {
-				$tag = '<a class="wppmw-gc__open" href="' . esc_url( $full ) . '" data-elementor-open-lightbox="no" aria-label="' . esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d larger', 'wp-pro-media-widgets' ), $i + 1 ) ) . '">' . $tag . '</a>';
+				$tag = '<a class="wppmw-gc__open" href="' . esc_url( $full ) . '" data-elementor-open-lightbox="no" data-e-disable-page-transition="true" aria-label="' . esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d larger', 'wp-pro-media-widgets' ), $i + 1 ) ) . '">' . $tag . '</a>';
 			}
 			printf(
 				'<div class="wppmw-gc__slide%1$s" role="group" aria-roledescription="slide" aria-label="%2$s" data-full="%3$s" data-alt="%4$s"%5$s>%6$s</div>',

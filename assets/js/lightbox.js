@@ -132,6 +132,7 @@
     var a = e.target.closest && e.target.closest('a[data-wppmw-lightbox]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
+    e.stopPropagation(); // keep page transitions and other link handlers from following the link
     var img = a.querySelector('img');
     open({
       type: a.getAttribute('data-wppmw-lightbox'),
@@ -142,7 +143,7 @@
       label: a.getAttribute('aria-label'),
       opener: a
     });
-  });
+  }, true); // capture: runs before handlers bound to the link itself
 
   window.WPPMWLightbox = { open: open, close: close };
 })();
