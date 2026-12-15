@@ -6,6 +6,7 @@ Widgets
 - Justified Media Carousel
 - Media Box
 - Interactive Map
+- Thumbnail Gallery Carousel
 
 --------------------------------------------------------------------------------
 Justified Media Carousel
@@ -139,6 +140,38 @@ Style > Info card: frame (notched / double / plain), colours, frame thickness, n
   alignment, label / name / description / counter typography and colours, image border, button, prev/next.
 
 --------------------------------------------------------------------------------
+Thumbnail Gallery Carousel
+--------------------------------------------------------------------------------
+One large image at a time with a row of thumbnails under it (e.g. a room gallery).
+
+Content > Images
+- Images from: Gallery (pick images, or a dynamic tag such as an ACF Gallery field) | Custom field
+- Custom field: field name of a gallery (ACF, Meta Box, JetEngine, Pods or post meta; IDs, "12,34,56",
+  image arrays or one image per meta row), read from the current post (page, single template or loop
+  item), a specific post ID, or an ACF options page.
+- Large image size, Thumbnail image size
+- Click on the large image: Open lightbox (previous / next, counter, arrow keys, swipe) | Nothing
+
+Content > Slider
+- Large image ratio per device (3:2, 4:3, 16:9, 21:9, 1:1, 4:5, 3:4, 2:3 or custom), Image fit (fill / whole)
+- Transition: Slide | Fade, Transition time
+- Loop, Autoplay, Seconds per image, Pause on hover. Drag / swipe and keyboard arrows always work.
+
+Content > Arrows
+- Arrows on the large image: Always | On mouse over (always on touch screens) | Hidden
+- Arrow icon: chevron, bold chevron, short arrow, long arrows, triangle, arrow in a circle, or Custom
+  (Elementor icon library or Upload SVG; previous = next mirrored when left empty). Also used in the thumbnail row.
+
+Content > Thumbnails
+- Show thumbnails, width and ratio per device, space between, space above, arrows when the row overflows.
+  The row follows the current image.
+
+Style > Large image: corner radius, background.
+Style > Arrows: icon size, button size, distance from edge, corner radius, icon / background colours (normal, hover).
+Style > Thumbnails: opacity of the other thumbnails (normal / hover), corner radius, current thumbnail
+  border, row arrow size / width / colours.
+
+--------------------------------------------------------------------------------
 Adding a widget (developers)
 --------------------------------------------------------------------------------
 - Class in includes/widgets/class-wppmw-{slug}.php, category 'wp-pro', style/script handle 'wppmw-{slug}'
@@ -147,6 +180,8 @@ Adding a widget (developers)
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
 Changelog
+1.6.0 – New widget: Thumbnail Gallery Carousel (large image + thumbnail row; slide or fade; custom
+        arrows incl. SVG upload; images from a gallery, dynamic tag or custom field). Lightbox: galleries.
 1.5.0 – Media Box: "When there's no video" — show the cover image instead of nothing.
 1.4.2 – Interactive Map: Image marker blending (Multiply / Darken) for marker pictures with a light background.
 1.4.1 – Interactive Map: markers no longer get the theme's button background, border and padding.

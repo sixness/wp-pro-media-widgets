@@ -1,4 +1,6 @@
-/* WP Pro Media Widgets — shared lightbox. window.WPPMWLightbox.open({ type: 'image'|'video'|'iframe', src, ratio, bg, label }) */
+/* WP Pro Media Widgets — shared lightbox.
+ * window.WPPMWLightbox.open({ type: 'image'|'video'|'iframe', src, ratio, bg, label })
+ * Images can be a gallery: gallery: [{ src, alt }], index, onChange(index) — adds previous / next, a counter, arrow keys and swipe. */
 (function () {
   'use strict';
   var current = null;
@@ -17,6 +19,7 @@
   function onKey(e) {
     if (!current) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (current._step && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); current._step(e.key === 'ArrowLeft' ? -1 : 1); return; }
     if (e.key === 'Tab') { // keep focus on the close button / the player
       var f = current.querySelectorAll('button, iframe, video[controls]');
       if (!f.length) return;
@@ -39,11 +42,47 @@
 
     var stage = document.createElement('div');
     stage.className = 'wppmw-lb__stage';
+    var extra = [];
     if (o.type === 'image') {
       var img = document.createElement('img');
       img.src = o.src;
       img.alt = o.alt || '';
       stage.appendChild(img);
+      var g = o.gallery && o.gallery.length > 1 ? o.gallery : null;
+      if (g) {
+        var idx = Math.max(0, Math.min(g.length - 1, o.index || 0));
+        var count = document.createElement('div');
+        count.className = 'wppmw-lb__count';
+        count.setAttribute('aria-live', 'polite');
+        var show = function (k) {
+          idx = (k + g.length) % g.length;
+          img.src = g[idx].src;
+          img.alt = g[idx].alt || '';
+          count.textContent = (idx + 1) + ' / ' + g.length;
+          [idx - 1, idx + 1].forEach(function (p) { var pre = new Image(); pre.src = g[(p + g.length) % g.length].src; });
+          if (typeof o.onChange === 'function') o.onChange(idx);
+        };
+        lb._step = function (d) { show(idx + d); };
+        var mk = function (dir) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'wppmw-lb__nav wppmw-lb__nav--' + dir;
+          b.setAttribute('aria-label', dir === 'prev' ? 'Previous image' : 'Next image');
+          b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
+          b.addEventListener('click', function (e) { e.stopPropagation(); lb._step(dir === 'prev' ? -1 : 1); });
+          return b;
+        };
+        extra.push(mk('prev'), mk('next'), count);
+        var sx = null;
+        stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+        stage.addEventListener('pointerup', function (e) {
+          if (sx === null) return;
+          var d = e.clientX - sx; sx = null;
+          if (Math.abs(d) > 40) { lb._swiped = true; lb._step(d < 0 ? 1 : -1); }
+        });
+        img.draggable = false;
+        show(idx);
+      }
     } else {
       var frame = document.createElement('div');
       frame.className = 'wppmw-lb__frame';
@@ -75,8 +114,12 @@
     btn.addEventListener('click', close);
 
     lb.appendChild(stage);
+    extra.forEach(function (el) { lb.appendChild(el); });
     lb.appendChild(btn);
-    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) close(); });
+    lb.addEventListener('click', function (e) {
+      if (lb._swiped) { lb._swiped = false; return; }
+      if (e.target === lb || e.target === stage) close();
+    });
     document.body.appendChild(lb);
     document.documentElement.classList.add('wppmw-lb-open');
     document.addEventListener('keydown', onKey, true);

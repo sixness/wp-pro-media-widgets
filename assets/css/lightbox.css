@@ -10,3 +10,11 @@
 .wppmw-lb__close svg{width:22px;height:22px}
 .wppmw-lb__close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 html.wppmw-lb-open{overflow:hidden}
+.wppmw-lb .wppmw-lb__nav,.wppmw-lb .wppmw-lb__nav:hover,.wppmw-lb .wppmw-lb__nav:focus{position:fixed;top:50%;width:52px;height:52px;margin:-26px 0 0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none;line-height:0;font-size:0;z-index:2}
+.wppmw-lb .wppmw-lb__nav:hover{background:rgba(255,255,255,.15)}
+.wppmw-lb__nav--prev{left:12px}
+.wppmw-lb__nav--next{right:12px}
+.wppmw-lb__nav svg{width:26px;height:26px}
+.wppmw-lb__nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wppmw-lb__count{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#fff;font:500 14px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.05em;opacity:.85}
+.wppmw-lb__stage img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}

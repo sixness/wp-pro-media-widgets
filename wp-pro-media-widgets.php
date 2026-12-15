@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       WP Pro Media Widgets for Elementor
- * Description:       Media widgets for Elementor by WP Pro Design: Justified Media Carousel (images and videos at one height, each as wide as its own ratio) and Media Box (an image or video in a box sized by width, height or aspect ratio per device, with autoplay / hover / click-to-play, link or lightbox, and custom-field sources).
- * Version:           1.5.0
- * Last Updated:      2026-12-03
+ * Description:       Media widgets for Elementor by WP Pro Design: Justified Media Carousel (images and videos at one height, each as wide as its own ratio), Thumbnail Gallery Carousel (a large image with a thumbnail row, slide or fade) and Media Box (an image or video in a box sized by width, height or aspect ratio per device, with autoplay / hover / click-to-play, link or lightbox, and custom-field sources).
+ * Version:           1.6.0
+ * Last Updated:      2026-12-15
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPPMW_VERSION', '1.5.0' );
+define( 'WPPMW_VERSION', '1.6.0' );
 define( 'WPPMW_GITHUB_REPO', 'sixness/wp-pro-media-widgets' );
 define( 'WPPMW_FILE', __FILE__ );
 define( 'WPPMW_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,7 @@ function wppmw_widgets() {
 		'justified-carousel' => array( 'WPPMW_Justified_Carousel', 'class-wppmw-justified-carousel.php', true, true ),
 		'media-box'          => array( 'WPPMW_Media_Box', 'class-wppmw-media-box.php', true, true ),
 		'interactive-map'    => array( 'WPPMW_Interactive_Map', 'class-wppmw-interactive-map.php', true, true ),
+		'gallery-carousel'   => array( 'WPPMW_Gallery_Carousel', 'class-wppmw-gallery-carousel.php', true, true ),
 	);
 }
 

@@ -19,6 +19,14 @@ One image or video in a box you size freely.
 - **No video? Show the cover image** — when the video (e.g. from a custom field) is empty, the box can show the cover image instead of nothing.
 - **Custom fields**: image, video, cover image and link can come from ACF, JetEngine, Meta Box, Pods, plain post meta or an ACF options page — from the current post (single template or loop item) or a given post ID.
 
+### Thumbnail Gallery Carousel
+One large image at a time with a row of thumbnails under it — e.g. a room gallery.
+- **Slide** or **fade**, loop, autoplay, drag / swipe, keyboard; large image ratio per device.
+- **Arrows**: always / on hover / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, size and position.
+- **Thumbnails**: size and ratio per device, faded until selected, current border; the row scrolls with arrows when it overflows.
+- **Images** from a gallery, a dynamic tag (ACF Gallery) or a **custom field** of the current post (page, single template or loop item), a given post or an options page.
+- Lightbox with previous / next.
+
 Updates come from GitHub Releases: "Update now" appears on the Plugins page.
 
 ## Install

@@ -279,3 +279,106 @@ function wppmw_field_media( $raw ) {
 	}
 	return $out;
 }
+
+/**
+ * A gallery from a custom field: attachment IDs (or URLs) in order.
+ *
+ * Reads ACF / Meta Box / JetEngine / Pods / post-meta galleries: an array of IDs, ACF image arrays or
+ * {id,url} arrays, "12,34,56", one ID per meta row (Meta Box "image_advanced"), or a single image.
+ *
+ * @param string $key     Field name (meta key).
+ * @param string $from    "current", "post" or "option" (see wppmw_field_raw()).
+ * @param int    $post_id For "post".
+ * @return array<int,array{id:int,url:string}>
+ */
+function wppmw_field_gallery( $key, $from = 'current', $post_id = 0 ) {
+	$raw = wppmw_field_raw( $key, $from, $post_id );
+
+	// Meta Box / Pods can store one image per meta row: get_post_meta( single ) only returns the first.
+	if ( 'option' !== $from && ( is_numeric( $raw ) || ( is_string( $raw ) && '' !== $raw && ! preg_match( '/,/', $raw ) ) ) ) {
+		$id = 'post' === $from ? (int) $post_id : (int) get_the_ID();
+		if ( $id ) {
+			$rows = get_post_meta( $id, trim( (string) $key ), false );
+			if ( is_array( $rows ) && count( $rows ) > 1 ) {
+				$raw = $rows;
+			}
+		}
+	}
+
+	if ( is_string( $raw ) ) {
+		$raw = trim( $raw );
+		if ( '' === $raw ) {
+			return array();
+		}
+		$raw = preg_match( '/^\d+(\s*,\s*\d+)*$/', $raw ) ? array_map( 'trim', explode( ',', $raw ) ) : array( $raw );
+	} elseif ( is_numeric( $raw ) ) {
+		$raw = array( $raw );
+	} elseif ( is_array( $raw ) && ( isset( $raw['ID'] ) || isset( $raw['url'] ) ) && ! isset( $raw[0] ) ) {
+		$raw = array( $raw ); // a single ACF image array
+	}
+	if ( ! is_array( $raw ) ) {
+		return array();
+	}
+
+	$out = array();
+	foreach ( $raw as $item ) {
+		$m = wppmw_field_media( $item );
+		if ( $m['id'] || $m['url'] ) {
+			$out[] = $m;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Built-in arrow icons, drawn pointing right (next). Strokes / fills use currentColor.
+ */
+function wppmw_preset_arrow_svg( $style ) {
+	$open = '<svg class="wppmw-ico wppmw-ico--%s" viewBox="%s" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>';
+	switch ( $style ) {
+		case 'line':
+			return sprintf( $open, 'line', '0 0 36 14', '1.2', '<path d="M1 7h33M28 1l6 6-6 6"/>' );
+		case 'line-bold':
+			return sprintf( $open, 'line', '0 0 36 14', '2', '<path d="M1 7h33M28 1l6 6-6 6"/>' );
+		case 'arrow':
+			return sprintf( $open, 'square', '0 0 24 24', '1.6', '<path d="M4 12h16M14 6l6 6-6 6"/>' );
+		case 'chevron-bold':
+			return sprintf( $open, 'square', '0 0 24 24', '2.6', '<path d="M8 3l9 9-9 9"/>' );
+		case 'triangle':
+			return '<svg class="wppmw-ico wppmw-ico--square" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 3.5v17L20 12z"/></svg>';
+		case 'circle':
+			return sprintf( $open, 'square', '0 0 24 24', '1.2', '<circle cx="12" cy="12" r="11"/><path d="M7 12h10M13 8l4 4-4 4"/>' );
+		default: // chevron
+			return sprintf( $open, 'square', '0 0 24 24', '1.6', '<path d="M8 3l9 9-9 9"/>' );
+	}
+}
+
+/**
+ * An Elementor ICONS value (icon library or uploaded SVG) as HTML, or "".
+ */
+function wppmw_icon_html( $icon ) {
+	if ( empty( $icon['value'] ) || ! class_exists( '\Elementor\Icons_Manager' ) ) {
+		return '';
+	}
+	ob_start();
+	\Elementor\Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
+	return trim( (string) ob_get_clean() );
+}
+
+/**
+ * Previous / next arrow contents: a preset, or the custom icons (the previous one falls back to the next, mirrored).
+ *
+ * @return array{0:string,1:string}
+ */
+function wppmw_arrow_pair( $style, $next_icon = array(), $prev_icon = array() ) {
+	$next = '';
+	$prev = '';
+	if ( 'custom' === $style ) {
+		$next = wppmw_icon_html( $next_icon );
+		$prev = wppmw_icon_html( $prev_icon );
+	}
+	if ( '' === $next ) {
+		$next = wppmw_preset_arrow_svg( 'custom' === $style ? 'chevron' : $style );
+	}
+	return array( '' !== $prev ? $prev : '<span class="wppmw-mirror">' . $next . '</span>', $next );
+}
