@@ -180,6 +180,7 @@ Adding a widget (developers)
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
 Changelog
+1.6.2 – Fix: Thumbnail Gallery Carousel no longer overlaps the widget under it on phones (wrapping containers).
 1.6.1 – Fix: with Elementor Pro Page Transitions on, image clicks opened the file instead of the lightbox.
 1.6.0 – New widget: Thumbnail Gallery Carousel (large image + thumbnail row; slide or fade; custom
         arrows incl. SVG upload; images from a gallery, dynamic tag or custom field). Lightbox: galleries.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.2 — 2026-12-17
+- Fix: Thumbnail Gallery Carousel in an Elementor container that wraps on mobile (the default) came out too short, so the heading or text under it overlapped the large image and thumbnails on phones.
+
 ## 1.6.1 — 2026-12-15
 - Fix: on sites with Elementor Pro **Page Transitions**, clicking an image in the Thumbnail Gallery Carousel or Media Box opened the image file instead of the lightbox.
 
