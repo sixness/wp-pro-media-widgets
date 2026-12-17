@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.3 — 2026-12-17
+- Fix: swiping the large image of the Thumbnail Gallery Carousel did nothing on phones and tablets (it snapped back); mouse drag was not affected.
+
 ## 1.6.2 — 2026-12-17
 - Fix: Thumbnail Gallery Carousel in an Elementor container that wraps on mobile (the default) came out too short, so the heading or text under it overlapped the large image and thumbnails on phones.
 
