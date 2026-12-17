@@ -184,6 +184,9 @@
     });
     function endDrag(e) {
       if (!dragging || (e && e.pointerId !== pid)) return;
+      // A touch starts captured by the image under the finger; moving the capture to the viewport fires
+      // lostpointercapture on that image, which bubbles up here. Only the viewport's own loss ends the drag.
+      if (e && e.type === 'lostpointercapture' && e.target !== viewport) return;
       dragging = false;
       root.classList.remove('is-dragging');
       held = false; schedule();
