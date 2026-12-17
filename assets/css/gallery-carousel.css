@@ -1,6 +1,10 @@
 /* WP Pro Media Widgets for Elementor — Thumbnail Gallery Carousel */
 .wppmw-gc{--wppmw-gc-r:3 / 2;--wppmw-gc-fit:cover;--wppmw-gc-bg:rgba(0,0,0,.05);--wppmw-gc-radius:0px;--wppmw-gc-speed:500ms;--wppmw-gc-tw:160px;--wppmw-gc-tr:16 / 9;--wppmw-gc-tgap:14px;--wppmw-gc-tspace:10px;--wppmw-gc-to:.4;--wppmw-gc-toh:.8;--wppmw-gc-tradius:0px;--wppmw-gc-tbw:0px;--wppmw-gc-tbc:transparent;position:relative;width:100%}
 .wppmw-gc *,.wppmw-gc *::before,.wppmw-gc *::after{box-sizing:border-box}
+/* Ask for the full width when the parent measures the widget's natural width (e.g. an Elementor
+   container that wraps on mobile): without this the height is worked out at the thumbnail row's width
+   and the next widget overlaps the gallery. max-width:100% keeps it inside the box at final layout. */
+.wppmw-gc::before{content:"";display:block;width:100vw;max-width:100%;height:0;pointer-events:none}
 
 /* Large image */
 .wppmw-gc__main{position:relative}
