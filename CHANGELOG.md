@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.2 — 2026-12-26
+- New widget: **Timeline Slider** — slides with an image or video on one side and text on the other, moved by a timeline (07:00 — 10:00 — 15:00, or step names).
+  - **Offset**: none, left, right or both sides, with its own size per side and per device; the previous / next slide shows there and can be clicked. Infinite loop keeps the offset filled.
+  - The timeline works like dots: always visible and fixed in place while the slides move.
+  - **Image or video** per slide: YouTube, Vimeo, MP4 URL or the Media Library, with a cover. Videos play by themselves (muted, loop, current slide only) or on click in a lightbox with sound.
+  - **Dynamic tags** on every slide field, so it works in pages, single templates and loop items; a slide whose fields are all empty is left out, and an empty video shows its cover image.
+  - **Arrows**: always, on mouse over or hidden; built-in icons, the icon library or your own SVG for next and previous; size, button size, distance from the edge, corners, and colours for normal / hover.
+  - Image side and width, height, space between slides, corner radius; image above the text on mobile, or on tablet and mobile.
+  - Small heading, title with a mark (diamond, square, dot or your own icon), text and link; colours and typography for each, and for the timeline.
+  - Drag / swipe, keyboard arrows, autoplay.
+
 ## 1.6.3 — 2026-12-17
 - Fix: swiping the large image of the Thumbnail Gallery Carousel did nothing on phones and tablets (it snapped back); mouse drag was not affected.
 

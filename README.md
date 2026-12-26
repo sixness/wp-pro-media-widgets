@@ -27,6 +27,15 @@ One large image at a time with a row of thumbnails under it — e.g. a room gall
 - **Images** from a gallery, a dynamic tag (ACF Gallery) or a **custom field** of the current post (page, single template or loop item), a given post or an options page.
 - Lightbox with previous / next.
 
+### Timeline Slider
+Slides with an image or video and text, moved by a timeline — a day at the hotel, or the steps of a process.
+- **Offset** none / left / right / both, sized per side and per device: the neighbouring slide shows at the edge and can be clicked.
+- **Image or video** (YouTube, Vimeo, MP4, Media Library): plays by itself, muted, on the current slide — or on click in a lightbox.
+- **Dynamic tags** on every slide field; works in pages, single templates and loop items.
+- Timeline labels (times, numbers or step names), infinite loop, autoplay, drag / swipe, keyboard.
+- **Arrows**: always / on hover / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, border, size and position.
+- Image left or right, width and height per device, image above the text on mobile (or tablet too).
+
 Updates come from GitHub Releases: "Update now" appears on the Plugins page.
 
 ## Install

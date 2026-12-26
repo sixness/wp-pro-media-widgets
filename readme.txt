@@ -7,6 +7,7 @@ Widgets
 - Media Box
 - Interactive Map
 - Thumbnail Gallery Carousel
+- Timeline Slider
 
 --------------------------------------------------------------------------------
 Justified Media Carousel
@@ -179,7 +180,41 @@ Adding a widget (developers)
 - Add it to wppmw_widgets() in wp-pro-media-widgets.php
 - Shared helpers (Vimeo/YouTube parsing, oEmbed size cache, ratio parsing) are in includes/helpers.php
 
+--------------------------------------------------------------------------------
+Timeline Slider
+--------------------------------------------------------------------------------
+Slides with an image or video on one side and text on the other, moved by a timeline.
+
+Content > Slides (every field takes dynamic tags: pages, single templates and loop items)
+- Timeline label (a time, a number or a step name; empty = the slide's number)
+- Type: Image | Video. Video from: URL (YouTube, Vimeo, MP4) | Media Library
+- Image / video cover: for a video, shown until it plays, and instead of it when there is no video;
+  YouTube / Vimeo use their own thumbnail when empty. Focus point.
+- Small heading, Title, Text, Link text, Link. A slide with all fields empty is left out.
+- Videos play: By themselves (muted, loop; only the current slide, only on screen) | On click, in a lightbox
+  with sound
+- Image size, Title HTML tag, Name for screen readers
+
+Content > Layout
+- Offset: None | Left | Right | Both — where the previous / next slide shows; click it to go there
+- Offset size, left / right (desktop / tablet / mobile; px, %, vw). 0 = no offset on that device.
+- Space between slides, Image side, Image width, Height, Image above the text on (mobile / tablet and mobile /
+  never), Text position
+
+Content > Timeline & arrows
+- Timeline on/off
+- Arrows: Always | On mouse over | Hidden; Arrow icon (built-in or Custom: next and previous from the icon
+  library or an uploaded SVG)
+- Loop (infinite), Transition time, Autoplay, Seconds per slide, Pause on hover
+
+Style
+- Slide (background, padding, corners), Text (small heading, title, text, link, mark before the title),
+  Timeline (label, current, line, typography, distance from the bottom)
+- Arrows: icon size, button size, distance from the edge, corners; Normal / Hover: icon, background, border
+- Play button (videos in a lightbox): size, colours
+
 Changelog
+1.7.2 – New widget: Timeline Slider (image or video and text, moved by a timeline; offset left / right / both; dynamic tags).
 1.6.3 – Fix: Thumbnail Gallery Carousel swipe works on touch screens again.
 1.6.2 – Fix: Thumbnail Gallery Carousel no longer overlaps the widget under it on phones (wrapping containers).
 1.6.1 – Fix: with Elementor Pro Page Transitions on, image clicks opened the file instead of the lightbox.
