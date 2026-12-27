@@ -18,3 +18,9 @@ html.wppmw-lb-open{overflow:hidden}
 .wppmw-lb__nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wppmw-lb__count{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);color:#fff;font:500 14px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.05em;opacity:.85}
 .wppmw-lb__stage img{touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.wppmw-lb{touch-action:pan-y pinch-zoom}
+.wppmw-lb__cap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);width:max-content;max-width:min(88vw,60ch);color:#fff;font:400 17px/1.4 system-ui,-apple-system,sans-serif;text-align:center;text-wrap:balance}
+.wppmw-lb__cap:empty{display:none}
+.wppmw-lb.has-caption .wppmw-lb__stage{margin-bottom:56px}
+.wppmw-lb.has-caption .wppmw-lb__stage img{max-height:calc(100vh - 2 * clamp(12px,4vw,56px) - 72px)}
+.wppmw-lb.has-caption .wppmw-lb__frame{width:min(calc(100vw - 2 * clamp(12px,4vw,56px)),calc((100vh - 2 * clamp(12px,4vw,56px) - 72px) * var(--wppmw-lb-r,1.7778)))}

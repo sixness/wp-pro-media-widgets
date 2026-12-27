@@ -1,6 +1,7 @@
 /* WP Pro Media Widgets — shared lightbox.
  * window.WPPMWLightbox.open({ type: 'image'|'video'|'iframe', src, ratio, bg, label })
- * Images can be a gallery: gallery: [{ src, alt }], index, onChange(index) — adds previous / next, a counter, arrow keys and swipe. */
+ * A gallery: gallery: [{ src, alt }] for photos, or [{ type, src, alt, ratio, caption, label }] for photos and videos together,
+ * plus index and onChange(index) — adds previous / next, a counter, captions, arrow keys and swipe. */
 (function () {
   'use strict';
   var current = null;
@@ -42,69 +43,87 @@
 
     var stage = document.createElement('div');
     stage.className = 'wppmw-lb__stage';
-    var extra = [];
-    if (o.type === 'image') {
-      var img = document.createElement('img');
-      img.src = o.src;
-      img.alt = o.alt || '';
-      stage.appendChild(img);
-      var g = o.gallery && o.gallery.length > 1 ? o.gallery : null;
-      if (g) {
-        var idx = Math.max(0, Math.min(g.length - 1, o.index || 0));
-        var count = document.createElement('div');
-        count.className = 'wppmw-lb__count';
-        count.setAttribute('aria-live', 'polite');
-        var show = function (k) {
-          idx = (k + g.length) % g.length;
-          img.src = g[idx].src;
-          img.alt = g[idx].alt || '';
-          count.textContent = (idx + 1) + ' / ' + g.length;
-          [idx - 1, idx + 1].forEach(function (p) { var pre = new Image(); pre.src = g[(p + g.length) % g.length].src; });
-          if (typeof o.onChange === 'function') o.onChange(idx);
-        };
-        lb._step = function (d) { show(idx + d); };
-        var mk = function (dir) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'wppmw-lb__nav wppmw-lb__nav--' + dir;
-          b.setAttribute('aria-label', dir === 'prev' ? 'Previous image' : 'Next image');
-          b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
-          b.addEventListener('click', function (e) { e.stopPropagation(); lb._step(dir === 'prev' ? -1 : 1); });
-          return b;
-        };
-        extra.push(mk('prev'), mk('next'), count);
-        var sx = null;
-        stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
-        stage.addEventListener('pointerup', function (e) {
-          if (sx === null) return;
-          var d = e.clientX - sx; sx = null;
-          if (Math.abs(d) > 40) { lb._swiped = true; lb._step(d < 0 ? 1 : -1); }
-        });
-        img.draggable = false;
-        show(idx);
-      }
-    } else {
-      var frame = document.createElement('div');
-      frame.className = 'wppmw-lb__frame';
-      var r = parseFloat(o.ratio);
-      if (r > 0) frame.style.setProperty('--wppmw-lb-r', String(r));
-      var m;
-      if (o.type === 'video') {
-        m = document.createElement('video');
-        m.src = o.src;
-        m.controls = true;
-        m.autoplay = true;
-        m.playsInline = true;
+    var extra = [], cap = null;
+
+    function fill(it) { // one photo, video file or player in the stage
+      if (it.type === 'image') {
+        var img = stage.firstChild && stage.firstChild.tagName === 'IMG' ? stage.firstChild : null;
+        if (!img) {
+          stage.textContent = '';
+          img = document.createElement('img');
+          img.draggable = false;
+          stage.appendChild(img);
+        }
+        img.src = it.src;
+        img.alt = it.alt || '';
       } else {
-        m = document.createElement('iframe');
-        m.src = o.src;
-        m.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
-        m.setAttribute('allowfullscreen', '');
-        m.title = o.label || 'Video';
+        stage.textContent = ''; // also stops the video before
+        var frame = document.createElement('div');
+        frame.className = 'wppmw-lb__frame';
+        var r = parseFloat(it.ratio), m;
+        if (r > 0) frame.style.setProperty('--wppmw-lb-r', String(r));
+        if (it.type === 'video') {
+          m = document.createElement('video');
+          m.src = it.src;
+          m.controls = true;
+          m.autoplay = true;
+          m.playsInline = true;
+        } else {
+          m = document.createElement('iframe');
+          m.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+          m.setAttribute('allowfullscreen', '');
+          m.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
+          m.title = it.label || 'Video';
+          m.src = it.src;
+        }
+        frame.appendChild(m);
+        stage.appendChild(frame);
       }
-      frame.appendChild(m);
-      stage.appendChild(frame);
+      if (cap) cap.textContent = it.caption || '';
+      lb.classList.toggle('has-caption', !!(cap && it.caption));
     }
+
+    var g = o.gallery && o.gallery.length ? o.gallery : null;
+    if (g ? g.some(function (x) { return x.caption; }) : o.caption) {
+      cap = document.createElement('div');
+      cap.className = 'wppmw-lb__cap';
+      cap.setAttribute('aria-live', 'polite');
+      extra.push(cap);
+    }
+    if (g && g.length > 1) {
+      var idx = Math.max(0, Math.min(g.length - 1, o.index || 0));
+      var count = document.createElement('div');
+      count.className = 'wppmw-lb__count';
+      count.setAttribute('aria-live', 'polite');
+      var item = function (k) { var x = g[(k + g.length) % g.length]; return x.type ? x : { type: 'image', src: x.src, alt: x.alt, caption: x.caption }; };
+      var show = function (k) {
+        idx = (k + g.length) % g.length;
+        fill(item(idx));
+        count.textContent = (idx + 1) + ' / ' + g.length;
+        [idx - 1, idx + 1].forEach(function (p) { var n = item(p); if (n.type === 'image') { var pre = new Image(); pre.src = n.src; } });
+        if (typeof o.onChange === 'function') o.onChange(idx);
+      };
+      lb._step = function (d) { show(idx + d); };
+      var mk = function (dir) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wppmw-lb__nav wppmw-lb__nav--' + dir;
+        b.setAttribute('aria-label', dir === 'prev' ? 'Previous' : 'Next');
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
+        b.addEventListener('click', function (e) { e.stopPropagation(); lb._step(dir === 'prev' ? -1 : 1); });
+        return b;
+      };
+      extra.push(mk('prev'), mk('next'), count);
+      var sx = null;
+      lb.addEventListener('pointerdown', function (e) { sx = e.isPrimary ? e.clientX : null; lb._swiped = false; });
+      lb.addEventListener('pointercancel', function () { sx = null; });
+      lb.addEventListener('pointerup', function (e) {
+        if (sx === null) return;
+        var d = e.clientX - sx; sx = null;
+        if (Math.abs(d) > 40) { lb._swiped = true; lb._step(d < 0 ? 1 : -1); }
+      });
+      show(idx);
+    } else fill({ type: o.type, src: o.src, alt: o.alt, ratio: o.ratio, label: o.label, caption: o.caption || (g && g[0].caption) });
 
     var btn = document.createElement('button');
     btn.type = 'button';

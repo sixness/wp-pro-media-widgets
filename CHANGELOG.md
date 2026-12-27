@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — 2026-12-27
+- New widget: **Masonry Gallery** — photos at their own ratio with YouTube, Vimeo or MP4 videos between them, in the order you set. Rows of one or many photos, full-width rows, captions (under, on mouse over, or only in the lightbox) and filter buttons made from the names you type. Columns end on one line. Videos show a cover; the player loads only when a visitor presses play.
+- Lightbox: photos and videos can be in one set, with captions, arrow keys and swipe. YouTube videos no longer risk "Error 153" on sites with a strict referrer policy.
+
 ## 1.8.0 — 2026-12-27
 - Thumbnail Gallery Carousel: new **Float: follow the mouse** arrows (Content › Arrows) — the arrow takes the place of the mouse pointer over the large image; click the left half for the previous image, the right half for the next. Works with every arrow icon, colour and size. Touch screens show normal arrows at the edges.
 - Thumbnail Gallery Carousel: new **Height** per device (Content › Slider), used instead of the ratio — 100 vh makes a full-screen hero carousel.
