@@ -155,11 +155,14 @@ Content > Images
 
 Content > Slider
 - Large image ratio per device (3:2, 4:3, 16:9, 21:9, 1:1, 4:5, 3:4, 2:3 or custom), Image fit (fill / whole)
+- Height per device, instead of the ratio (vh, px); 100 vh = full-screen hero
 - Transition: Slide | Fade, Transition time
 - Loop, Autoplay, Seconds per image, Pause on hover. Drag / swipe and keyboard arrows always work.
 
 Content > Arrows
-- Arrows on the large image: Always | On mouse over (always on touch screens) | Hidden
+- Arrows on the large image: Always | On mouse over (always on touch screens) | Float | Hidden
+- Float: the arrow follows the mouse; click the left half = previous, right half = next. With a mouse the
+  lightbox does not open in this mode. Touch screens show normal arrows at the edges.
 - Arrow icon: chevron, bold chevron, short arrow, long arrows, triangle, arrow in a circle, or Custom
   (Elementor icon library or Upload SVG; previous = next mirrored when left empty). Also used in the thumbnail row.
 

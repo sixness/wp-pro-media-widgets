@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 — 2026-12-27
+- Thumbnail Gallery Carousel: new **Float: follow the mouse** arrows (Content › Arrows) — the arrow takes the place of the mouse pointer over the large image; click the left half for the previous image, the right half for the next. Works with every arrow icon, colour and size. Touch screens show normal arrows at the edges.
+- Thumbnail Gallery Carousel: new **Height** per device (Content › Slider), used instead of the ratio — 100 vh makes a full-screen hero carousel.
+
 ## 1.7.2 — 2026-12-26
 - New widget: **Timeline Slider** — slides with an image or video on one side and text on the other, moved by a timeline (07:00 — 10:00 — 15:00, or step names).
   - **Offset**: none, left, right or both sides, with its own size per side and per device; the previous / next slide shows there and can be clicked. Infinite loop keeps the offset filled.

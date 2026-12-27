@@ -22,7 +22,7 @@ One image or video in a box you size freely.
 ### Thumbnail Gallery Carousel
 One large image at a time with a row of thumbnails under it — e.g. a room gallery.
 - **Slide** or **fade**, loop, autoplay, drag / swipe, keyboard; large image ratio per device.
-- **Arrows**: always / on hover / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, size and position.
+- **Arrows**: always / on hover / **float (follows the mouse)** / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, size and position.
 - **Thumbnails**: size and ratio per device, faded until selected, current border; the row scrolls with arrows when it overflows.
 - **Images** from a gallery, a dynamic tag (ACF Gallery) or a **custom field** of the current post (page, single template or loop item), a given post or an options page.
 - Lightbox with previous / next.
