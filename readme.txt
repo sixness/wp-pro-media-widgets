@@ -8,6 +8,7 @@ Widgets
 - Interactive Map
 - Thumbnail Gallery Carousel
 - Timeline Slider
+- Masonry Gallery
 
 --------------------------------------------------------------------------------
 Justified Media Carousel
@@ -216,7 +217,19 @@ Style
 - Arrows: icon size, button size, distance from the edge, corners; Normal / Hover: icon, background, border
 - Play button (videos in a lightbox): size, colours
 
+Masonry Gallery
+
+Content
+- Rows: Photos (one or many) or Video (YouTube, Shorts, Vimeo, MP4; own cover or automatic), Width (one column / full row), Caption, Filter names
+- Click: everything in the lightbox, or videos play in place
+- Filter buttons, text for "all", order; Columns and space per device; Even edges; Fade in on scroll; Captions
+
+Style
+- Pictures (corners, loading colour, play button, lightbox background), Captions, Filter buttons
+
 Changelog
+1.9.0 – New widget: Masonry Gallery (photos with YouTube / Vimeo videos between them, filters, shared lightbox with captions).
+1.8.0 – Thumbnail Gallery Carousel: floating arrows that follow the mouse, and Height per device.
 1.7.2 – New widget: Timeline Slider (image or video and text, moved by a timeline; offset left / right / both; dynamic tags).
 1.6.3 – Fix: Thumbnail Gallery Carousel swipe works on touch screens again.
 1.6.2 – Fix: Thumbnail Gallery Carousel no longer overlaps the widget under it on phones (wrapping containers).

@@ -27,6 +27,9 @@ One large image at a time with a row of thumbnails under it — e.g. a room gall
 - **Images** from a gallery, a dynamic tag (ACF Gallery) or a **custom field** of the current post (page, single template or loop item), a given post or an options page.
 - Lightbox with previous / next.
 
+### Masonry Gallery
+Photos at their own ratio with YouTube, Vimeo or MP4 videos between them: filter buttons, full-width rows, captions, and one lightbox for photos and videos. Players load only when a visitor presses play.
+
 ### Timeline Slider
 Slides with an image or video and text, moved by a timeline — a day at the hotel, or the steps of a process.
 - **Offset** none / left / right / both, sized per side and per device: the neighbouring slide shows at the edge and can be clicked.
