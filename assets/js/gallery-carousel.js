@@ -152,6 +152,22 @@
     /* ---------- Arrows & keyboard ---------- */
     if (prevBtn) prevBtn.addEventListener('click', function () { stopAuto(); go(current - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { stopAuto(); go(current + 1); });
+    // Float: the icon goes where the mouse is
+    if (root.getAttribute('data-arrows') === 'float') {
+      var main = root.querySelector('.wppmw-gc__main');
+      main.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        [prevBtn, nextBtn].forEach(function (b) {
+          if (!b) return;
+          var r = b.getBoundingClientRect();
+          b.style.setProperty('--fx', (e.clientX - r.left) + 'px');
+          b.style.setProperty('--fy', (e.clientY - r.top) + 'px');
+        });
+      }, { passive: true });
+      [prevBtn, nextBtn].forEach(function (b) { // reached with the keyboard: back to the middle
+        if (b) b.addEventListener('keydown', function () { b.style.removeProperty('--fx'); b.style.removeProperty('--fy'); });
+      });
+    }
     viewport.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); go(current - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); go(current + 1); }

@@ -196,6 +196,22 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 			)
 		);
 
+		$this->add_responsive_control(
+			'height',
+			array(
+				'label'       => esc_html__( 'Height (instead of the ratio)', 'wp-pro-media-widgets' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'vh', 'px', 'custom' ),
+				'range'       => array(
+					'vh' => array( 'min' => 20, 'max' => 100 ),
+					'px' => array( 'min' => 200, 'max' => 1200 ),
+				),
+				'default'     => array( 'unit' => 'vh', 'size' => '' ),
+				'description' => esc_html__( 'Leave empty to use the ratio. 100 vh fills the screen, e.g. for a page hero.', 'wp-pro-media-widgets' ),
+				'selectors'   => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-h: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+
 		$this->add_control(
 			'fit',
 			array(
@@ -297,8 +313,19 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 				'options' => array(
 					'always' => esc_html__( 'Always', 'wp-pro-media-widgets' ),
 					'hover'  => esc_html__( 'On mouse over (always on touch screens)', 'wp-pro-media-widgets' ),
+					'float'  => esc_html__( 'Float: follow the mouse', 'wp-pro-media-widgets' ),
 					'none'   => esc_html__( 'Hidden', 'wp-pro-media-widgets' ),
 				),
+			)
+		);
+
+		$this->add_control(
+			'arrows_float_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'The arrow takes the place of the mouse pointer over the large image: click the left half for the previous image, the right half for the next. The click changes the image, so with a mouse the lightbox does not open. Touch screens show normal arrows at the edges.', 'wp-pro-media-widgets' ),
+				'content_classes' => 'elementor-descriptor',
+				'condition'       => array( 'arrows' => 'float' ),
 			)
 		);
 
@@ -749,7 +776,7 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 		$tsize    = ! empty( $s['thumb_size'] ) ? $s['thumb_size'] : 'medium';
 		$lightbox = ! isset( $s['on_click'] ) || 'none' !== $s['on_click'];
 		$effect   = isset( $s['effect'] ) && 'fade' === $s['effect'] ? 'fade' : 'slide';
-		$arrows   = isset( $s['arrows'] ) && in_array( $s['arrows'], array( 'always', 'hover', 'none' ), true ) ? $s['arrows'] : 'hover';
+		$arrows   = isset( $s['arrows'] ) && in_array( $s['arrows'], array( 'always', 'hover', 'float', 'none' ), true ) ? $s['arrows'] : 'hover';
 		$thumbs   = ( ! isset( $s['thumbs'] ) || 'yes' === $s['thumbs'] ) && $n > 1;
 		$speed    = isset( $s['speed'] ) && is_numeric( $s['speed'] ) ? max( 0, min( 3000, (int) $s['speed'] ) ) : 500;
 		$delay    = isset( $s['autoplay_delay'] ) && is_numeric( $s['autoplay_delay'] ) ? max( 1, min( 60, (float) $s['autoplay_delay'] ) ) : 5;
@@ -813,8 +840,12 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 		echo '</div></div>';
 
 		if ( 'none' !== $arrows && $n > 1 ) {
-			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--prev" aria-label="' . esc_attr__( 'Previous image', 'wp-pro-media-widgets' ) . '">' . $prev_icon . '</button>'; // phpcs:ignore
-			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--next" aria-label="' . esc_attr__( 'Next image', 'wp-pro-media-widgets' ) . '">' . $next_icon . '</button>'; // phpcs:ignore
+			if ( 'float' === $arrows ) {
+				$prev_float = '<span class="wppmw-gc__float">' . $prev_icon . '</span>';
+				$next_float = '<span class="wppmw-gc__float">' . $next_icon . '</span>';
+			}
+			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--prev" aria-label="' . esc_attr__( 'Previous image', 'wp-pro-media-widgets' ) . '">' . ( isset( $prev_float ) ? $prev_float : $prev_icon ) . '</button>'; // phpcs:ignore
+			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--next" aria-label="' . esc_attr__( 'Next image', 'wp-pro-media-widgets' ) . '">' . ( isset( $next_float ) ? $next_float : $next_icon ) . '</button>'; // phpcs:ignore
 		}
 		echo '</div>';
 
