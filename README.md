@@ -39,6 +39,13 @@ Slides with an image or video and text, moved by a timeline — a day at the hot
 - **Arrows**: always / on hover / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, border, size and position.
 - Image left or right, width and height per device, image above the text on mobile (or tablet too).
 
+### Animated Menu
+A menu button that opens your WordPress menu with an animation — fullscreen overlay, circle expanding from the button, side drawer, bottom sheet, drop-down, curtain or blur zoom.
+- The hamburger lines morph into an **X**, an X with a spin, an **arrow** or one line; optional "Menu" / "Close" text.
+- Items come in one by one (from below, side, fade or rising from a mask); hover line, move or fade-others.
+- Sub-menus as an accordion, text and a button under the menu.
+- Works in sticky headers, locks page scroll, Esc / focus trap / ARIA, "Keep open in the editor".
+
 Updates come from GitHub Releases: "Update now" appears on the Plugins page.
 
 ## Install

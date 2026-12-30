@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 — 2026-12-30
+- New widget: **Animated Menu** — a menu button that opens a WordPress menu (Appearance › Menus) with an animation.
+  - **Opens as**: fullscreen overlay, circle expanding from the button, side drawer (right or left), bottom sheet (drag down to close on phones), drop-down from the top, curtain (two halves meet) or blur zoom (glass).
+  - **Menu button**: the lines turn into an X, an X with a spin, an arrow or one line; 3 lines, 2 lines or 3 with a shorter middle; optional text ("Menu" / "Close") before or after the lines.
+  - Menu items come in one by one (from below, from the side, fade, or text rising from a mask) with your own speed and delay; hover effects: line under the text, small move, or the other items fade.
+  - Sub-menus open under their parent; text and a button (e.g. phone and "Book now") under the menu.
+  - Works inside sticky headers; the page stays still while the menu is open; Esc, keyboard and screen readers supported; "Keep open in the editor" for styling.
+
 ## 1.9.0 — 2026-12-27
 - New widget: **Masonry Gallery** — photos at their own ratio with YouTube, Vimeo or MP4 videos between them, in the order you set. Rows of one or many photos, full-width rows, captions (under, on mouse over, or only in the lightbox) and filter buttons made from the names you type. Columns end on one line. Videos show a cover; the player loads only when a visitor presses play.
 - Lightbox: photos and videos can be in one set, with captions, arrow keys and swipe. YouTube videos no longer risk "Error 153" on sites with a strict referrer policy.

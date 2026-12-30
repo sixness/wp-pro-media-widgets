@@ -9,6 +9,7 @@ Widgets
 - Thumbnail Gallery Carousel
 - Timeline Slider
 - Masonry Gallery
+- Animated Menu
 
 --------------------------------------------------------------------------------
 Justified Media Carousel
@@ -227,7 +228,18 @@ Content
 Style
 - Pictures (corners, loading colour, play button, lightbox background), Captions, Filter buttons
 
+Animated Menu
+
+Content
+- Menu (from Appearance > Menus), Show sub-menus, Close when a link is clicked, Text and Button under the menu
+- Menu button: lines turn into X | X with a spin | Arrow | One line; 3 lines | 2 lines | 3 lines, middle shorter; Text and text when open, before / after the lines; Alignment
+- Animation: Fullscreen overlay | Circle expand | Side drawer right / left | Bottom sheet | Drop-down | Curtain | Blur zoom; Speed; Items come in (from below / side / fade / mask / all at once); Delay between items; Keep open in the editor
+
+Style
+- Menu button (line width, thickness, space, button size, corners, colours closed / open), Menu panel (background, page shade, drawer width, max height, corners, padding, alignment), Menu items (typography, spacing, normal / hover / current page colours, hover effect, sub-menu), Under the menu (text, button)
+
 Changelog
+1.10.0 – New widget: Animated Menu (hamburger that morphs to X / arrow; overlay, circle, drawer, sheet, drop-down, curtain or blur; items one by one).
 1.9.0 – New widget: Masonry Gallery (photos with YouTube / Vimeo videos between them, filters, shared lightbox with captions).
 1.8.0 – Thumbnail Gallery Carousel: floating arrows that follow the mouse, and Height per device.
 1.7.2 – New widget: Timeline Slider (image or video and text, moved by a timeline; offset left / right / both; dynamic tags).
