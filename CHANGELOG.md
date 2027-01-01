@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.1 — 2027-01-01
+- **Scroll Scenes** is now part of the plugin: a full-screen image or video background that stays in place while the scenes scroll over it. Each scene is a container for any widgets. (It was only in a separate 1.10.1 build; pages made with that build keep working.)
+- Scroll Scenes: keyboard focus on the pause button shows by colour, without an outline.
+
 ## 1.11.0 — 2027-01-01
 - Interactive Map: markers can take their name, text, photo and link from a **post** (any post type), so you edit the content in one place. The link is the post's page, a custom field, or none; an empty field hides the button.
 - Interactive Map: new marker shape **Circle with a number**, new layout **Text below the map, large image beside** (the photo changes with the marker), a title above the map, a button style with a line under the text, a line above the text, and a switch for the name in capital letters.

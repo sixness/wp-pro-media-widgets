@@ -39,6 +39,9 @@ Slides with an image or video and text, moved by a timeline — a day at the hot
 - **Arrows**: always / on hover / hidden; built-in icons, the Elementor icon library or **your own SVG**; colours, background, border, size and position.
 - Image left or right, width and height per device, image above the text on mobile (or tablet too).
 
+### Scroll Scenes
+A full-screen background that stays in place while the scenes scroll over it. Each scene has its own image or video (YouTube, Vimeo, MP4, Media Library) and is an Elementor container for any widgets. Background change: fade with the scroll, fade by itself, wipe or none. Needs Elementor's Container and Nested Elements (on by default).
+
 ### Animated Menu
 A menu button that opens your WordPress menu with an animation — fullscreen overlay, circle expanding from the button, side drawer, bottom sheet, drop-down, curtain or blur zoom.
 - The hamburger lines morph into an **X**, an X with a spin, an **arrow** or one line; optional "Menu" / "Close" text.

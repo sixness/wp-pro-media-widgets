@@ -1,0 +1,33 @@
+/* WP Pro Media Widgets — Scroll Scenes */
+.wppmw-ss{--ss-h:100vh;--ss-fade:1.4s;position:relative;width:100%;background:var(--ss-base,#101010)}
+.wppmw-ss--full{width:var(--ss-vw,100vw);max-width:none;margin-inline-start:var(--ss-shift,0px)}
+/* The stage is one screen high and stays while the scenes pass over it */
+.wppmw-ss__bg{position:absolute;inset:0;z-index:0}
+.wppmw-ss__stage{position:sticky;top:0;height:100vh;height:100lvh;max-height:100%;overflow:hidden;background:var(--ss-base,#101010)}
+.wppmw-ss__layers{position:absolute;inset:0}
+.wppmw-ss__layer{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity var(--ss-fade) ease-in-out}
+.wppmw-ss__layer.is-on{opacity:1}
+/* The layers lie on each other in scene order. Every scene up to the current one is on, so the next picture fades in
+   over the last one on the way down and fades out again on the way up; the ground never shows through. */
+.wppmw-ss__layer::after{content:"";position:absolute;inset:0;z-index:2;background:var(--ss-overlay,var(--ss-overlay-all,transparent));pointer-events:none}
+.wppmw-ss[data-effect="cut"] .wppmw-ss__layer,.wppmw-ss[data-effect="scroll"] .wppmw-ss__layer{transition:none}
+.wppmw-ss[data-effect="wipe"] .wppmw-ss__layer{opacity:1;transition:none}
+.wppmw-ss .wppmw-ss__media{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--ss-pos,50% 50%);border-radius:0;margin:0}
+.wppmw-ss .wppmw-ss__video{opacity:0;transition:opacity .6s}
+.wppmw-ss .wppmw-ss__video.is-ready{opacity:1}
+.wppmw-ss .wppmw-ss__embed{position:absolute;max-width:none;border:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.wppmw-ss .wppmw-ss__embed.is-ready{opacity:1}
+/* Scenes */
+.wppmw-ss__scenes{position:relative;z-index:1}
+.wppmw-ss__scenes>.e-con{--min-height:var(--ss-h);min-height:max(var(--ss-h),var(--min-height,0px))}
+.wppmw-ss__scenes>.e-con.e-con-boxed>.e-con-inner{min-height:inherit}
+/* Pause */
+.wppmw-ss__ctl{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;align-items:flex-end}
+.wppmw-ss .wppmw-ss__pause{pointer-events:auto;position:sticky;bottom:20px;margin:0 20px 20px auto;width:46px;height:46px;min-width:0;padding:0;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;background:#0006;color:var(--ss-pause,#fff);cursor:pointer}
+.wppmw-ss .wppmw-ss__pause[hidden]{display:none}
+.wppmw-ss .wppmw-ss__pause:hover,.wppmw-ss .wppmw-ss__pause:focus{background:#000a;color:var(--ss-pause,#fff)}
+.wppmw-ss .wppmw-ss__pause:focus-visible{outline:0;background:var(--ss-pause,#fff);border-color:var(--ss-pause,#fff);color:#101010}
+.wppmw-ss__pause svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wppmw-ss__pause .b,.wppmw-ss__pause[aria-pressed="true"] .a{display:none}
+.wppmw-ss__pause[aria-pressed="true"] .b{display:block}
+@media (prefers-reduced-motion:reduce){.wppmw-ss .wppmw-ss__layer{transition:none}}
