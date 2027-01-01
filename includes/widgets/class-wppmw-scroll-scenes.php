@@ -316,7 +316,7 @@ class WPPMW_Scroll_Scenes extends Widget_Nested_Base {
 			array(
 				'label'     => esc_html__( 'Overlay colour, all scenes', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#FFFFFF73',
+				'default'   => '#00000059',
 				'selectors' => array( '{{WRAPPER}} .wppmw-ss' => '--ss-overlay-all: {{VALUE}};' ),
 			)
 		);
@@ -325,7 +325,7 @@ class WPPMW_Scroll_Scenes extends Widget_Nested_Base {
 			array(
 				'label'       => esc_html__( 'Colour behind the media', 'wp-pro-media-widgets' ),
 				'type'        => Controls_Manager::COLOR,
-				'default'     => '#F1F0ED',
+				'default'     => '#101010',
 				'description' => esc_html__( 'Seen while an image loads.', 'wp-pro-media-widgets' ),
 				'selectors'   => array( '{{WRAPPER}} .wppmw-ss' => '--ss-base: {{VALUE}};' ),
 			)
@@ -335,17 +335,8 @@ class WPPMW_Scroll_Scenes extends Widget_Nested_Base {
 			array(
 				'label'     => esc_html__( 'Pause button colour', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '#1F2124',
+				'default'   => '#ffffff',
 				'selectors' => array( '{{WRAPPER}} .wppmw-ss' => '--ss-pause: {{VALUE}};' ),
-				'condition' => array( 'pause_button' => 'yes' ),
-			)
-		);
-		$this->add_control(
-			'pause_bg',
-			array(
-				'label'     => esc_html__( 'Pause button background', 'wp-pro-media-widgets' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .wppmw-ss' => '--ss-pause-bg: {{VALUE}};' ),
 				'condition' => array( 'pause_button' => 'yes' ),
 			)
 		);

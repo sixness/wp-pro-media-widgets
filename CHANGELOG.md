@@ -1,11 +1,10 @@
 # Changelog
 
-## 1.15.0 — 2027-01-01
-- **Light colours**: new widgets start with dark text on a light background (Timeline Slider, Interactive Map, Animated Menu, Scroll Scenes, play buttons, photo captions, the lightbox), and so do the WP Pro Widgets pages and previews.
-- Pages built before keep their colours: on the first visit after the update, the old dark colours are written into those widgets' settings, where they can be changed in Elementor. The lightbox, play buttons without their own colour and captions on photos become light everywhere.
+## 1.15.1 — 2027-01-01
+- **Light colours**: new widgets start with dark text on a light background (Timeline Slider, Interactive Map, Animated Menu, play buttons, the lightbox), and so do the WP Pro Widgets pages and previews. Text on a picture stays white on a dark shade: Scroll Scenes, captions on photos and the Glass menu.
+- Pages built before keep their colours: on the first visit after the update, the old dark colours are written into those widgets' settings, where they can be changed in Elementor. The lightbox and play buttons without their own colour become light everywhere.
 - Interactive Map: new marker shape **Dot with a line to its name**, with the side, colour and line length of the names. On phones only the chosen place shows its name.
 - Interactive Map: the notched and double frames are gone; the card is a plain box.
-- Scroll Scenes: background colour for the pause button.
 - New sample map in the previews. Previews now use the same starting colours and the same tablet and mobile sizes as a real page.
 
 ## 1.14.0 — 2027-01-01

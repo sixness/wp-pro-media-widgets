@@ -17,7 +17,7 @@ function wppmw_keep_old_colours() {
 		return;
 	}
 	global $wpdb;
-	$names = array( 'interactive-map', 'timeline-slider', 'animated-menu', 'scroll-scenes', 'media-box' );
+	$names = array( 'interactive-map', 'timeline-slider', 'animated-menu', 'media-box' );
 	$like  = array();
 	foreach ( $names as $n ) {
 		$like[] = $wpdb->prepare( 'm.meta_value LIKE %s', '%' . $wpdb->esc_like( '"wppmw-' . $n . '"' ) . '%' );
@@ -139,12 +139,6 @@ function wppmw_old_colours( $slug, $s ) {
 					'cta_bg'            => '#FFFFFF',
 				)
 			);
-			break;
-		case 'scroll-scenes':
-			if ( ! isset( $s['overlay_all'] ) ) { // An emptied overlay means none.
-				$add( array( 'overlay_all' => '#00000059' ) );
-			}
-			$add( array( 'base_color' => '#101010', 'pause_color' => '#ffffff', 'pause_bg' => '#00000066' ) );
 			break;
 		case 'media-box':
 			// Only where the icon already has a colour of its own, which was chosen for the dark circle.

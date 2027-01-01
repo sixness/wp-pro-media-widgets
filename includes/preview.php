@@ -279,7 +279,7 @@ function wppmw_preview_data( $slug, $style = 0 ) {
 					'isInner'  => true,
 					'settings' => array( 'content_width' => 'full', 'min_height' => array( 'unit' => 'vh', 'size' => 100 ), 'flex_justify_content' => 'center', 'flex_align_items' => 'center' ),
 					'elements' => array(
-						array( 'id' => 'demoh0' . $i, 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => $t[1], 'title_color' => '#1F2124', 'align' => 'center', 'typography_typography' => 'custom', 'typography_font_size' => array( 'unit' => 'px', 'size' => 48 ), 'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 32 ) ), 'elements' => array() ),
+						array( 'id' => 'demoh0' . $i, 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => $t[1], 'title_color' => '#FFFFFF', 'align' => 'center', 'typography_typography' => 'custom', 'typography_font_size' => array( 'unit' => 'px', 'size' => 48 ), 'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 32 ) ), 'elements' => array() ),
 					),
 				);
 			}

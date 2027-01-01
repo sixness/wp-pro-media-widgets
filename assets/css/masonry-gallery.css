@@ -28,9 +28,7 @@
 /* Captions */
 .wppmw-mg .wppmw-mg__cap{margin:0;padding:10px 0 6px;font-size:16px;line-height:1.4;font-style:normal;text-align:start;color:var(--wppmw-mg-cc,inherit)}
 .wppmw-mg[data-captions="box"] .wppmw-mg__cap{display:none}
-.wppmw-mg[data-captions="over"] .wppmw-mg__cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;color:#1F2124;background:linear-gradient(transparent,rgba(255,255,255,.94) 55%);border-radius:0 0 var(--wppmw-mg-radius) var(--wppmw-mg-radius);pointer-events:none}
-/* A caption colour of its own: the shade stays dark under it, as before */
-.wppmw-mg[data-captions="over"].has-cap-color .wppmw-mg__cap{color:var(--wppmw-mg-cc);background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.wppmw-mg[data-captions="over"] .wppmw-mg__cap{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;color:var(--wppmw-mg-cc,#fff);background:linear-gradient(transparent,rgba(0,0,0,.6));border-radius:0 0 var(--wppmw-mg-radius) var(--wppmw-mg-radius);pointer-events:none}
 @media (hover:hover){.wppmw-mg[data-captions="over"] .wppmw-mg__item .wppmw-mg__cap{opacity:0;translate:none!important;transition:opacity .3s}.wppmw-mg[data-captions="over"] .wppmw-mg__item:hover .wppmw-mg__cap,.wppmw-mg[data-captions="over"] .wppmw-mg__item:focus-within .wppmw-mg__cap{opacity:1}}
 
 /* Filter buttons (reset theme / kit button styles) */

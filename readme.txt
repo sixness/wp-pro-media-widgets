@@ -240,7 +240,7 @@ Style
 - Menu button (line width, thickness, space, button size, corners, colours closed / open), Menu panel (background, page shade, drawer width, max height, corners, padding, alignment), Menu items (typography, spacing, normal / hover / current page colours, hover effect, sub-menu), Under the menu (text, button)
 
 Changelog
-1.15.0 – Light colours for new widgets; Interactive Map: dot markers with names, no more notched frame. Older pages keep their colours.
+1.15.1 – Light colours for new widgets; Interactive Map: dot markers with names, no more notched frame. Older pages keep their colours.
 1.14.0 – WP Pro Widgets › Arrows & dots: one arrow and one dot (or your SVG) for the whole site; more dot styles; arrow icons in Interactive Map.
 1.13.1 – Fixes: icon library icons missing in previews; double circle on Timeline Slider arrows.
 1.13.0 – Details links open each widget's own page on WP Pro; shortcodes [wppmw_demo] and [wppmw_cards] for the guide pages.
