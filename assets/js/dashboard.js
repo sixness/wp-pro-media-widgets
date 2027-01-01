@@ -23,12 +23,12 @@
       c.classList.toggle('is-off', !on);
       fetch(wppmwDash.ajax, { method: 'POST', credentials: 'same-origin', body: body }).then(function (r) { return r.json(); }).then(function (r) {
         if (!r || !r.success) throw 0;
-        msg.textContent = (on ? 'เปิด ' : 'ปิด ') + name + ' แล้ว';
+        msg.textContent = name + (on ? ' is on.' : ' is off.');
         msg.classList.remove('is-bad');
       }).catch(function () {
         box.checked = !on;
         c.classList.toggle('is-off', on);
-        msg.textContent = 'บันทึกไม่สำเร็จ ลองโหลดหน้านี้ใหม่แล้วกดอีกครั้ง';
+        msg.textContent = 'Not saved. Reload this page and try again.';
         msg.classList.add('is-bad');
       }).then(function () { box.disabled = false; box.focus({ preventScroll: true }); });
     });

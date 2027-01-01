@@ -6,7 +6,7 @@
 .wppmw-d__box{display:grid;grid-template-columns:240px minmax(0,1fr);background:#fff;border:1px solid var(--l)}
 .wppmw-d__side{border-right:1px solid var(--l);background:#f8f9fb}
 .wppmw-d__side strong{display:block;padding:18px 20px 14px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--n)}
-.wppmw-d__side button,.wppmw-d__side a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:12px 20px;border:0;border-top:1px solid var(--l);background:none;color:#3c434a;font-size:14px;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none;outline:0}
+.wppmw-d__side button,.wppmw-d__side a{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;padding:15px 20px;border:0;border-top:1px solid var(--l);background:none;color:#3c434a;font-size:14px;text-align:left;text-decoration:none;cursor:pointer;box-shadow:none;outline:0}
 .wppmw-d__side a{border-bottom:1px solid var(--l)}
 .wppmw-d__side small{display:block;font-size:12px;line-height:1.6;opacity:.75}
 .wppmw-d__side b{font-weight:500}

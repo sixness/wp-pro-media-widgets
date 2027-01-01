@@ -19,25 +19,25 @@ function wppmw_widget_on( $slug ) {
 /** Groups in the side list. */
 function wppmw_groups() {
 	return array(
-		'gallery' => array( 'Gallery', 'แกลเลอรี' ),
-		'media'   => array( 'Image & Video', 'รูปและวิดีโอ' ),
-		'story'   => array( 'Story', 'เล่าเรื่องเป็นฉาก' ),
-		'map'     => array( 'Map', 'แผนที่' ),
-		'menu'    => array( 'Menu', 'เมนู' ),
+		'gallery' => 'Gallery',
+		'media'   => 'Image & Video',
+		'story'   => 'Story',
+		'map'     => 'Map',
+		'menu'    => 'Menu',
 	);
 }
 
-/** slug => array( name, one Thai line, group, part of the guide page ). */
+/** slug => array( name, one line, group, part of the guide page ). */
 function wppmw_cards() {
 	return array(
-		'justified-carousel' => array( 'Justified Media Carousel', 'สไลด์รูปและวิดีโอสูงเท่ากัน กว้างตามสัดส่วนของแต่ละรูป', 'gallery', '#section4' ),
-		'gallery-carousel'   => array( 'Thumbnail Gallery Carousel', 'รูปใหญ่พร้อมแถวรูปเล็กหรือจุดเลื่อน เหมาะกับรูปห้องพัก', 'gallery', '#section10' ),
-		'masonry-gallery'    => array( 'Masonry Gallery', 'แกลเลอรีรูปหลายขนาดเรียงต่อกัน มีปุ่มกรองและดูภาพขยาย', 'gallery', '#section13' ),
-		'media-box'          => array( 'Media Box', 'รูปหรือวิดีโอในกรอบที่กำหนดขนาดเอง เล่นเองหรือกดเล่น', 'media', '#section6' ),
-		'timeline-slider'    => array( 'Timeline Slider', 'สไลด์เล่าเรื่องตามเวลาหรือขั้นตอน เช่น กิจกรรมใน 1 วัน', 'story', '#section12' ),
-		'scroll-scenes'      => array( 'Scroll Scenes', 'พื้นหลังเต็มจออยู่กับที่ เนื้อหาแต่ละฉากเลื่อนผ่าน', 'story', '' ),
-		'interactive-map'    => array( 'Interactive Map', 'แผนที่มีจุดให้กด แล้วแสดงรูปและข้อมูลของแต่ละจุด', 'map', '#section1' ),
-		'animated-menu'      => array( 'Animated Menu', 'ปุ่มเมนูที่เปิดเป็นเมนูเต็มจอ ลิ้นชัก หรือแผ่นเลื่อน', 'menu', '#section11' ),
+		'justified-carousel' => array( 'Justified Media Carousel', 'Images and videos at one height, each as wide as its own ratio.', 'gallery', '#section4' ),
+		'gallery-carousel'   => array( 'Thumbnail Gallery Carousel', 'One large photo with thumbnails or dots. Made for room photos.', 'gallery', '#section10' ),
+		'masonry-gallery'    => array( 'Masonry Gallery', 'Photos of different sizes packed together, with filters and a lightbox.', 'gallery', '#section13' ),
+		'media-box'          => array( 'Media Box', 'An image or video in a frame of any ratio, playing by itself or on click.', 'media', '#section6' ),
+		'timeline-slider'    => array( 'Timeline Slider', 'Slides that tell a story by time or step, such as a day at the resort.', 'story', '#section12' ),
+		'scroll-scenes'      => array( 'Scroll Scenes', 'A full-screen background stays in place while the scenes scroll over it.', 'story', '' ),
+		'interactive-map'    => array( 'Interactive Map', 'A map with points to click. Each one shows its photo and details.', 'map', '#section1' ),
+		'animated-menu'      => array( 'Animated Menu', 'A menu button that opens a full screen, drawer or sheet menu.', 'menu', '#section11' ),
 	);
 }
 
@@ -134,18 +134,18 @@ function wppmw_dashboard() {
 	?>
 	<div class="wrap wppmw-d">
 		<h1>WP Pro Widgets <span class="wppmw-d__ver"><?php echo esc_html( WPPMW_VERSION ); ?></span></h1>
-		<p class="wppmw-d__lead">เปิดปิดวิดเจ็ตที่จะแสดงในรายการของ Elementor ถ้าปิด หน้าที่ใช้วิดเจ็ตนั้นอยู่แล้วยังแสดงปกติ</p>
+		<p class="wppmw-d__lead">Choose the widgets to show in the Elementor panel. Pages that already use a widget keep it when you turn it off.</p>
 		<?php if ( ! $ready ) : ?>
-			<div class="notice notice-warning inline"><p>ต้องเปิดใช้ปลั๊กอิน Elementor ก่อน วิดเจ็ตและพรีวิวจึงจะใช้ได้</p></div>
+			<div class="notice notice-warning inline"><p>Turn on the Elementor plugin to use the widgets and previews.</p></div>
 		<?php endif; ?>
 		<div class="wppmw-d__box">
 			<nav class="wppmw-d__side" aria-label="Categories">
 				<strong>Categories</strong>
-				<button type="button" class="is-on" aria-pressed="true" data-group=""><span>All widgets<small>ทั้งหมด</small></span><b><?php echo count( $cards ); ?></b></button>
+				<button type="button" class="is-on" aria-pressed="true" data-group=""><span>All widgets</span><b><?php echo count( $cards ); ?></b></button>
 				<?php foreach ( $groups as $key => $g ) : ?>
-					<button type="button" aria-pressed="false" data-group="<?php echo esc_attr( $key ); ?>"><span><?php echo esc_html( $g[0] ); ?><small><?php echo esc_html( $g[1] ); ?></small></span><b><?php echo (int) ( isset( $count[ $key ] ) ? $count[ $key ] : 0 ); ?></b></button>
+					<button type="button" aria-pressed="false" data-group="<?php echo esc_attr( $key ); ?>"><span><?php echo esc_html( $g ); ?></span><b><?php echo (int) ( isset( $count[ $key ] ) ? $count[ $key ] : 0 ); ?></b></button>
 				<?php endforeach; ?>
-				<a href="https://wpprodesign.com/plugins" target="_blank" rel="noopener"><span>More WP Pro plugins<small>ปลั๊กอินอื่นของ WP Pro</small></span><i class="dashicons dashicons-external" aria-hidden="true"></i></a>
+				<a href="https://wpprodesign.com/plugins" target="_blank" rel="noopener"><span>More WP Pro plugins</span><i class="dashicons dashicons-external" aria-hidden="true"></i></a>
 			</nav>
 			<div class="wppmw-d__grid">
 				<?php
@@ -165,7 +165,7 @@ function wppmw_dashboard() {
 							<h2><a href="<?php echo esc_url( wppmw_view_url( $slug ) ); ?>"><?php echo esc_html( $c[0] ); ?></a></h2>
 							<label class="wppmw-d__sw"><input type="checkbox" role="switch" <?php checked( $on ); ?> aria-label="<?php echo esc_attr( $c[0] ); ?>"><i></i></label>
 							<p><?php echo esc_html( $c[1] ); ?></p>
-							<small><?php echo $n ? esc_html( sprintf( 'ใช้อยู่ %d หน้า/เทมเพลต', $n ) ) : 'ยังไม่ได้ใช้ในเว็บนี้'; ?></small>
+							<small><?php echo $n ? esc_html( sprintf( 1 === $n ? 'Used in %d page or template' : 'Used in %d pages and templates', $n ) ) : 'Not used on this site yet'; ?></small>
 						</div>
 					</article>
 				<?php endforeach; ?>
@@ -195,7 +195,7 @@ function wppmw_view( $slug, $cards ) {
 		<h1 class="screen-reader-text"><?php echo esc_html( $c[0] ); ?></h1>
 		<div class="wppmw-v__hero">
 			<div>
-				<nav class="wppmw-v__crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( admin_url( 'admin.php?page=wppmw' ) ); ?>">Widgets</a> / <span><?php echo esc_html( $groups[ $c[2] ][0] ); ?></span></nav>
+				<nav class="wppmw-v__crumb" aria-label="Breadcrumb"><a href="<?php echo esc_url( admin_url( 'admin.php?page=wppmw' ) ); ?>">Widgets</a> / <span><?php echo esc_html( $groups[ $c[2] ] ); ?></span></nav>
 				<h2><?php echo esc_html( $c[0] ); ?></h2>
 				<p class="wppmw-v__kind">Widget for Elementor</p>
 				<p class="wppmw-v__btns"><a href="#wppmw-demo"><i class="dashicons dashicons-visibility" aria-hidden="true"></i>Demo</a><a href="<?php echo esc_url( WPPMW_GUIDE . $c[3] ); ?>" target="_blank" rel="noopener"><i class="dashicons dashicons-media-document" aria-hidden="true"></i>Details on WP Pro</a></p>
@@ -205,17 +205,17 @@ function wppmw_view( $slug, $cards ) {
 						<li><?php echo esc_html( $point ); ?></li>
 					<?php endforeach; ?>
 				</ul>
-				<p class="wppmw-v__state" data-widget="<?php echo esc_attr( $slug ); ?>"><label class="wppmw-d__sw"><input type="checkbox" role="switch" <?php checked( wppmw_widget_on( $slug ) ); ?> aria-label="<?php echo esc_attr( $c[0] ); ?>"><i></i></label><span>แสดงในรายการวิดเจ็ตของ Elementor<small><?php echo $n ? esc_html( sprintf( 'ใช้อยู่ %d หน้า/เทมเพลต', $n ) ) : 'ยังไม่ได้ใช้ในเว็บนี้'; ?></small></span></p>
+				<p class="wppmw-v__state" data-widget="<?php echo esc_attr( $slug ); ?>"><label class="wppmw-d__sw"><input type="checkbox" role="switch" <?php checked( wppmw_widget_on( $slug ) ); ?> aria-label="<?php echo esc_attr( $c[0] ); ?>"><i></i></label><span>Show in the Elementor panel<small><?php echo $n ? esc_html( sprintf( 1 === $n ? 'Used in %d page or template' : 'Used in %d pages and templates', $n ) ) : 'Not used on this site yet'; ?></small></span></p>
 			</div>
 			<div class="wppmw-v__art" aria-hidden="true"><img src="<?php echo esc_url( $thumb . '1.webp?v=' . WPPMW_VERSION ); ?>" alt="" width="640" height="420"><?php if ( isset( $styles[1] ) ) : ?><img src="<?php echo esc_url( $thumb . '2.webp?v=' . WPPMW_VERSION ); ?>" alt="" width="640" height="420"><?php endif; ?></div>
 		</div>
 		<p class="wppmw-d__msg" role="status" aria-live="polite"></p>
 		<?php if ( ! $widget ) : ?>
-			<div class="notice notice-warning inline"><p>ต้องเปิดใช้ปลั๊กอิน Elementor และ Container ก่อน จึงจะดูตัวอย่างได้</p></div>
+			<div class="notice notice-warning inline"><p>Turn on Elementor and its Container feature to see the preview.</p></div>
 		<?php else : ?>
 		<div class="wppmw-v__demo" id="wppmw-demo">
 			<div class="wppmw-v__side">
-				<strong>Choose style<small>เลือกสไตล์</small></strong>
+				<strong>Choose style</strong>
 				<div class="wppmw-v__list">
 				<?php
 				foreach ( $styles as $i => $st ) :
@@ -236,7 +236,7 @@ function wppmw_view( $slug, $cards ) {
 				<p class="wppmw-v__set"><b>Settings of this style</b> <span></span></p>
 			</div>
 		</div>
-		<p class="wppmw-d__lead">ตัวอย่างใช้รูปที่มากับปลั๊กอิน ส่วนสีและฟอนต์หลักมาจากเว็บนี้</p>
+		<p class="wppmw-d__lead">The photos come with the plugin. The main colours and fonts come from this site.</p>
 		<?php endif; ?>
 		<nav class="wppmw-v__more" aria-label="More widgets"><a href="<?php echo esc_url( wppmw_view_url( $prev ) ); ?>"><small>Previous</small><?php echo esc_html( $cards[ $prev ][0] ); ?></a><a href="<?php echo esc_url( admin_url( 'admin.php?page=wppmw' ) ); ?>">All widgets</a><a href="<?php echo esc_url( wppmw_view_url( $next ) ); ?>"><small>Next</small><?php echo esc_html( $cards[ $next ][0] ); ?></a></nav>
 	</div>
@@ -246,14 +246,14 @@ function wppmw_view( $slug, $cards ) {
 /** Three things each widget does. */
 function wppmw_points( $slug ) {
 	$all = array(
-		'justified-carousel' => array( 'ใส่รูป YouTube Vimeo หรือไฟล์วิดีโอรวมในสไลด์เดียวกันได้', 'รูปแนวตั้งและแนวนอนสูงเท่ากัน ไม่โดนครอบ', 'ลากด้วยนิ้วหรือเมาส์ เลื่อนเองได้ และยืดชนขอบจอได้' ),
-		'gallery-carousel'   => array( 'ดึงรูปจากช่องแกลเลอรี ACF ของแต่ละห้องได้', 'เลือกแถวรูปเล็กหรือจุดเลื่อน', 'กดรูปเพื่อดูภาพขยาย' ),
-		'masonry-gallery'    => array( 'รูปหลายขนาดเรียงต่อกันโดยขอบล่างเสมอกัน', 'มีปุ่มกรองตามหมวดและคำบรรยายรูป', 'ใส่วิดีโอปนกับรูปได้' ),
-		'media-box'          => array( 'กำหนดสัดส่วนกรอบเองได้ทั้งรูปและวิดีโอ', 'วิดีโอเล่นเอง เล่นตอนชี้เมาส์ หรือกดเล่น', 'ดึงรูปหรือวิดีโอจากช่อง ACF ได้' ),
-		'timeline-slider'    => array( 'แต่ละสไลด์มีเวลา หัวข้อ ข้อความ และรูปหรือวิดีโอ', 'กดที่เวลาเพื่อข้ามไปสไลด์นั้น', 'เห็นขอบสไลด์ถัดไปให้รู้ว่าเลื่อนได้' ),
-		'scroll-scenes'      => array( 'วางวิดเจ็ตอะไรก็ได้ในแต่ละฉาก', 'พื้นหลังเป็นรูปหรือวิดีโอ', 'เปลี่ยนฉากแบบเลื่อน จาง หรือปาด' ),
-		'interactive-map'    => array( 'ใช้ภาพแผนที่ของโรงแรม แล้วลากจุดไปวาง', 'พิมพ์ข้อมูลเอง หรือดึงจากโพสต์ เช่น สถานที่ท่องเที่ยว', 'แสดงการ์ดข้างแผนที่ ใต้แผนที่ หรือแบ่งครึ่งจอ' ),
-		'animated-menu'      => array( 'ใช้เมนูของ WordPress ที่มีอยู่ รวมเมนูย่อย', 'เปิดได้ 8 แบบ และไอคอนเปลี่ยนรูปได้ 4 แบบ', 'ใส่ข้อความและปุ่มท้ายเมนูได้' ),
+		'justified-carousel' => array( 'Mix images, YouTube, Vimeo and video files in one slider', 'Portrait and landscape photos share one height, with no cropping', 'Drag or swipe, autoplay, and run to the edge of the screen' ),
+		'gallery-carousel'   => array( 'Takes photos from the ACF gallery field of each room', 'Shows a row of thumbnails or dots', 'Opens the photo in a lightbox on click' ),
+		'masonry-gallery'    => array( 'Photos of different sizes that end on one line', 'Filter buttons and captions', 'Videos can sit between the photos' ),
+		'media-box'          => array( 'Set your own frame ratio for images and videos', 'Videos play by themselves, on hover or on click', 'Takes the image or video from an ACF field' ),
+		'timeline-slider'    => array( 'Each slide has a time, title, text, and an image or video', 'Click a time to jump to its slide', 'The edge of the next slide shows there is more' ),
+		'scroll-scenes'      => array( 'Put any widget in each scene', 'Use an image or a video as the background', 'Backgrounds fade or wipe as you scroll' ),
+		'interactive-map'    => array( 'Use the hotel\'s own map and drag the points into place', 'Type the content, or take it from posts such as attractions', 'Show the card beside the map, below it, or split with a large photo' ),
+		'animated-menu'      => array( 'Uses your WordPress menus, with sub-menus', '8 ways to open and 4 icon animations', 'Add text and a button under the menu' ),
 	);
 	return isset( $all[ $slug ] ) ? $all[ $slug ] : array();
 }

@@ -84,7 +84,7 @@ function wppmw_preview_page( $slug, $style ) {
 <style><?php echo wp_strip_all_tags( $css ); // phpcs:ignore WordPress.Security.EscapeOutput ?></style></head>
 <body class="elementor-default elementor-kit-<?php echo (int) $kit_id; ?>"><div class="wppmw-p wppmw-p--<?php echo esc_attr( $slug ); ?> elementor elementor-0">
 	<?php
-	echo $html ? $html : '<p>วิดเจ็ตนี้ต้องเปิด Container และ Nested Elements ใน Elementor ก่อน</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Elementor's own output.
+	echo $html ? $html : '<p>Turn on Container and Nested Elements in Elementor to use this widget.</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Elementor's own output.
 	?>
 </div><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&/#$/.test(a.getAttribute('href')||''))e.preventDefault()})</script>
 	<?php
