@@ -188,11 +188,14 @@
     }
 
     if (dotsWrap) {
+      var shape = dotsWrap.querySelector('template');
+      shape = shape ? shape.innerHTML : '';
       dotsWrap.innerHTML = '';
       real.forEach(function (_, i) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'wppmw__dot';
+        b.innerHTML = shape;
         b.setAttribute('aria-label', 'Go to item ' + (i + 1));
         b.addEventListener('click', function () {
           if (!infinite) { go(i); return; }
@@ -276,6 +279,33 @@
     });
     track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* ---------- Float: the arrow goes where the mouse is ---------- */
+    var floater = root.querySelector('.wppmw__float');
+    var canFloat = floater && N > 1 && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (canFloat) {
+      var icon = floater.firstElementChild;
+      // a link or button keeps its own click and the normal pointer
+      var free = function (e) { return e.pointerType !== 'touch' && track.contains(e.target) && !e.target.closest('a,button,input,select,textarea,summary,[role="button"]'); };
+      var isNext = function (e) { var r = floater.getBoundingClientRect(); return e.clientX >= r.left + r.width / 2; };
+      var follow = function (e) {
+        var on = free(e), r = floater.getBoundingClientRect(), fwd = isNext(e);
+        root.classList.toggle('is-floating', on);
+        if (!on) return;
+        icon.style.left = (e.clientX - r.left) + 'px';
+        icon.style.top = (e.clientY - r.top) + 'px';
+        floater.classList.toggle('is-next', fwd);
+        floater.classList.toggle('is-end', !!(fwd ? next : prev).disabled);
+      };
+      root.addEventListener('pointermove', follow, { passive: true });
+      root.addEventListener('pointerover', follow, { passive: true });
+      root.addEventListener('pointerleave', function () { root.classList.remove('is-floating'); });
+      track.addEventListener('click', function (e) {
+        if (!e.detail || !free(e)) return;
+        (isNext(e) ? next : prev).click();
+        follow(e);
+      });
+    }
 
     // autoplay: pauses on hover / focus / drag, when off-screen or the tab is hidden; off with reduced motion
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

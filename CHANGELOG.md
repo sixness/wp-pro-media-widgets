@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.16.0 — 2027-01-01
+- **Float: the arrow follows the mouse**, now also in Justified Media Carousel (Arrows & dots › Arrow position) and Timeline Slider (Timeline & arrows › Arrows). Click the left half for the previous one, the right half for the next. Links, play buttons, dragging and the keyboard work as before; touch screens show normal arrows. Widgets already on pages don't change.
+- **Masonry Gallery**: a video can play by itself in its tile (*Play by itself* on the item): muted, in a loop and only while it is on the screen. A click still opens it with sound. Off for videos already on pages.
+- The previews of both, and of Thumbnail Gallery Carousel, have an *Arrow follows the mouse* style.
+
+## 1.15.1 — 2027-01-01
+- **Light colours**: new widgets start with dark text on a light background (Timeline Slider, Interactive Map, Animated Menu, play buttons, the lightbox), and so do the WP Pro Widgets pages and previews. Text on a picture stays white on a dark shade: Scroll Scenes, captions on photos and the Glass menu.
+- Pages built before keep their colours: on the first visit after the update, the old dark colours are written into those widgets' settings, where they can be changed in Elementor. The lightbox and play buttons without their own colour become light everywhere.
+- Interactive Map: new marker shape **Dot with a line to its name**, with the side, colour and line length of the names. On phones only the chosen place shows its name.
+- Interactive Map: the notched and double frames are gone; the card is a plain box.
+- New sample map in the previews. Previews now use the same starting colours and the same tablet and mobile sizes as a real page.
+
+## 1.14.0 — 2027-01-01
+- New: **WP Pro Widgets › Arrows & dots**: one arrow and one dot for the whole site, from 7 arrows and 5 dots or your own SVG. Use it on widgets set to *Site default*, or on every widget.
+- Arrow icon and Dot style of each widget start at *Site default*. Until a site arrow or dot is chosen, widgets look as before, and a widget with its own choice keeps it.
+- Thumbnail Gallery Carousel has dot styles; Interactive Map has arrow icons. Both carousels: new dots (short lines, squares, diamonds, own icon). The lightbox follows the site's arrow.
+
+## 1.13.1 — 2027-01-01
+- Fix: icons from the icon library were missing in the previews on sites that don't use Elementor's inline SVG icons.
+- Fix: Timeline Slider › Arrow icon › Arrow in a circle showed two circles, one inside the other.
+
+## 1.13.0 — 2027-01-01
+- Details links open the widget's own page on WP Pro (wpprodesign.com/widgets/…).
+- Shortcode **[wppmw_demo widget="media-box"]** puts the live demo of a widget on a normal page, and **[wppmw_cards]** lists the widgets as cards. Both are made for the WP Pro guide pages.
+
 ## 1.12.0 — 2027-01-01
 - New page **WP Pro Widgets** in wp-admin: every widget as a card with a picture, categories, where it is used, an on/off switch and a link to its guide on WP Pro.
 - **On/off** decides if a widget is offered in the Elementor panel. Pages that already use a widget keep showing it when it is off.

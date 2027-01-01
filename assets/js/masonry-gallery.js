@@ -114,10 +114,39 @@
           if (out) stop(el);
           el.classList.toggle('is-out', out);
           if (out) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+          auto(el);
         });
         layout();
       });
     });
+
+    /* ---------- Videos that play by themselves: muted, only on screen ---------- */
+    function auto(el) {
+      var a = el._auto;
+      if (!a) return;
+      var run = el._seen && !el._live && !el.classList.contains('is-out'), m = el._clip;
+      if (!m) {
+        if (!run) return;
+        var file = a.getAttribute('data-kind') === 'video';
+        m = el._clip = document.createElement(file ? 'video' : 'iframe');
+        m.className = 'wppmw-mg__clip';
+        m.setAttribute('aria-hidden', 'true');
+        m.tabIndex = -1;
+        var ready = function () { a.classList.add('is-playing'); };
+        if (file) { m.muted = true; m.loop = true; m.playsInline = true; m.addEventListener('playing', ready); }
+        else { m.title = 'Video'; m.setAttribute('allow', 'autoplay; picture-in-picture'); m.addEventListener('load', function () { setTimeout(function () { ready(); auto(el); }, 500); }); }
+        m.src = a.getAttribute('data-auto');
+        a.insertBefore(m, a.querySelector('.wppmw-mg__play'));
+      }
+      if (m.play) { if (run) { var p = m.play(); if (p && p.catch) p.catch(function () {}); } else m.pause(); return; }
+      if (!m.contentWindow) return;
+      var msg = m.src.indexOf('vimeo') > -1 ? { method: run ? 'play' : 'pause' } : { event: 'command', func: run ? 'playVideo' : 'pauseVideo', args: [] };
+      try { m.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (x) {}
+    }
+    if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._seen = e.isIntersecting; auto(e.target); }); });
+      items.forEach(function (el) { var a = el.querySelector('a[data-auto]'); if (a) { el._auto = a; vo.observe(el); } });
+    }
 
     /* ---------- Play in place ---------- */
     function stop(el) {
@@ -126,6 +155,7 @@
       el._box = el._link;
       el._link.style.height = el._live.style.height;
       el._live = null;
+      auto(el);
     }
     function play(el, a) {
       items.forEach(stop); // one player at a time

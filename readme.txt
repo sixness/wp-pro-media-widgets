@@ -135,13 +135,13 @@ Content > Markers
 - Each marker: name, small label, marker style (1-3), left/top in %, card image, description, button link and text
 - In the editor preview: drag a marker to move it; Alt (Option) + click on the map adds a marker there
 - Marker shown first, show on click or mouse over, go through places automatically
+- Marker shape: pin, circle with its number, or dot with a line to its name (side per marker)
 - Style 1-3: icon in the built-in pin, or your own marker image (+ image when selected)
 Content > Info card & layout: card right / left / below / none, column width, max width, gap,
   stack on tablet / mobile, label, name tag, image + ratio, divider image, button text, prev/next, counter.
 Style > Markers: size, size when selected, icon size, hover effect (lift, grow, shadow, none),
   selected colours on hover, image marker blending (multiply / darken), speed, pin and icon colours per style (normal / selected), note text.
-Style > Info card: frame (notched / double / plain), colours, frame thickness, notch size, padding,
-  alignment, label / name / description / counter typography and colours, image border, button, prev/next.
+Style > Info card: background, padding, alignment, label / name / description / counter typography and colours, image border, button, prev/next.
 
 --------------------------------------------------------------------------------
 Thumbnail Gallery Carousel
@@ -240,6 +240,11 @@ Style
 - Menu button (line width, thickness, space, button size, corners, colours closed / open), Menu panel (background, page shade, drawer width, max height, corners, padding, alignment), Menu items (typography, spacing, normal / hover / current page colours, hover effect, sub-menu), Under the menu (text, button)
 
 Changelog
+1.16.0 – Arrows that follow the mouse in Justified Media Carousel and Timeline Slider; videos that play by themselves in Masonry Gallery.
+1.15.1 – Light colours for new widgets; Interactive Map: dot markers with names, no more notched frame. Older pages keep their colours.
+1.14.0 – WP Pro Widgets › Arrows & dots: one arrow and one dot (or your SVG) for the whole site; more dot styles; arrow icons in Interactive Map.
+1.13.1 – Fixes: icon library icons missing in previews; double circle on Timeline Slider arrows.
+1.13.0 – Details links open each widget's own page on WP Pro; shortcodes [wppmw_demo] and [wppmw_cards] for the guide pages.
 1.12.0 – New wp-admin page WP Pro Widgets: all widgets with categories, on/off switch, live preview in ready styles and links to the guide. A widget that is off is hidden from the Elementor panel; pages that use it keep it.
 1.11.1 – Scroll Scenes widget added (full-screen background that stays while container scenes scroll over it).
 1.11.0 – Interactive Map: markers from posts, number markers, text below the map with a large image beside; Thumbnail Gallery Carousel: dots, arrow blur, fix inside loop grids.

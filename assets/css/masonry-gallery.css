@@ -40,3 +40,10 @@
 
 .wppmw-mg-empty{padding:40px;text-align:center;border:1px dashed currentColor;opacity:.6}
 @media (prefers-reduced-motion:reduce){.wppmw-mg *{transition:none!important}.wppmw-mg.is-ready[data-reveal="yes"] .wppmw-mg__item:not(.is-seen)>*{opacity:1;translate:none}}
+
+/* Videos that play by themselves: cropped to fill the tile; the play button goes once they run */
+.wppmw-mg__open[data-auto]{container-type:size}
+.wppmw-mg__open>.wppmw-mg__clip{object-fit:cover;background:none;pointer-events:none;opacity:0;transition:opacity .5s}
+.wppmw-mg__open>iframe.wppmw-mg__clip{top:50%;left:50%;right:auto;bottom:auto;width:max(100cqw,calc(100cqh * var(--r,1.7778)));height:max(100cqh,calc(100cqw / var(--r,1.7778)));max-width:none;transform:translate(-50%,-50%) scale(1.02)}
+.wppmw-mg__open.is-playing>.wppmw-mg__clip{opacity:1}
+.wppmw-mg__open.is-playing>.wppmw-mg__play{opacity:0}

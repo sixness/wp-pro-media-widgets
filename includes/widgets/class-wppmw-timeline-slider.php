@@ -435,9 +435,19 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 				'options'   => array(
 					'always' => esc_html__( 'Always', 'wp-pro-media-widgets' ),
 					'hover'  => esc_html__( 'On mouse over (always on touch screens)', 'wp-pro-media-widgets' ),
+					'float'  => esc_html__( 'Float: follow the mouse', 'wp-pro-media-widgets' ),
 					'none'   => esc_html__( 'Hidden', 'wp-pro-media-widgets' ),
 				),
 				'separator' => 'before',
+			)
+		);
+		$this->add_control(
+			'arrows_float_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'The arrow takes the place of the mouse pointer over the slides: click the left half for the previous slide, the right half for the next. Links, play buttons, the timeline and dragging work as before. Touch screens show normal arrows at the edges.', 'wp-pro-media-widgets' ),
+				'content_classes' => 'elementor-descriptor',
+				'condition'       => array( 'arrows' => 'float' ),
 			)
 		);
 		$this->add_control(
@@ -445,17 +455,8 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Arrow icon', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::SELECT,
-				'default'   => 'chevron',
-				'options'   => array(
-					'chevron'      => esc_html__( 'Chevron', 'wp-pro-media-widgets' ),
-					'chevron-bold' => esc_html__( 'Chevron, bold', 'wp-pro-media-widgets' ),
-					'arrow'        => esc_html__( 'Short arrow', 'wp-pro-media-widgets' ),
-					'line'         => esc_html__( 'Long arrow, thin', 'wp-pro-media-widgets' ),
-					'line-bold'    => esc_html__( 'Long arrow, bold', 'wp-pro-media-widgets' ),
-					'triangle'     => esc_html__( 'Triangle', 'wp-pro-media-widgets' ),
-					'circle'       => esc_html__( 'Arrow in a circle', 'wp-pro-media-widgets' ),
-					'custom'       => esc_html__( 'Custom: icon library or upload SVG', 'wp-pro-media-widgets' ),
-				),
+				'default'   => 'site',
+				'options'   => wppmw_arrow_options(),
 				'condition' => array( 'arrows!' => 'none' ),
 			)
 		);
@@ -621,7 +622,7 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 	}
 
 	protected function render() {
-		$s      = $this->get_settings_for_display();
+		$s      = wppmw_site_nav( $this->get_settings_for_display(), 'chevron' );
 		$slides = isset( $s['slides'] ) && is_array( $s['slides'] ) ? array_values( array_filter( $s['slides'], array( __CLASS__, 'has_content' ) ) ) : array();
 		$n      = count( $slides );
 		if ( ! $n ) {
@@ -645,7 +646,7 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 		}
 		$speed = isset( $s['speed'] ) && is_numeric( $s['speed'] ) ? max( 0, min( 3000, (int) $s['speed'] ) ) : 700;
 		$delay = isset( $s['autoplay_delay'] ) && is_numeric( $s['autoplay_delay'] ) ? max( 1, min( 60, (float) $s['autoplay_delay'] ) ) : 6;
-		$arrows = $pick( 'arrows', array( 'always', 'hover', 'none' ), 'always' );
+		$arrows = $pick( 'arrows', array( 'always', 'hover', 'float', 'none' ), 'always' );
 		$line   = $yes( 'timeline' ) && $n > 1;
 
 		printf(
@@ -694,6 +695,9 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 			);
 			echo '<button type="button" class="wppmw-ts__arrow wppmw-ts__arrow--prev" aria-label="' . esc_attr__( 'Previous slide', 'wp-pro-media-widgets' ) . '">' . $prev . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built-in SVG or Icons_Manager output.
 			echo '<button type="button" class="wppmw-ts__arrow wppmw-ts__arrow--next" aria-label="' . esc_attr__( 'Next slide', 'wp-pro-media-widgets' ) . '">' . $next . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( 'float' === $arrows ) {
+				echo '<div class="wppmw-ts__float" aria-hidden="true"><span class="wppmw-ts__arrow"><span>' . $prev . '</span><span>' . $next . '</span></span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
 		}
 		echo '</div>';
 	}

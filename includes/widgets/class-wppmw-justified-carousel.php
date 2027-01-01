@@ -4,7 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Elementor\Controls_Manager;
-use Elementor\Icons_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 
@@ -320,21 +319,36 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 		);
 
 		$this->add_control(
+			'arrow_place',
+			array(
+				'label'     => esc_html__( 'Arrow position', 'wp-pro-media-widgets' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'below',
+				'options'   => array(
+					'below' => esc_html__( 'Below the items', 'wp-pro-media-widgets' ),
+					'float' => esc_html__( 'Float: follow the mouse', 'wp-pro-media-widgets' ),
+				),
+				'condition' => array( 'arrows' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'arrows_float_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'The arrow takes the place of the mouse pointer over the items: click the left half for the previous item, the right half for the next. An item with a link keeps its link and the normal pointer. Touch screens show the arrows below the items.', 'wp-pro-media-widgets' ),
+				'content_classes' => 'elementor-descriptor',
+				'condition'       => array( 'arrows' => 'yes', 'arrow_place' => 'float' ),
+			)
+		);
+
+		$this->add_control(
 			'arrow_style',
 			array(
 				'label'     => esc_html__( 'Arrow icon', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::SELECT,
-				'default'   => 'line',
-				'options'   => array(
-					'line'          => esc_html__( 'Long arrow, thin', 'wp-pro-media-widgets' ),
-					'line-bold'     => esc_html__( 'Long arrow, bold', 'wp-pro-media-widgets' ),
-					'arrow'         => esc_html__( 'Short arrow', 'wp-pro-media-widgets' ),
-					'chevron'       => esc_html__( 'Chevron, thin', 'wp-pro-media-widgets' ),
-					'chevron-bold'  => esc_html__( 'Chevron, bold', 'wp-pro-media-widgets' ),
-					'triangle'      => esc_html__( 'Triangle', 'wp-pro-media-widgets' ),
-					'circle'        => esc_html__( 'Arrow in a circle', 'wp-pro-media-widgets' ),
-					'custom'        => esc_html__( 'Custom: icon library or upload SVG', 'wp-pro-media-widgets' ),
-				),
+				'default'   => 'site',
+				'options'   => wppmw_arrow_options(),
 				'condition' => array( 'arrows' => 'yes' ),
 			)
 		);
@@ -460,6 +474,28 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 			)
 		);
 
+		$this->add_responsive_control(
+			'float_box',
+			array(
+				'label'      => esc_html__( 'Circle size', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 24, 'max' => 200 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw' => '--wppmw-float-s: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'arrows' => 'yes', 'arrow_place' => 'float' ),
+			)
+		);
+
+		$this->add_control(
+			'float_bg',
+			array(
+				'label'     => esc_html__( 'Circle colour', 'wp-pro-media-widgets' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .wppmw' => '--wppmw-float-bg: {{VALUE}};' ),
+				'condition' => array( 'arrows' => 'yes', 'arrow_place' => 'float' ),
+			)
+		);
+
 		$this->start_controls_tabs( 'tabs_arrow_colors' );
 
 		$this->start_controls_tab( 'tab_arrow_normal', array( 'label' => esc_html__( 'Normal', 'wp-pro-media-widgets' ) ) );
@@ -524,11 +560,19 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Dot style', 'wp-pro-media-widgets' ),
 				'type'    => Controls_Manager::SELECT,
-				'default' => 'outline',
-				'options' => array(
-					'outline' => esc_html__( 'Outline, current one filled', 'wp-pro-media-widgets' ),
-					'filled'  => esc_html__( 'All filled', 'wp-pro-media-widgets' ),
-				),
+				'default' => 'site',
+				'options' => wppmw_dot_options(),
+			)
+		);
+		$this->add_control(
+			'dot_icon',
+			array(
+				'label'       => 'Dot icon',
+				'type'        => Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
+				'default'     => array( 'value' => 'fas fa-star', 'library' => 'fa-solid' ),
+				'condition'   => array( 'dot_style' => 'custom' ),
 			)
 		);
 
@@ -621,15 +665,6 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 		}
 	}
 
-	private static function icon_html( $icon ) {
-		if ( empty( $icon['value'] ) ) {
-			return '';
-		}
-		ob_start();
-		Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
-		return trim( (string) ob_get_clean() );
-	}
-
 	/**
 	 * @return array{0:string,1:string} prev and next button contents
 	 */
@@ -638,11 +673,12 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 		$next  = '';
 		$prev  = '';
 		if ( 'custom' === $style ) {
-			$next = self::icon_html( isset( $s['arrow_next_icon'] ) ? $s['arrow_next_icon'] : array() );
-			$prev = self::icon_html( isset( $s['arrow_prev_icon'] ) ? $s['arrow_prev_icon'] : array() );
+			$next = wppmw_icon_html( isset( $s['arrow_next_icon'] ) ? $s['arrow_next_icon'] : array() );
+			$prev = wppmw_icon_html( isset( $s['arrow_prev_icon'] ) ? $s['arrow_prev_icon'] : array() );
 		}
 		if ( '' === $next ) {
-			$next = self::preset_arrow( 'custom' === $style ? 'line' : $style );
+			// The site's arrow is the same drawing in every widget.
+			$next = empty( $s['arrow_site'] ) ? self::preset_arrow( 'custom' === $style ? 'line' : $style ) : str_replace( 'wppmw-ico', 'wppmw__icon', wppmw_preset_arrow_svg( $style ) );
 		}
 		$mirror = '<span class="wppmw__mirror">' . $next . '</span>';
 		return array( '' !== $prev ? $prev : $mirror, $next );
@@ -654,6 +690,7 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 		if ( ! $items ) {
 			return;
 		}
+		$s    = wppmw_site_nav( $s, 'line', 'outline' );
 		$size = ! empty( $s['image_size'] ) ? $s['image_size'] : 'large';
 
 		$on    = function ( $key, $default = '' ) use ( $s ) {
@@ -661,9 +698,10 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 			return 'yes' === $v ? 'yes' : 'no';
 		};
 		$bleed = isset( $s['bleed'] ) && in_array( $s['bleed'], array( 'right', 'both' ), true ) ? $s['bleed'] : 'none';
+		$float = 'yes' === $on( 'arrows' ) && isset( $s['arrow_place'] ) && 'float' === $s['arrow_place'];
 		$delay = isset( $s['autoplay_delay'] ) && is_numeric( $s['autoplay_delay'] ) ? max( 1, min( 60, (float) $s['autoplay_delay'] ) ) : 5;
 		printf(
-			'<div class="wppmw" data-loop="%s" data-arrows="%s" data-dots="%s" data-align="%s" data-bleed="%s" data-fit="%s" data-autoplay="%s" data-delay="%d" data-hover-pause="%s" data-dot-style="%s" role="region" aria-roledescription="carousel" aria-label="%s">',
+			'<div class="wppmw" data-loop="%s" data-arrows="%s" data-dots="%s" data-align="%s" data-bleed="%s" data-fit="%s" data-autoplay="%s" data-delay="%d" data-hover-pause="%s" data-dot-style="%s"%s role="region" aria-roledescription="carousel" aria-label="%s">',
 			esc_attr( $on( 'loop' ) ),
 			esc_attr( $on( 'arrows' ) ),
 			esc_attr( $on( 'dots' ) ),
@@ -673,7 +711,8 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 			esc_attr( $on( 'autoplay' ) ),
 			(int) round( $delay * 1000 ),
 			esc_attr( $on( 'autoplay_hover', 'yes' ) ),
-			isset( $s['dot_style'] ) && 'filled' === $s['dot_style'] ? 'filled' : 'outline',
+			esc_attr( $s['dot_style'] ),
+			$float ? ' data-arrow-place="float"' : '',
 			esc_attr__( 'Media carousel', 'wp-pro-media-widgets' )
 		);
 		echo '<div class="wppmw__track" tabindex="0">';
@@ -825,9 +864,12 @@ class WPPMW_Justified_Carousel extends Widget_Base {
 		list( $prev_html, $next_html ) = $this->arrow_icons( $s );
 		echo '<div class="wppmw__nav">';
 		echo '<button type="button" class="wppmw__arrow wppmw__arrow--prev" aria-label="' . esc_attr__( 'Previous', 'wp-pro-media-widgets' ) . '">' . $prev_html . '</button>'; // phpcs:ignore
-		echo '<div class="wppmw__dots"></div>';
+		echo '<div class="wppmw__dots">' . ( $s['dot_html'] ? '<template>' . $s['dot_html'] . '</template>' : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- an icon made by Elementor, or an SVG cleaned on upload.
 		echo '<button type="button" class="wppmw__arrow wppmw__arrow--next" aria-label="' . esc_attr__( 'Next', 'wp-pro-media-widgets' ) . '">' . $next_html . '</button>'; // phpcs:ignore
 		echo '</div>';
+		if ( $float ) {
+			echo '<div class="wppmw__float" aria-hidden="true"><span class="wppmw__arrow"><span>' . $prev_html . '</span><span>' . $next_html . '</span></span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the same icons as the buttons.
+		}
 		echo '</div>';
 	}
 }

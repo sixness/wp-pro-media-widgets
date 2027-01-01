@@ -162,6 +162,28 @@
       if (onStep) steps[current].focus({ preventScroll: true });
     });
 
+    /* ---------- Float: the arrow goes where the mouse is ---------- */
+    var floater = root.querySelector('.wppmw-ts__float');
+    var canFloat = floater && n > 1 && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (canFloat) {
+      var icon = floater.firstElementChild;
+      // a link or button keeps its own click and the normal pointer
+      var free = function (e) { return e.pointerType !== 'touch' && viewport.contains(e.target) && !e.target.closest('a,button,input,select,textarea,summary,[role="button"]'); };
+      var isNext = function (e) { var r = floater.getBoundingClientRect(); return e.clientX >= r.left + r.width / 2; };
+      var follow = function (e) {
+        var on = free(e), r = floater.getBoundingClientRect(), fwd = isNext(e);
+        root.classList.toggle('is-floating', on);
+        if (!on) return;
+        icon.style.left = (e.clientX - r.left) + 'px';
+        icon.style.top = (e.clientY - r.top) + 'px';
+        floater.classList.toggle('is-next', fwd);
+        floater.classList.toggle('is-end', !!(fwd ? nextBtn : prevBtn).disabled);
+      };
+      root.addEventListener('pointermove', follow, { passive: true });
+      root.addEventListener('pointerover', follow, { passive: true });
+      root.addEventListener('pointerleave', function () { root.classList.remove('is-floating'); });
+    }
+
     /* ---------- Drag / swipe, and a click on a neighbouring slide ---------- */
     var startX = 0, startY = 0, dx = 0, dragging = false, decided = false, moved = false, startT = 0, pid = null;
     viewport.addEventListener('pointerdown', function (e) {
@@ -202,6 +224,11 @@
     viewport.addEventListener('click', function (e) {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } // a drag is not a click
       if (n < 2 || !e.detail) return;
+      if (canFloat && e.pointerType !== 'touch') {
+        if (!free(e)) return;
+        stopAuto(); go(isNext(e) ? current + 1 : current - 1); follow(e);
+        return;
+      }
       var r = slides[current].getBoundingClientRect();
       if (e.clientX > r.right) { stopAuto(); go(current + 1); }
       else if (e.clientX < r.left) { stopAuto(); go(current - 1); }

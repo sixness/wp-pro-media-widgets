@@ -50,3 +50,38 @@
 .wppmw[data-arrows="no"][data-dots="no"] .wppmw__nav{display:none}
 @media (max-width:767px){.wppmw__nav{gap:16px;margin-top:24px}.wppmw{--wppmw-dot-gap:8px;--wppmw-dot-s:9px}}
 @media (prefers-reduced-motion:reduce){.wppmw__track{scroll-behavior:auto}}
+
+/* Dot styles: short lines, squares, diamonds, an icon */
+.wppmw[data-dot-style="bar"] .wppmw__dots .wppmw__dot,.wppmw[data-dot-style="square"] .wppmw__dots .wppmw__dot,.wppmw[data-dot-style="diamond"] .wppmw__dots .wppmw__dot{background:var(--c)!important;border-radius:0!important;opacity:.4}
+.wppmw[data-dot-style="bar"] .wppmw__dots .wppmw__dot{position:relative;width:calc(var(--wppmw-dot-s,12px) * 2);height:2px;border:0!important}
+.wppmw[data-dot-style="bar"] .wppmw__dots .wppmw__dot::before{content:"";position:absolute;inset:-10px 0}
+.wppmw[data-dot-style="square"] .wppmw__dots .wppmw__dot,.wppmw[data-dot-style="diamond"] .wppmw__dots .wppmw__dot{width:calc(var(--wppmw-dot-s,12px) * .8);height:calc(var(--wppmw-dot-s,12px) * .8)}
+.wppmw[data-dot-style="diamond"] .wppmw__dots .wppmw__dot{transform:rotate(45deg)}
+.wppmw[data-dot-style="custom"]{--wppmw-dot-s:16px}
+.wppmw[data-dot-style="custom"] .wppmw__dots .wppmw__dot{height:auto;border:0!important;border-radius:0!important;background:none!important;color:var(--c)!important;opacity:.4}
+.wppmw[data-dot-style] .wppmw__dots .wppmw__dot:hover,.wppmw[data-dot-style] .wppmw__dots .wppmw__dot.is-active{opacity:1}
+.wppmw__dot svg{display:block;width:100%;height:auto;pointer-events:none}
+.wppmw__dot i{display:block;font-size:var(--wppmw-dot-s,16px)!important;line-height:1!important}
+.wppmw__dot svg [fill]:not([fill="none"]),.wppmw__dot svg:not([fill]){fill:currentColor}
+.wppmw__dot svg [stroke]:not([stroke="none"]){stroke:currentColor}
+
+/* Float: the arrow takes the place of the mouse pointer. The real buttons stay for the keyboard and for touch screens */
+.wppmw__float{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none}
+.wppmw[data-bleed="both"] .wppmw__float{left:calc(-1 * var(--wppmw-bl))}
+.wppmw[data-bleed="both"] .wppmw__float,.wppmw[data-bleed="right"] .wppmw__float{right:calc(-1 * var(--wppmw-br))}
+.wppmw__float>.wppmw__arrow>span{display:none}
+.wppmw__float:not(.is-next)>.wppmw__arrow>span:first-child,.wppmw__float.is-next>.wppmw__arrow>span:last-child{display:flex}
+@media (hover:hover) and (pointer:fine){
+.wppmw__float{display:block}
+.wppmw .wppmw__float>.wppmw__arrow{position:absolute;width:var(--wppmw-float-s,72px);height:var(--wppmw-float-s,72px);min-width:0!important;min-height:0!important;border-radius:50%!important;background:var(--wppmw-float-bg,rgba(255,255,255,.88))!important;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+/* "Arrow in a circle": it is in a circle already */
+.wppmw__float svg circle{display:none}
+.wppmw.is-floating:not(.is-dragging) .wppmw__float>.wppmw__arrow{opacity:1;transform:translate(-50%,-50%)}
+.wppmw.is-floating:not(.is-dragging) .wppmw__float.is-end>.wppmw__arrow{opacity:.35}
+.wppmw.is-floating:active .wppmw__float>.wppmw__arrow{transform:translate(-50%,-50%) scale(.88)}
+.wppmw.is-floating:not(.is-dragging) .wppmw__track{cursor:none}
+.wppmw[data-arrow-place="float"] .wppmw__nav{position:relative}
+.wppmw[data-arrow-place="float"] button.wppmw__arrow:not(:focus-visible){opacity:0;pointer-events:none}
+.wppmw[data-arrow-place="float"][data-dots="no"] .wppmw__nav{position:absolute;left:0;right:0;bottom:16px;margin:0;pointer-events:none}
+}
+.wppmw[data-arrow-place="float"] button.wppmw__arrow:focus-visible{outline:0;border-radius:50%!important;background:var(--wppmw-arrow,var(--wppmw-color))!important;color:#fff!important;opacity:1}

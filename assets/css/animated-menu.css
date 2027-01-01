@@ -49,7 +49,7 @@
 .wppmw-am.is-open .wppmw-am__toggle{visibility:hidden}
 
 /* ---------- panel (moved to the end of <body>) ---------- */
-.wppmw-am-panel{--am-pbg:#111;--am-shade:rgba(0,0,0,.45);--am-ic:#fff;--am-ic-h:var(--am-ic);--am-ic-a:var(--am-ic);--am-sc:var(--am-ic);--am-xc:var(--am-ic);--am-btc:#111;--am-btb:#fff;--am-ta:left;--am-ai:flex-start;--am-jc:center;--am-is:.35em;--am-base:0ms;--am-c-o:var(--am-ic);--am-bg-o:transparent;position:fixed;inset:0;z-index:100000;pointer-events:none;visibility:hidden;transition:visibility 0s linear var(--am-dur)}
+.wppmw-am-panel{--am-pbg:#FBFAF8;--am-shade:rgba(31,33,36,.3);--am-ic:#1F2124;--am-ic-h:var(--am-ic);--am-ic-a:var(--am-ic);--am-sc:var(--am-ic);--am-xc:var(--am-ic);--am-btc:#fff;--am-btb:#1F2124;--am-ta:left;--am-ai:flex-start;--am-jc:center;--am-is:.35em;--am-base:0ms;--am-c-o:var(--am-ic);--am-bg-o:transparent;position:fixed;inset:0;z-index:100000;pointer-events:none;visibility:hidden;transition:visibility 0s linear var(--am-dur)}
 .wppmw-am-panel[hidden]{display:none}
 .wppmw-am-panel.is-open{pointer-events:auto;visibility:visible;transition:none}
 .wppmw-am-panel *,.wppmw-am-panel *::before,.wppmw-am-panel *::after{box-sizing:border-box}
@@ -98,7 +98,8 @@
 /* Blur zoom (glass) */
 .wppmw-am-panel[data-style="blur"] .wppmw-am-panel__box{background:color-mix(in srgb,var(--am-pbg) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);opacity:0;transform:scale(1.08);transition:opacity var(--am-dur) ease,transform var(--am-dur) var(--am-ease)}
 .wppmw-am-panel[data-style="blur"].is-open .wppmw-am-panel__box{opacity:1;transform:none}
-.wppmw-am-panel[data-style="blur"]{--am-base:calc(var(--am-dur) * .25)}
+/* Glass: the page shows through, so it stays dark with white text */
+.wppmw-am-panel[data-style="blur"]{--am-pbg:#111;--am-ic:#fff;--am-btc:#111;--am-btb:#fff;--am-base:calc(var(--am-dur) * .25)}
 
 /* ---------- menu items ---------- */
 .wppmw-am-list,.wppmw-am-list .sub-menu{list-style:none!important;margin:0!important;padding:0!important}

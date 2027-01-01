@@ -339,17 +339,8 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 			array(
 				'label'   => esc_html__( 'Arrow icon', 'wp-pro-media-widgets' ),
 				'type'    => Controls_Manager::SELECT,
-				'default' => 'chevron',
-				'options' => array(
-					'chevron'      => esc_html__( 'Chevron', 'wp-pro-media-widgets' ),
-					'chevron-bold' => esc_html__( 'Chevron, bold', 'wp-pro-media-widgets' ),
-					'arrow'        => esc_html__( 'Short arrow', 'wp-pro-media-widgets' ),
-					'line'         => esc_html__( 'Long arrow, thin', 'wp-pro-media-widgets' ),
-					'line-bold'    => esc_html__( 'Long arrow, bold', 'wp-pro-media-widgets' ),
-					'triangle'     => esc_html__( 'Triangle', 'wp-pro-media-widgets' ),
-					'circle'       => esc_html__( 'Arrow in a circle', 'wp-pro-media-widgets' ),
-					'custom'       => esc_html__( 'Custom: icon library or upload SVG', 'wp-pro-media-widgets' ),
-				),
+				'default' => 'site',
+				'options' => wppmw_arrow_options(),
 				'description' => esc_html__( 'Used for the large image and the thumbnail row.', 'wp-pro-media-widgets' ),
 			)
 		);
@@ -390,6 +381,27 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'return_value' => 'yes',
+			)
+		);
+		$this->add_control(
+			'dot_style',
+			array(
+				'label'     => 'Dot style',
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'site',
+				'options'   => wppmw_dot_options(),
+				'condition' => array( 'dots' => 'yes' ),
+			)
+		);
+		$this->add_control(
+			'dot_icon',
+			array(
+				'label'       => 'Dot icon',
+				'type'        => Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
+				'default'     => array( 'value' => 'fas fa-star', 'library' => 'fa-solid' ),
+				'condition'   => array( 'dots' => 'yes', 'dot_style' => 'custom' ),
 			)
 		);
 		$this->end_controls_section();
@@ -870,7 +882,7 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 	}
 
 	protected function render() {
-		$s    = $this->get_settings_for_display();
+		$s    = wppmw_site_nav( $this->get_settings_for_display(), 'chevron' );
 		$imgs = $this->images( $s );
 		if ( ! $imgs ) {
 			if ( class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
@@ -956,13 +968,14 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--next" aria-label="' . esc_attr__( 'Next image', 'wp-pro-media-widgets' ) . '">' . ( isset( $next_float ) ? $next_float : $next_icon ) . '</button>'; // phpcs:ignore
 		}
 		if ( 'yes' === $yes( 'dots' ) && $n > 1 ) {
-			echo '<div class="wppmw-gc__dots">';
+			echo '<div class="wppmw-gc__dots" data-dot-style="' . esc_attr( $s['dot_style'] ) . '">';
 			for ( $i = 0; $i < $n; $i++ ) {
 				printf(
-					'<button type="button" class="wppmw-gc__dot%1$s" aria-label="%2$s"%3$s></button>',
+					'<button type="button" class="wppmw-gc__dot%1$s" aria-label="%2$s"%3$s>%4$s</button>',
 					0 === $i ? ' is-active' : '',
 					esc_attr( sprintf( /* translators: %d: image number */ __( 'Show image %d', 'wp-pro-media-widgets' ), $i + 1 ) ),
-					0 === $i ? ' aria-current="true"' : ''
+					0 === $i ? ' aria-current="true"' : '',
+					$s['dot_html'] // phpcs:ignore WordPress.Security.EscapeOutput -- an icon made by Elementor, or an SVG cleaned on upload.
 				);
 			}
 			echo '</div>';

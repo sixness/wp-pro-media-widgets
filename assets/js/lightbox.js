@@ -30,6 +30,15 @@
     }
   }
 
+  /* Any CSS colour: is white easier to read on it than black? See-through colours lie on a light page. */
+  function isDark(color) {
+    var x = document.createElement('canvas').getContext('2d'), d;
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1);
+    x.fillStyle = color; x.fillRect(0, 0, 1, 1);
+    d = x.getImageData(0, 0, 1, 1).data;
+    return d[0] * .299 + d[1] * .587 + d[2] * .114 < 140;
+  }
+
   function open(o) {
     if (!o || !o.src) return;
     close();
@@ -38,7 +47,7 @@
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', o.label || (o.type === 'image' ? 'Image' : 'Video'));
-    if (o.bg) lb.style.setProperty('--wppmw-lb-bg', o.bg);
+    if (o.bg) { lb.style.setProperty('--wppmw-lb-bg', o.bg); if (isDark(o.bg)) lb.classList.add('is-dark'); }
     lb._opener = o.opener || document.activeElement;
 
     var stage = document.createElement('div');
@@ -109,7 +118,7 @@
         b.type = 'button';
         b.className = 'wppmw-lb__nav wppmw-lb__nav--' + dir;
         b.setAttribute('aria-label', dir === 'prev' ? 'Previous' : 'Next');
-        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
+        b.innerHTML = window.wppmwArrows ? window.wppmwArrows[dir === 'prev' ? 0 : 1] : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
         b.addEventListener('click', function (e) { e.stopPropagation(); lb._step(dir === 'prev' ? -1 : 1); });
         return b;
       };

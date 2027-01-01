@@ -1,5 +1,5 @@
 /* WP Pro Media Widgets for Elementor — Timeline Slider */
-.wppmw-ts{--ts-h:600px;--ts-iw:55%;--ts-ol:0px;--ts-or:180px;--ts-w:calc(100% - var(--ts-ol) - var(--ts-or));--ts-gap:0px;--ts-radius:0px;--ts-px:64px;--ts-py:72px;--ts-bg:#101010;--ts-ph:rgba(0,0,0,.08);--ts-eyebrow:rgba(255,255,255,.9);--ts-title:#C9AE73;--ts-text:rgba(255,255,255,.82);--ts-link:#fff;--ts-linkh:var(--ts-title);--ts-marker:var(--ts-title);--ts-ms:10px;--ts-tl:var(--ts-title);--ts-tla:#fff;--ts-line:rgba(255,255,255,.4);--ts-tlb:56px;--ts-speed:700ms;position:relative;width:100%}
+.wppmw-ts{--ts-h:600px;--ts-iw:55%;--ts-ol:0px;--ts-or:180px;--ts-w:calc(100% - var(--ts-ol) - var(--ts-or));--ts-gap:0px;--ts-radius:0px;--ts-px:64px;--ts-py:72px;--ts-bg:#F6F5F2;--ts-ph:rgba(0,0,0,.08);--ts-eyebrow:#6B6E73;--ts-title:#1F2124;--ts-text:#4A4D52;--ts-link:#1F2124;--ts-linkh:#B86A1E;--ts-marker:#D9822B;--ts-ms:10px;--ts-tl:#6B6E73;--ts-tla:#B86A1E;--ts-line:rgba(31,33,36,.22);--ts-tlb:56px;--ts-speed:700ms;position:relative;width:100%}
 .wppmw-ts *,.wppmw-ts *::before,.wppmw-ts *::after{box-sizing:border-box}
 /* See gallery-carousel.css: keeps the height right in containers that measure the widget's natural width */
 .wppmw-ts::before{content:"";display:block;width:100vw;max-width:100%;height:0;pointer-events:none}
@@ -60,24 +60,27 @@
 .wppmw-ts .wppmw-ts__step:focus-visible{outline:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
 /* Play button over a video that opens in the lightbox: the whole image is the button */
-.wppmw-ts .wppmw-ts__play,.wppmw-ts .wppmw-ts__play:hover,.wppmw-ts .wppmw-ts__play:focus,.wppmw-ts .wppmw-ts__play:active{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;color:var(--ts-pc,#fff)}
-.wppmw-ts__play-in{display:flex;align-items:center;justify-content:center;width:var(--ts-pb,72px);height:var(--ts-pb,72px);border-radius:50%;background:var(--ts-pbg,rgba(0,0,0,.45));font-size:calc(var(--ts-pb,72px) * .38);line-height:1;transition:transform .2s}
+.wppmw-ts .wppmw-ts__play,.wppmw-ts .wppmw-ts__play:hover,.wppmw-ts .wppmw-ts__play:focus,.wppmw-ts .wppmw-ts__play:active{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;color:var(--ts-pc,#1F2124)}
+.wppmw-ts__play-in{display:flex;align-items:center;justify-content:center;width:var(--ts-pb,72px);height:var(--ts-pb,72px);border-radius:50%;background:var(--ts-pbg,rgba(255,255,255,.9));font-size:calc(var(--ts-pb,72px) * .38);line-height:1;transition:transform .2s}
 .wppmw-ts__play-in svg{width:1em;height:1em;fill:currentColor}
 .wppmw-ts__play:hover .wppmw-ts__play-in{transform:scale(1.06)}
-.wppmw-ts .wppmw-ts__play:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.wppmw-ts .wppmw-ts__play:focus-visible{outline:0}.wppmw-ts .wppmw-ts__play:focus-visible .wppmw-ts__play-in{background:var(--ts-pc,#1F2124);color:#fff}
 
 /* Arrows */
-.wppmw-ts .wppmw-ts__arrow,.wppmw-ts .wppmw-ts__arrow:focus,.wppmw-ts .wppmw-ts__arrow:active,.wppmw-ts .wppmw-ts__arrow:hover{position:absolute;z-index:3;top:var(--ts-at,50%);display:flex;align-items:center;justify-content:center;width:var(--ts-ab,48px);height:var(--ts-ab,48px);padding:0;transform:translateY(-50%);border:1px solid var(--ts-abc,rgba(255,255,255,.7));border-radius:var(--ts-ar,50%);background:var(--ts-abg,rgba(16,16,16,.45));color:var(--ts-ac,#fff);font-size:0;line-height:0;transition:background-color .2s,color .2s,border-color .2s,opacity .2s}
-.wppmw-ts .wppmw-ts__arrow:hover{background:var(--ts-abgh,var(--ts-abg,rgba(16,16,16,.75)));border-color:var(--ts-abch,var(--ts-abc,rgba(255,255,255,.7)));color:var(--ts-ach,var(--ts-ac,#fff))}
+.wppmw-ts .wppmw-ts__arrow,.wppmw-ts .wppmw-ts__arrow:focus,.wppmw-ts .wppmw-ts__arrow:active,.wppmw-ts .wppmw-ts__arrow:hover{position:absolute;z-index:3;top:var(--ts-at,50%);display:flex;align-items:center;justify-content:center;width:var(--ts-ab,48px);height:var(--ts-ab,48px);padding:0;transform:translateY(-50%);border:1px solid var(--ts-abc,rgba(31,33,36,.12));border-radius:var(--ts-ar,50%);background:var(--ts-abg,rgba(255,255,255,.88));color:var(--ts-ac,#1F2124);font-size:0;line-height:0;transition:background-color .2s,color .2s,border-color .2s,opacity .2s}
+.wppmw-ts .wppmw-ts__arrow:hover{background:var(--ts-abgh,var(--ts-abg,#fff));border-color:var(--ts-abch,var(--ts-abc,rgba(31,33,36,.12)));color:var(--ts-ach,var(--ts-ac,#1F2124))}
 .wppmw-ts .wppmw-ts__arrow--prev{left:var(--ts-ao,28px)}
 .wppmw-ts .wppmw-ts__arrow--next{right:var(--ts-ao,28px)}
 .wppmw-ts[data-arrows="hover"] .wppmw-ts__arrow{opacity:0}
 .wppmw-ts[data-arrows="hover"]:hover .wppmw-ts__arrow:not([disabled]),.wppmw-ts[data-arrows="hover"] .wppmw-ts__arrow:focus-visible{opacity:1}
 @media (hover:none){.wppmw-ts[data-arrows="hover"] .wppmw-ts__arrow:not([disabled]){opacity:1}}
 .wppmw-ts .wppmw-ts__arrow[disabled]{opacity:.35;cursor:default}
-.wppmw-ts .wppmw-ts__arrow:focus-visible{outline:2px solid var(--ts-ac,#fff);outline-offset:3px}
+.wppmw-ts .wppmw-ts__arrow:focus-visible{outline:0;background:var(--ts-ac,#1F2124);color:var(--ts-abg,#fff)}
 .wppmw-ts__arrow svg{display:block;width:var(--ts-as,18px);height:auto;max-width:none}
 .wppmw-ts__arrow .wppmw-ico--line{width:calc(var(--ts-as,18px) * 1.3)}
+/* "Arrow in a circle": the button is the circle already, so the icon's own circle stays out */
+.wppmw-ts__arrow .wppmw-ico circle{display:none}
+.wppmw-ts__arrow .wppmw-ico:has(circle){width:calc(var(--ts-as,18px) * 1.7)}
 /* one-colour custom SVGs follow the arrow colour */
 .wppmw-ts__arrow svg:not(.wppmw-ico) [fill]:not([fill="none"]),.wppmw-ts__arrow svg:not(.wppmw-ico)[fill]:not([fill="none"]),.wppmw-ts__arrow svg:not(.wppmw-ico):not([fill]) path:not([fill]):not([stroke]){fill:currentColor}
 .wppmw-ts__arrow svg:not(.wppmw-ico) [stroke]:not([stroke="none"]){stroke:currentColor}
@@ -108,3 +111,21 @@
 .wppmw-ts .wppmw-ts__arrow--next{right:calc(var(--ts-or) + var(--ts-ao,16px))}
 }
 @media (prefers-reduced-motion:reduce){.wppmw-ts__body>*,.wppmw-ts__play-in{transition:none}}
+
+/* Float: the arrow takes the place of the mouse pointer. The real buttons stay for the keyboard and for touch screens */
+.wppmw-ts__float{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none}
+.wppmw-ts__float>.wppmw-ts__arrow>span{display:none}
+.wppmw-ts__float:not(.is-next)>.wppmw-ts__arrow>span:first-child,.wppmw-ts__float.is-next>.wppmw-ts__arrow>span:last-child{display:flex}
+@media (hover:hover) and (pointer:fine){
+.wppmw-ts__float{display:block}
+.wppmw-ts .wppmw-ts__float>.wppmw-ts__arrow{--ts-ab0:var(--ts-ab,72px);--ts-as0:var(--ts-as,24px);right:auto;width:var(--ts-ab0);height:var(--ts-ab0);opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.wppmw-ts__float svg{width:var(--ts-as0)}
+.wppmw-ts__float .wppmw-ico--line{width:calc(var(--ts-as0) * 1.3)}
+.wppmw-ts__float .wppmw-ico:has(circle){width:calc(var(--ts-as0) * 1.7)}
+.wppmw-ts__float i{font-size:var(--ts-as0)}
+.wppmw-ts.is-floating .wppmw-ts__float>.wppmw-ts__arrow{opacity:1;transform:translate(-50%,-50%)}
+.wppmw-ts.is-floating .wppmw-ts__float.is-end>.wppmw-ts__arrow{opacity:.35}
+.wppmw-ts.is-floating:active .wppmw-ts__float>.wppmw-ts__arrow{transform:translate(-50%,-50%) scale(.88)}
+.wppmw-ts.is-floating .wppmw-ts__viewport{cursor:none}
+.wppmw-ts[data-arrows="float"] button.wppmw-ts__arrow:not(:focus-visible){opacity:0;pointer-events:none}
+}
