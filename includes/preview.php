@@ -1,27 +1,96 @@
 <?php
 /**
- * The real widgets with sample content, shown in the frame of wp-admin › WP Pro Widgets. Only for administrators.
+ * The real widgets with sample content, shown in the frame of wp-admin › WP Pro Widgets. For administrators, and for visitors
+ * where the shortcode [wppmw_demo] is used.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Address of a sample: for administrators with a nonce, or open to visitors where the demo shortcode is used. */
+function wppmw_demo_url( $slug, $style, $public = false ) {
+	$url = add_query_arg( array( 'wppmw_preview' => $slug, 'style' => $style ), home_url( '/' ) );
+	return $public ? add_query_arg( 'key', wppmw_demo_key( $slug ), $url ) : wp_nonce_url( $url, 'wppmw_preview' );
+}
+
+/** Only the demo shortcode prints this key, so samples stay closed on sites that don't use it. */
+function wppmw_demo_key( $slug ) {
+	return substr( wp_hash( 'wppmw_demo_' . $slug ), 0, 16 );
+}
+
 add_action(
 	'template_redirect',
 	function () {
-		if ( empty( $_GET['wppmw_preview'] ) ) {
+		if ( empty( $_GET['wppmw_preview'] ) || ! is_string( $_GET['wppmw_preview'] ) ) {
 			return;
 		}
-		$slug = sanitize_key( wp_unslash( $_GET['wppmw_preview'] ) );
-		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
-		if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $nonce, 'wppmw_preview' ) || ! isset( wppmw_widgets()[ $slug ] ) || ! did_action( 'elementor/loaded' ) ) {
+		$slug  = sanitize_key( wp_unslash( $_GET['wppmw_preview'] ) );
+		$get   = function ( $name ) {
+			return isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? sanitize_text_field( wp_unslash( $_GET[ $name ] ) ) : '';
+		};
+		$admin = current_user_can( 'manage_options' ) && wp_verify_nonce( $get( '_wpnonce' ), 'wppmw_preview' );
+		$open  = hash_equals( wppmw_demo_key( $slug ), $get( 'key' ) );
+		if ( ( ! $admin && ! $open ) || ! isset( wppmw_widgets()[ $slug ] ) || ! did_action( 'elementor/loaded' ) ) {
 			wp_die( 'Not available.', '', array( 'response' => 403 ) );
 		}
-		nocache_headers();
-		wppmw_preview_page( $slug, isset( $_GET['style'] ) ? absint( $_GET['style'] ) : 0 );
+		if ( $admin ) {
+			nocache_headers();
+		}
+		header( 'X-Robots-Tag: noindex' );
+		wppmw_preview_page( $slug, absint( $get( 'style' ) ) );
 		exit;
 	},
 	0
+);
+
+/* [wppmw_demo widget="media-box"]: the demo of a widget on a normal page. */
+add_shortcode(
+	'wppmw_demo',
+	function ( $atts ) {
+		$atts   = shortcode_atts( array( 'widget' => '' ), $atts );
+		$slug   = sanitize_key( $atts['widget'] );
+		$widget = did_action( 'elementor/loaded' ) && isset( wppmw_cards()[ $slug ] ) ? \Elementor\Plugin::$instance->widgets_manager->get_widget_types( wppmw_widget_name( $slug ) ) : null;
+		if ( ! $widget ) {
+			return '';
+		}
+		wp_enqueue_style( 'wppmw-dashboard', WPPMW_URL . 'assets/css/dashboard.css', array( 'dashicons' ), WPPMW_VERSION );
+		wp_enqueue_script( 'wppmw-dashboard', WPPMW_URL . 'assets/js/dashboard.js', array(), WPPMW_VERSION, true );
+		ob_start();
+		echo '<div class="wppmw-d wppmw-v wppmw-pub">';
+		wppmw_demo_box( $slug, true );
+		echo '</div>';
+		return ob_get_clean();
+	}
+);
+
+/* [wppmw_cards link="/widgets/" skip="media-box" max="4"]: the widgets as cards that link to {link}{name}. */
+add_shortcode(
+	'wppmw_cards',
+	function ( $atts ) {
+		$atts   = shortcode_atts( array( 'link' => '/widgets/', 'skip' => '', 'max' => 0 ), $atts );
+		$cards  = array_diff_key( wppmw_cards(), array( sanitize_key( $atts['skip'] ) => 1 ) );
+		$groups = wppmw_groups();
+		if ( isset( wppmw_cards()[ $atts['skip'] ] ) ) {
+			// The same group first.
+			$same = wppmw_cards()[ $atts['skip'] ][2];
+			$cards = array_filter( $cards, function ( $c ) use ( $same ) { return $c[2] === $same; } ) + $cards;
+		}
+		if ( (int) $atts['max'] > 0 ) {
+			$cards = array_slice( $cards, 0, (int) $atts['max'], true );
+		}
+		wp_enqueue_style( 'wppmw-dashboard', WPPMW_URL . 'assets/css/dashboard.css', array( 'dashicons' ), WPPMW_VERSION );
+		$out = '<div class="wppmw-d wppmw-pub"><div class="wppmw-c">';
+		foreach ( $cards as $slug => $c ) {
+			$out .= sprintf(
+				'<a href="%1$s"><img src="%2$s" alt="" width="640" height="420" loading="lazy"><strong>%3$s</strong><small>%4$s</small></a>',
+				esc_url( trailingslashit( $atts['link'] ) . sanitize_title( $c[0] ) . '/' ),
+				esc_url( WPPMW_URL . 'assets/img/thumbs/' . $slug . '-1.webp?v=' . WPPMW_VERSION ),
+				esc_html( $c[0] ),
+				esc_html( $groups[ $c[2] ] )
+			);
+		}
+		return $out . '</div></div>';
+	}
 );
 
 function wppmw_preview_page( $slug, $style ) {
@@ -105,50 +174,51 @@ function wppmw_preview_menu() {
 	return $out . '</ul>';
 }
 
-/** Ready styles of a widget: array( name, settings that differ from the sample ). The first one is the sample itself. */
+/** Ready styles of a widget: array( name, settings that differ from the sample, the same
+ * settings in the words of the Elementor panel ). The first one is the sample itself. */
 function wppmw_preview_styles( $slug ) {
 	$video = array( 'url' => WPPMW_URL . 'assets/img/demo/demo.mp4', 'id' => '' );
 	$all   = array(
 		'justified-carousel' => array(
-			array( 'Line arrows', array( 'arrow_style' => 'line', 'dot_style' => 'outline' ) ),
-			array( 'Centred, filled dots', array( 'align' => 'center', 'arrow_style' => 'chevron', 'dot_style' => 'filled' ) ),
-			array( 'Edge to edge, autoplay', array( 'bleed' => 'both', 'autoplay' => 'yes', 'arrows' => '' ) ),
+			array( 'Line arrows', array( 'arrow_style' => 'line', 'dot_style' => 'outline' ), 'Arrow icon: Long arrow, thin · Dot style: Outline, current one filled' ),
+			array( 'Centred, filled dots', array( 'align' => 'center', 'arrow_style' => 'chevron', 'dot_style' => 'filled' ), 'Snap items to: Centre · Arrow icon: Chevron, thin · Dot style: All filled' ),
+			array( 'Edge to edge, autoplay', array( 'bleed' => 'both', 'autoplay' => 'yes', 'arrows' => '' ), 'Stretch to screen edge: Both sides · Autoplay: On · Arrows: Off' ),
 		),
 		'gallery-carousel'   => array(
-			array( 'Thumbnails', array( 'thumbs' => 'yes', 'arrows' => 'always' ) ),
-			array( 'Dots only', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'always', 'arrow_style' => 'circle' ) ),
-			array( 'Fade, autoplay', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'none', 'effect' => 'fade', 'autoplay' => 'yes' ) ),
+			array( 'Thumbnails', array( 'thumbs' => 'yes', 'arrows' => 'always' ), 'Show thumbnails: On · Arrows on the large image: Always' ),
+			array( 'Dots only', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'always', 'arrow_style' => 'circle' ), 'Show thumbnails: Off · Dots on the large image: On · Arrows on the large image: Always · Arrow icon: Arrow in a circle' ),
+			array( 'Fade, autoplay', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'none', 'effect' => 'fade', 'autoplay' => 'yes' ), 'Show thumbnails: Off · Dots on the large image: On · Arrows on the large image: Hidden · Transition: Fade · Autoplay: On' ),
 		),
 		'masonry-gallery'    => array(
-			array( 'Filter buttons', array( 'show_filter' => 'yes' ) ),
-			array( 'Captions under', array( 'show_filter' => '', 'captions' => 'under' ) ),
-			array( 'Captions on hover', array( 'show_filter' => '', 'captions' => 'over' ) ),
+			array( 'Filter buttons', array( 'show_filter' => 'yes' ), 'Filter buttons: On' ),
+			array( 'Captions under', array( 'show_filter' => '', 'captions' => 'under' ), 'Filter buttons: Off · Captions: Under the picture' ),
+			array( 'Captions on hover', array( 'show_filter' => '', 'captions' => 'over' ), 'Filter buttons: Off · Captions: On the picture, on mouse over' ),
 		),
 		'media-box'          => array(
-			array( 'Image, zoom on hover', array( 'media_type' => 'image', 'hover_zoom' => 'yes', 'on_click' => 'lightbox' ) ),
-			array( 'Video, click to play', array( 'media_type' => 'video', 'video_source' => 'library', 'video_file' => $video, 'play_mode' => 'click', 'click_loop' => 'yes' ) ),
-			array( 'Video, plays by itself', array( 'media_type' => 'video', 'video_source' => 'library', 'video_file' => $video, 'play_mode' => 'auto' ) ),
+			array( 'Image, zoom on hover', array( 'media_type' => 'image', 'hover_zoom' => 'yes', 'on_click' => 'lightbox' ), 'Type: Image · Zoom on hover: On · On click: Open in a lightbox' ),
+			array( 'Video, click to play', array( 'media_type' => 'video', 'video_source' => 'library', 'video_file' => $video, 'play_mode' => 'click', 'click_loop' => 'yes' ), 'Type: Video · Video from: Media Library · Play: On click · Loop: On' ),
+			array( 'Video, plays by itself', array( 'media_type' => 'video', 'video_source' => 'library', 'video_file' => $video, 'play_mode' => 'auto' ), 'Type: Video · Video from: Media Library · Play: Autoplay (muted, loop)' ),
 		),
 		'timeline-slider'    => array(
-			array( 'Next slide shows', array( 'offset_side' => 'right', 'side' => 'left' ) ),
-			array( 'Image on the right', array( 'offset_side' => 'left', 'side' => 'right', 'arrow_style' => 'line' ) ),
-			array( 'Full width', array( 'offset_side' => 'none', 'side' => 'left', 'arrow_style' => 'circle' ) ),
+			array( 'Next slide shows', array( 'offset_side' => 'right', 'side' => 'left' ), 'Offset: Right · Image side: Left' ),
+			array( 'Image on the right', array( 'offset_side' => 'left', 'side' => 'right', 'arrow_style' => 'line' ), 'Offset: Left · Image side: Right · Arrow icon: Long arrow, thin' ),
+			array( 'Full width', array( 'offset_side' => 'none', 'side' => 'left', 'arrow_style' => 'circle' ), 'Offset: None · Image side: Left · Arrow icon: Arrow in a circle' ),
 		),
 		'scroll-scenes'      => array(
-			array( 'Fade with the scroll', array( 'effect' => 'scroll' ) ),
-			array( 'Fade by itself', array( 'effect' => 'fade' ) ),
-			array( 'Wipe up', array( 'effect' => 'wipe' ) ),
+			array( 'Fade with the scroll', array( 'effect' => 'scroll' ), 'Background change: Fade with the scroll' ),
+			array( 'Fade by itself', array( 'effect' => 'fade' ), 'Background change: Fade by itself' ),
+			array( 'Wipe up', array( 'effect' => 'wipe' ), 'Background change: Wipe up with the scroll' ),
 		),
 		'interactive-map'    => array(
-			array( 'Numbers, card on the right', array( 'marker_shape' => 'number', 'card_position' => 'right', 'card_skin' => 'notched' ) ),
-			array( 'Pins, framed card', array( 'marker_shape' => 'pin', 'card_position' => 'left', 'card_skin' => 'framed' ) ),
-			array( 'Photo, map and text', array( 'marker_shape' => 'number', 'card_position' => 'split', 'card_skin' => 'plain' ) ),
+			array( 'Numbers, card on the right', array( 'marker_shape' => 'number', 'card_position' => 'right', 'card_skin' => 'notched' ), 'Marker shape: Circle with its number (1, 2, 3…) · Card position: Right of the map · Frame: Notched frame (top & bottom)' ),
+			array( 'Pins, framed card', array( 'marker_shape' => 'pin', 'card_position' => 'left', 'card_skin' => 'framed' ), 'Marker shape: Pin with an icon, or your image · Card position: Left of the map · Frame: Double frame, straight' ),
+			array( 'Photo, map and text', array( 'marker_shape' => 'number', 'card_position' => 'split', 'card_skin' => 'plain' ), 'Marker shape: Circle with its number (1, 2, 3…) · Card position: Text below the map, large image beside · Frame: Plain box' ),
 		),
 		'animated-menu'      => array(
-			array( 'Fullscreen', array( 'style' => 'overlay' ) ),
-			array( 'Side drawer', array( 'style' => 'drawer-right' ) ),
-			array( 'Circle', array( 'style' => 'circle', 'panel_bg' => '#1D5A55' ) ),
-			array( 'Glass', array( 'style' => 'blur' ) ),
+			array( 'Fullscreen', array( 'style' => 'overlay' ), 'Menu opens as: Fullscreen overlay (fade)' ),
+			array( 'Side drawer', array( 'style' => 'drawer-right' ), 'Menu opens as: Side drawer from the right' ),
+			array( 'Circle', array( 'style' => 'circle', 'panel_bg' => '#1D5A55' ), 'Menu opens as: Circle expand (from the button)' ),
+			array( 'Glass', array( 'style' => 'blur' ), 'Menu opens as: Blur zoom (glass)' ),
 		),
 	);
 	return isset( $all[ $slug ] ) ? $all[ $slug ] : array();

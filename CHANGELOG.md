@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0 — 2027-01-01
+- Details links open the widget's own page on WP Pro (wpprodesign.com/widgets/…).
+- Shortcode **[wppmw_demo widget="media-box"]** puts the live demo of a widget on a normal page, and **[wppmw_cards]** lists the widgets as cards. Both are made for the WP Pro guide pages.
+
 ## 1.12.0 — 2027-01-01
 - New page **WP Pro Widgets** in wp-admin: every widget as a card with a picture, categories, where it is used, an on/off switch and a link to its guide on WP Pro.
 - **On/off** decides if a widget is offered in the Elementor panel. Pages that already use a widget keep showing it when it is off.

@@ -1,8 +1,7 @@
 /* WP Pro Media Widgets — wp-admin › WP Pro Widgets */
 (function () {
   'use strict';
-  var root = document.querySelector('.wppmw-d');
-  if (!root) return;
+  [].forEach.call(document.querySelectorAll('.wppmw-d'), function (root) {
   var all = function (q) { return [].slice.call(root.querySelectorAll(q)); };
   var one = function (q) { return root.querySelector(q); };
   var msg = one('.wppmw-d__msg');
@@ -67,4 +66,5 @@
   addEventListener('resize', fit);
   fit();
   show(0);
+  });
 })();

@@ -85,6 +85,24 @@
 .wppmw-v__more a{padding:10px 18px;border-radius:6px;background:#fff;color:var(--n);font-size:14px;text-decoration:none;box-shadow:none;outline:0}
 .wppmw-v__more small{display:block;font-size:12px;opacity:.7}
 .wppmw-v__more a:hover,.wppmw-v__more a:focus-visible{background:var(--n);color:#fff}
+/* on normal pages: keep the theme's button and link styles out */
+.wppmw-pub{max-width:none;color:var(--n)}
+.wppmw-pub *{box-sizing:border-box}
+.wppmw-pub.wppmw-pub button,.wppmw-pub.wppmw-pub button:hover,.wppmw-pub.wppmw-pub button:focus{border:0;box-shadow:none;text-shadow:none;letter-spacing:0;text-transform:none;font-family:inherit;font-weight:400;white-space:normal;background-image:none;transform:none}
+.wppmw-pub.wppmw-pub .wppmw-v__bar button{background-color:transparent;color:var(--n);padding:0;border-radius:4px;font-size:14px;min-height:0}
+.wppmw-pub.wppmw-pub .wppmw-v__bar button:hover,.wppmw-pub.wppmw-pub .wppmw-v__bar button:focus-visible{background-color:#e9edf4}
+.wppmw-pub.wppmw-pub .wppmw-v__bar .wppmw-v__size .is-on{background-color:var(--n);color:#fff}
+.wppmw-pub.wppmw-pub .wppmw-v__list button{background-color:transparent;color:#c9d3e0;padding:8px;border-radius:6px;font-size:13px;line-height:1.5}
+.wppmw-pub.wppmw-pub .wppmw-v__list button:hover,.wppmw-pub.wppmw-pub .wppmw-v__list button:focus-visible{background-color:#213d60;color:#fff}
+.wppmw-pub.wppmw-pub .wppmw-v__list .is-on,.wppmw-pub.wppmw-pub .wppmw-v__list .is-on:hover,.wppmw-pub.wppmw-pub .wppmw-v__list .is-on:focus-visible{background-color:#2f7f79;color:#fff}
+.wppmw-pub.wppmw-pub a{text-transform:none;letter-spacing:0;font-family:inherit}
+.wppmw-pub.wppmw-pub .wppmw-v__open{color:#fff;font-size:13px;font-weight:400;text-decoration:none}
+.wppmw-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.wppmw-c a,.wppmw-c a:hover,.wppmw-c a:focus{display:block;padding:12px 12px 16px;border:1px solid var(--l);border-radius:10px;background:#fff;text-decoration:none;color:var(--n);outline:0;transition:box-shadow .2s,border-color .2s}
+.wppmw-c a:hover,.wppmw-c a:focus-visible{box-shadow:0 6px 22px rgba(16,36,62,.14);border-color:#2f7f79}
+.wppmw-c img{display:block;width:100%;height:auto;aspect-ratio:640/420;object-fit:cover;border-radius:6px;background:#eef1f5}
+.wppmw-c strong{display:block;margin-top:14px;font-size:16px;line-height:1.4;font-weight:600}
+.wppmw-c small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#50575e}
 @media(hover:none){.wppmw-d__act{opacity:1;background:none;align-items:flex-end;padding-bottom:12px}}
 @media(max-width:960px){.wppmw-d__box{grid-template-columns:1fr}.wppmw-d__side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--l)}.wppmw-d__side strong,.wppmw-d__side small{display:none}.wppmw-d__side button,.wppmw-d__side a{width:auto;white-space:nowrap;border-width:0 1px 0 0;border-right:1px solid var(--l)}.wppmw-d__grid{padding:14px;gap:14px}}
 @media(max-width:1100px){.wppmw-v__hero{grid-template-columns:1fr}.wppmw-v__art{max-width:560px}.wppmw-v__demo{grid-template-columns:1fr}.wppmw-v__side{height:auto}.wppmw-v__list{display:flex;overflow-x:auto}.wppmw-v__list button{flex:0 0 170px}}
