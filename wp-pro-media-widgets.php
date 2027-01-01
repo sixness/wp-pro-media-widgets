@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       WP Pro Media Widgets for Elementor
- * Description:       Media widgets for Elementor by WP Pro Design: Justified Media Carousel (images and videos at one height, each as wide as its own ratio), Thumbnail Gallery Carousel (a large image with a thumbnail row, slide or fade), Timeline Slider (slides with an image or video and text, moved by a timeline, with the neighbouring slides showing at the sides), Masonry Gallery (photos at their own ratio with YouTube / Vimeo videos between them, filter buttons and a shared lightbox) and Media Box (an image or video in a box sized by width, height or aspect ratio per device, with autoplay / hover / click-to-play, link or lightbox, and custom-field sources).
- * Version:           1.11.0
+ * Description:       Media widgets for Elementor by WP Pro Design: Justified Media Carousel (images and videos at one height, each as wide as its own ratio), Thumbnail Gallery Carousel (a large image with a thumbnail row, slide or fade), Timeline Slider (slides with an image or video and text, moved by a timeline, with the neighbouring slides showing at the sides), Masonry Gallery (photos at their own ratio with YouTube / Vimeo videos between them, filter buttons and a shared lightbox), Scroll Scenes (a full-screen image or video background that stays in place while scenes, each a container for any widgets, scroll over it) and Media Box (an image or video in a box sized by width, height or aspect ratio per device, with autoplay / hover / click-to-play, link or lightbox, and custom-field sources).
+ * Version:           1.11.1
  * Last Updated:      2027-01-01
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPPMW_VERSION', '1.11.0' );
+define( 'WPPMW_VERSION', '1.11.1' );
 define( 'WPPMW_GITHUB_REPO', 'sixness/wp-pro-media-widgets' );
 define( 'WPPMW_FILE', __FILE__ );
 define( 'WPPMW_URL', plugin_dir_url( __FILE__ ) );
@@ -42,6 +42,7 @@ function wppmw_widgets() {
 		'timeline-slider'    => array( 'WPPMW_Timeline_Slider', 'class-wppmw-timeline-slider.php', true, true ),
 		'masonry-gallery'    => array( 'WPPMW_Masonry_Gallery', 'class-wppmw-masonry-gallery.php', true, true ),
 		'animated-menu'      => array( 'WPPMW_Animated_Menu', 'class-wppmw-animated-menu.php', true, true ),
+		'scroll-scenes'      => array( 'WPPMW_Scroll_Scenes', 'class-wppmw-scroll-scenes.php', true, true ),
 	);
 }
 
@@ -89,12 +90,33 @@ function wppmw_old_plugin_active() {
 	return defined( 'WPP_JC_VERSION' );
 }
 
+/**
+ * Scroll Scenes holds containers, so it needs Elementor's Nested Elements (on by default with Container).
+ */
+function wppmw_nesting_available() {
+	return class_exists( '\\Elementor\\Modules\\NestedElements\\Base\\Widget_Nested_Base' )
+		&& \Elementor\Plugin::$instance->experiments->is_feature_active( 'nested-elements' );
+}
+
+add_action(
+	'elementor/editor/before_enqueue_scripts',
+	function () {
+		if ( wppmw_nesting_available() ) {
+			wp_enqueue_script( 'wppmw-editor-nested', WPPMW_URL . 'assets/js/editor-nested.js', array( 'nested-elements' ), WPPMW_VERSION, true );
+		}
+	},
+	20
+);
+
 add_action(
 	'elementor/widgets/register',
 	function ( $widgets_manager ) {
 		foreach ( wppmw_widgets() as $slug => $w ) {
 			if ( 'justified-carousel' === $slug && wppmw_old_plugin_active() ) {
 				continue; // Old plugin still active: let it keep the widget until it's deactivated.
+			}
+			if ( 'scroll-scenes' === $slug && ! wppmw_nesting_available() ) {
+				continue; // Needs Elementor's containers and nested elements.
 			}
 			require_once WPPMW_PATH . 'includes/widgets/' . $w[1];
 			$widgets_manager->register( new $w[0]() );
