@@ -22,6 +22,7 @@
     var nextBtn = root.querySelector('.wppmw-gc__arrow--next');
     var strip = root.querySelector('.wppmw-gc__strip');
     var thumbs = strip ? [].slice.call(strip.querySelectorAll('.wppmw-gc__thumb')) : [];
+    var dots = [].slice.call(root.querySelectorAll('.wppmw-gc__dot'));
     var tPrev = root.querySelector('.wppmw-gc__tnav--prev');
     var tNext = root.querySelector('.wppmw-gc__tnav--next');
 
@@ -105,7 +106,8 @@
         if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
         [].forEach.call(s.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', on ? '0' : '-1'); });
       });
-      thumbs.forEach(function (t, k) {
+      thumbs.concat(dots).forEach(function (t, k) {
+        k = k % n;
         var on = k === current;
         t.classList.toggle('is-active', on);
         if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
@@ -133,6 +135,9 @@
     }
     thumbs.forEach(function (t, k) {
       t.addEventListener('click', function () { stopAuto(); go(k); });
+    });
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () { stopAuto(); go(k); });
     });
     if (strip) {
       [[tPrev, -1], [tNext, 1]].forEach(function (p) {

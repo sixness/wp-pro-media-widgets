@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 — 2027-01-01
+- Interactive Map: markers can take their name, text, photo and link from a **post** (any post type), so you edit the content in one place. The link is the post's page, a custom field, or none; an empty field hides the button.
+- Interactive Map: new marker shape **Circle with a number**, new layout **Text below the map, large image beside** (the photo changes with the marker), a title above the map, a button style with a line under the text, a line above the text, and a switch for the name in capital letters.
+- Thumbnail Gallery Carousel: new **Dots** on the large image (size, space, corners and colours; a small bar works too) and a blur behind the arrows.
+- Thumbnail Gallery Carousel: a card in a loop grid no longer grows wider than its column.
+
 ## 1.10.0 — 2026-12-30
 - New widget: **Animated Menu** — a menu button that opens a WordPress menu (Appearance › Menus) with an animation.
   - **Opens as**: fullscreen overlay, circle expanding from the button, side drawer (right or left), bottom sheet (drag down to close on phones), drop-down from the top, curtain (two halves meet) or blur zoom (glass).
