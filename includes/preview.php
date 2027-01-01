@@ -197,16 +197,18 @@ function wppmw_preview_styles( $slug ) {
 			array( 'Line arrows', array( 'arrow_style' => 'line', 'dot_style' => 'outline' ), 'Arrow icon: Long arrow, thin · Dot style: Outline, current one filled' ),
 			array( 'Centred, filled dots', array( 'align' => 'center', 'arrow_style' => 'chevron', 'dot_style' => 'filled' ), 'Snap items to: Centre · Arrow icon: Chevron, thin · Dot style: All filled' ),
 			array( 'Edge to edge, autoplay', array( 'bleed' => 'both', 'autoplay' => 'yes', 'arrows' => '' ), 'Stretch to screen edge: Both sides · Autoplay: On · Arrows: Off' ),
+			array( 'Arrow follows the mouse', array( 'arrow_place' => 'float', 'arrow_style' => 'line' ), 'Arrow position: Float: follow the mouse · Arrow icon: Long arrow, thin. Move the mouse over the photos' ),
 		),
 		'gallery-carousel'   => array(
 			array( 'Thumbnails', array( 'thumbs' => 'yes', 'arrows' => 'always' ), 'Show thumbnails: On · Arrows on the large image: Always' ),
 			array( 'Dots only', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'always', 'arrow_style' => 'circle' ), 'Show thumbnails: Off · Dots on the large image: On · Arrows on the large image: Always · Arrow icon: Arrow in a circle' ),
 			array( 'Fade, autoplay', array( 'thumbs' => '', 'dots' => 'yes', 'arrows' => 'none', 'effect' => 'fade', 'autoplay' => 'yes' ), 'Show thumbnails: Off · Dots on the large image: On · Arrows on the large image: Hidden · Transition: Fade · Autoplay: On' ),
+			array( 'Arrow follows the mouse', array( 'thumbs' => 'yes', 'arrows' => 'float', 'arrow_style' => 'line' ), 'Arrows on the large image: Float: follow the mouse · Arrow icon: Long arrow, thin. Move the mouse over the large photo' ),
 		),
 		'masonry-gallery'    => array(
-			array( 'Filter buttons', array( 'show_filter' => 'yes' ), 'Filter buttons: On' ),
-			array( 'Captions under', array( 'show_filter' => '', 'captions' => 'under' ), 'Filter buttons: Off · Captions: Under the picture' ),
-			array( 'Captions on hover', array( 'show_filter' => '', 'captions' => 'over' ), 'Filter buttons: Off · Captions: On the picture, on mouse over' ),
+			array( 'Filter buttons', array( 'show_filter' => 'yes' ), 'Filter buttons: On · The pool at sunset is a video: Play by itself: On' ),
+			array( 'Captions under', array( 'show_filter' => '', 'captions' => 'under' ), 'Filter buttons: Off · Captions: Under the picture · The pool at sunset is a video: Play by itself: On' ),
+			array( 'Captions on hover', array( 'show_filter' => '', 'captions' => 'over' ), 'Filter buttons: Off · Captions: On the picture, on mouse over · The pool at sunset is a video: Play by itself: On' ),
 		),
 		'media-box'          => array(
 			array( 'Image, zoom on hover', array( 'media_type' => 'image', 'hover_zoom' => 'yes', 'on_click' => 'lightbox' ), 'Type: Image · Zoom on hover: On · On click: Open in a lightbox' ),
@@ -217,6 +219,7 @@ function wppmw_preview_styles( $slug ) {
 			array( 'Next slide shows', array( 'offset_side' => 'right', 'side' => 'left' ), 'Offset: Right · Image side: Left' ),
 			array( 'Image on the right', array( 'offset_side' => 'left', 'side' => 'right', 'arrow_style' => 'line' ), 'Offset: Left · Image side: Right · Arrow icon: Long arrow, thin' ),
 			array( 'Full width', array( 'offset_side' => 'none', 'side' => 'left', 'arrow_style' => 'circle' ), 'Offset: None · Image side: Left · Arrow icon: Arrow in a circle' ),
+			array( 'Arrow follows the mouse', array( 'offset_side' => 'right', 'side' => 'left', 'arrows' => 'float', 'arrow_style' => 'line' ), 'Arrows: Float: follow the mouse · Arrow icon: Long arrow, thin. Move the mouse over the slides' ),
 		),
 		'scroll-scenes'      => array(
 			array( 'Fade with the scroll', array( 'effect' => 'scroll' ), 'Background change: Fade with the scroll' ),
@@ -259,6 +262,10 @@ function wppmw_preview_data( $slug, $style = 0 ) {
 			break;
 		case 'masonry-gallery':
 			foreach ( array( array( 1, 'Resort', 'Sunset by the pool' ), array( 2, 'Rooms', 'Garden room' ), array( 5, 'Resort', 'Sea terrace' ), array( 4, 'Rooms', 'Spa suite' ), array( 6, 'Resort', 'Palm garden' ), array( 3, 'Resort', 'Pool deck' ) ) as $i => $t ) {
+				if ( 1 === $t[0] ) { // one video between the photos, playing by itself
+					$set['items'][] = array( '_id' => 'demo00' . $i, 'type' => 'video', 'video_url' => WPPMW_URL . 'assets/img/demo/pool.mp4', 'cover' => $img( 1 ), 'ratio' => '3:2', 'autoplay' => 'yes', 'filters' => $t[1], 'caption' => $t[2] );
+					continue;
+				}
 				$set['items'][] = array( '_id' => 'demo00' . $i, 'type' => 'photos', 'photos' => array( $img( $t[0] ) ), 'filters' => $t[1], 'caption' => $t[2] );
 			}
 			break;

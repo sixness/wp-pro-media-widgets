@@ -109,6 +109,17 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 			)
 		);
 		$r->add_control(
+			'autoplay',
+			array(
+				'label'        => esc_html__( 'Play by itself', 'wp-pro-media-widgets' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Muted and in a loop, only while it is on the screen. A click still opens the video with sound.', 'wp-pro-media-widgets' ),
+				'condition'    => array( 'type' => 'video' ),
+			)
+		);
+		$r->add_control(
 			'width',
 			array(
 				'label'   => esc_html__( 'Width', 'wp-pro-media-widgets' ),
@@ -369,7 +380,7 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 						}
 					}
 				}
-				$out[] = array_merge( $base, $cover, array( 'video' => $v, 'ratio' => $ratio ? $ratio : 16 / 9 ) );
+				$out[] = array_merge( $base, $cover, array( 'video' => $v, 'auto' => isset( $row['autoplay'] ) && 'yes' === $row['autoplay'], 'ratio' => $ratio ? $ratio : 16 / 9 ) );
 				continue;
 			}
 			$photos = isset( $row['photos'] ) && is_array( $row['photos'] ) ? array_values( $row['photos'] ) : array();
@@ -476,7 +487,7 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 				$label = sprintf( __( 'Open photo: %s', 'wp-pro-media-widgets' ), '' !== $what ? $what : $i + 1 );
 			}
 			printf(
-				'<figure class="wppmw-mg__item%1$s"%2$s data-in="%3$s" style="--r:%4$s"><a class="wppmw-mg__open" href="%5$s" data-kind="%6$s" data-src="%7$s" data-alt="%8$s" aria-label="%9$s" data-elementor-open-lightbox="no" data-e-disable-page-transition="true">%10$s%11$s</a>%12$s</figure>',
+				'<figure class="wppmw-mg__item%1$s"%2$s data-in="%3$s" style="--r:%4$s"><a class="wppmw-mg__open" href="%5$s" data-kind="%6$s" data-src="%7$s" data-alt="%8$s"%13$s aria-label="%9$s" data-elementor-open-lightbox="no" data-e-disable-page-transition="true">%10$s%11$s</a>%12$s</figure>',
 				( $v ? ' is-video' : '' ) . ( $t['full'] ? ' is-full' : '' ),
 				$t['ratio'] ? ' data-r="' . esc_attr( round( $t['ratio'], 4 ) ) . '"' : '',
 				esc_attr( implode( ' ', array_keys( array_intersect( $names, $t['names'] ) ) ) ),
@@ -488,7 +499,8 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 				esc_attr( $label ),
 				$img, // phpcs:ignore WordPress.Security.EscapeOutput -- built by wp_get_attachment_image / escaped above.
 				$v ? '<span class="wppmw-mg__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>' : '',
-				'' !== $t['caption'] ? '<figcaption class="wppmw-mg__cap">' . esc_html( $t['caption'] ) . '</figcaption>' : ''
+				'' !== $t['caption'] ? '<figcaption class="wppmw-mg__cap">' . esc_html( $t['caption'] ) . '</figcaption>' : '',
+				$v && ! empty( $t['auto'] ) ? ' data-auto="' . esc_url( 'file' === $v['type'] ? $v['url'] : wppmw_embed_url( $v, 'background' ) ) . '"' : ''
 			);
 		}
 		echo '</div></div>';

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.0 — 2027-01-01
+- **Float: the arrow follows the mouse**, now also in Justified Media Carousel (Arrows & dots › Arrow position) and Timeline Slider (Timeline & arrows › Arrows). Click the left half for the previous one, the right half for the next. Links, play buttons, dragging and the keyboard work as before; touch screens show normal arrows. Widgets already on pages don't change.
+- **Masonry Gallery**: a video can play by itself in its tile (*Play by itself* on the item): muted, in a loop and only while it is on the screen. A click still opens it with sound. Off for videos already on pages.
+- The previews of both, and of Thumbnail Gallery Carousel, have an *Arrow follows the mouse* style.
+
 ## 1.15.1 — 2027-01-01
 - **Light colours**: new widgets start with dark text on a light background (Timeline Slider, Interactive Map, Animated Menu, play buttons, the lightbox), and so do the WP Pro Widgets pages and previews. Text on a picture stays white on a dark shade: Scroll Scenes, captions on photos and the Glass menu.
 - Pages built before keep their colours: on the first visit after the update, the old dark colours are written into those widgets' settings, where they can be changed in Elementor. The lightbox and play buttons without their own colour become light everywhere.

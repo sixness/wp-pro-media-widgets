@@ -111,3 +111,21 @@
 .wppmw-ts .wppmw-ts__arrow--next{right:calc(var(--ts-or) + var(--ts-ao,16px))}
 }
 @media (prefers-reduced-motion:reduce){.wppmw-ts__body>*,.wppmw-ts__play-in{transition:none}}
+
+/* Float: the arrow takes the place of the mouse pointer. The real buttons stay for the keyboard and for touch screens */
+.wppmw-ts__float{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none}
+.wppmw-ts__float>.wppmw-ts__arrow>span{display:none}
+.wppmw-ts__float:not(.is-next)>.wppmw-ts__arrow>span:first-child,.wppmw-ts__float.is-next>.wppmw-ts__arrow>span:last-child{display:flex}
+@media (hover:hover) and (pointer:fine){
+.wppmw-ts__float{display:block}
+.wppmw-ts .wppmw-ts__float>.wppmw-ts__arrow{--ts-ab0:var(--ts-ab,72px);--ts-as0:var(--ts-as,24px);right:auto;width:var(--ts-ab0);height:var(--ts-ab0);opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.wppmw-ts__float svg{width:var(--ts-as0)}
+.wppmw-ts__float .wppmw-ico--line{width:calc(var(--ts-as0) * 1.3)}
+.wppmw-ts__float .wppmw-ico:has(circle){width:calc(var(--ts-as0) * 1.7)}
+.wppmw-ts__float i{font-size:var(--ts-as0)}
+.wppmw-ts.is-floating .wppmw-ts__float>.wppmw-ts__arrow{opacity:1;transform:translate(-50%,-50%)}
+.wppmw-ts.is-floating .wppmw-ts__float.is-end>.wppmw-ts__arrow{opacity:.35}
+.wppmw-ts.is-floating:active .wppmw-ts__float>.wppmw-ts__arrow{transform:translate(-50%,-50%) scale(.88)}
+.wppmw-ts.is-floating .wppmw-ts__viewport{cursor:none}
+.wppmw-ts[data-arrows="float"] button.wppmw-ts__arrow:not(:focus-visible){opacity:0;pointer-events:none}
+}

@@ -435,9 +435,19 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 				'options'   => array(
 					'always' => esc_html__( 'Always', 'wp-pro-media-widgets' ),
 					'hover'  => esc_html__( 'On mouse over (always on touch screens)', 'wp-pro-media-widgets' ),
+					'float'  => esc_html__( 'Float: follow the mouse', 'wp-pro-media-widgets' ),
 					'none'   => esc_html__( 'Hidden', 'wp-pro-media-widgets' ),
 				),
 				'separator' => 'before',
+			)
+		);
+		$this->add_control(
+			'arrows_float_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'The arrow takes the place of the mouse pointer over the slides: click the left half for the previous slide, the right half for the next. Links, play buttons, the timeline and dragging work as before. Touch screens show normal arrows at the edges.', 'wp-pro-media-widgets' ),
+				'content_classes' => 'elementor-descriptor',
+				'condition'       => array( 'arrows' => 'float' ),
 			)
 		);
 		$this->add_control(
@@ -636,7 +646,7 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 		}
 		$speed = isset( $s['speed'] ) && is_numeric( $s['speed'] ) ? max( 0, min( 3000, (int) $s['speed'] ) ) : 700;
 		$delay = isset( $s['autoplay_delay'] ) && is_numeric( $s['autoplay_delay'] ) ? max( 1, min( 60, (float) $s['autoplay_delay'] ) ) : 6;
-		$arrows = $pick( 'arrows', array( 'always', 'hover', 'none' ), 'always' );
+		$arrows = $pick( 'arrows', array( 'always', 'hover', 'float', 'none' ), 'always' );
 		$line   = $yes( 'timeline' ) && $n > 1;
 
 		printf(
@@ -685,6 +695,9 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 			);
 			echo '<button type="button" class="wppmw-ts__arrow wppmw-ts__arrow--prev" aria-label="' . esc_attr__( 'Previous slide', 'wp-pro-media-widgets' ) . '">' . $prev . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built-in SVG or Icons_Manager output.
 			echo '<button type="button" class="wppmw-ts__arrow wppmw-ts__arrow--next" aria-label="' . esc_attr__( 'Next slide', 'wp-pro-media-widgets' ) . '">' . $next . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( 'float' === $arrows ) {
+				echo '<div class="wppmw-ts__float" aria-hidden="true"><span class="wppmw-ts__arrow"><span>' . $prev . '</span><span>' . $next . '</span></span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
 		}
 		echo '</div>';
 	}
