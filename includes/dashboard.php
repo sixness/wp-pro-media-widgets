@@ -81,6 +81,7 @@ add_action(
 	'admin_menu',
 	function () {
 		$hook = add_menu_page( 'WP Pro Widgets', 'WP Pro Widgets', 'manage_options', 'wppmw', 'wppmw_dashboard', 'dashicons-screenoptions', 59 );
+		add_action( 'load-' . $hook, 'wppmw_nav_save' );
 		add_action(
 			'admin_enqueue_scripts',
 			function ( $now ) use ( $hook ) {
@@ -130,6 +131,10 @@ function wppmw_dashboard() {
 		wppmw_view( $view, $cards );
 		return;
 	}
+	if ( isset( $_GET['tab'] ) && 'arrows' === $_GET['tab'] ) {
+		wppmw_nav_page();
+		return;
+	}
 	$groups = wppmw_groups();
 	$use    = wppmw_usage();
 	$count  = array_count_values( array_column( $cards, 2 ) );
@@ -148,6 +153,8 @@ function wppmw_dashboard() {
 				<?php foreach ( $groups as $key => $g ) : ?>
 					<button type="button" aria-pressed="false" data-group="<?php echo esc_attr( $key ); ?>"><span><?php echo esc_html( $g ); ?></span><b><?php echo (int) ( isset( $count[ $key ] ) ? $count[ $key ] : 0 ); ?></b></button>
 				<?php endforeach; ?>
+				<strong>Site style</strong>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=wppmw&tab=arrows' ) ); ?>"><span>Arrows &amp; dots</span><i class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></i></a>
 				<a href="https://wpprodesign.com/plugins" target="_blank" rel="noopener"><span>More WP Pro plugins</span><i class="dashicons dashicons-external" aria-hidden="true"></i></a>
 			</nav>
 			<div class="wppmw-d__grid">

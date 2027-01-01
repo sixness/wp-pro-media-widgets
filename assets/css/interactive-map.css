@@ -213,3 +213,13 @@
 @media (prefers-reduced-motion: reduce) {
 	.wppmw-map__slide, .wppmw-map__photo, .wppmw-map .wppmw-map__photo img, .wppmw-map .wppmw-map__num, .wppmw-map .wppmw-map__pin { transition: none; }
 }
+
+/* Chosen arrow icons in the round buttons ("Arrow in a circle": the button is the circle) */
+.wppmw-map .wppmw-mirror { display: inline-flex; transform: scaleX(-1); }
+.wppmw-map__arrow .wppmw-ico--square, .wppmw-map__arrow svg:not([width]):not(.wppmw-ico) { display: block; width: calc(var(--wppmw-nav-s) * .4); height: auto; max-height: 60%; }
+.wppmw-map__arrow .wppmw-ico--line { display: block; width: calc(var(--wppmw-nav-s) * .5); height: auto; }
+.wppmw-map__arrow .wppmw-ico circle { display: none; }
+.wppmw-map__arrow .wppmw-ico:has(circle) { width: calc(var(--wppmw-nav-s) * .65); }
+.wppmw-map__arrow i { font-size: calc(var(--wppmw-nav-s) * .36); line-height: 1; }
+.wppmw-map__arrow svg:not(.wppmw-ico) [fill]:not([fill="none"]), .wppmw-map__arrow svg:not([width]):not(.wppmw-ico):not([fill]) { fill: currentColor; }
+.wppmw-map__arrow svg:not(.wppmw-ico) [stroke]:not([stroke="none"]) { stroke: currentColor; }

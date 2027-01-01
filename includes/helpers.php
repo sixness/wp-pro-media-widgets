@@ -357,6 +357,9 @@ function wppmw_preset_arrow_svg( $style ) {
  * An Elementor ICONS value (icon library or uploaded SVG) as HTML, or "".
  */
 function wppmw_icon_html( $icon ) {
+	if ( isset( $icon['svg'] ) ) {
+		return (string) $icon['svg']; // From Arrows & dots: cleaned when it was uploaded.
+	}
 	if ( empty( $icon['value'] ) || ! class_exists( '\Elementor\Icons_Manager' ) ) {
 		return '';
 	}

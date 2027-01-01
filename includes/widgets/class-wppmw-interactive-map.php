@@ -423,6 +423,10 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		$this->add_control( 'divider', array( 'label' => $this->t( 'Divider image (optional)' ), 'type' => Controls_Manager::MEDIA, 'condition' => array( 'card_position!' => 'none' ) ) );
 		$this->add_control( 'button_text', array( 'label' => $this->t( 'Button text' ), 'type' => Controls_Manager::TEXT, 'default' => 'See Google Map', 'condition' => array( 'card_position!' => 'none' ) ) );
 		$this->add_control( 'show_nav', array( 'label' => $this->t( 'Previous / next buttons' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'return_value' => 'yes', 'condition' => array( 'card_position!' => 'none' ) ) );
+		$nav = array( 'card_position!' => 'none', 'show_nav' => 'yes' );
+		$this->add_control( 'arrow_style', array( 'label' => $this->t( 'Arrow icon' ), 'type' => Controls_Manager::SELECT, 'default' => 'site', 'options' => wppmw_arrow_options(), 'condition' => $nav ) );
+		$this->add_control( 'arrow_next_icon', array( 'label' => $this->t( 'Next arrow' ), 'type' => Controls_Manager::ICONS, 'skin' => 'inline', 'label_block' => false, 'default' => array( 'value' => 'fas fa-chevron-right', 'library' => 'fa-solid' ), 'condition' => $nav + array( 'arrow_style' => 'custom' ) ) );
+		$this->add_control( 'arrow_prev_icon', array( 'label' => $this->t( 'Previous arrow' ), 'type' => Controls_Manager::ICONS, 'skin' => 'inline', 'label_block' => false, 'description' => $this->t( 'Leave empty to use the next arrow, mirrored.' ), 'condition' => $nav + array( 'arrow_style' => 'custom' ) ) );
 		$this->add_control( 'show_counter', array( 'label' => $this->t( 'Counter (1 / 10)' ), 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'return_value' => 'yes', 'condition' => array( 'card_position!' => 'none' ) ) );
 
 		$this->end_controls_section();
@@ -776,7 +780,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 	}
 
 	protected function render() {
-		$s       = $this->get_settings_for_display();
+		$s       = wppmw_site_nav( $this->get_settings_for_display(), 'small' );
 		$markers = $this->markers( $s );
 		$n       = count( $markers );
 		$pos     = isset( $s['card_position'] ) ? $s['card_position'] : 'right';
@@ -916,8 +920,9 @@ class WPPMW_Interactive_Map extends Widget_Base {
 			if ( ( $nav || $cnt ) && $n > 1 ) {
 				echo '<div class="wppmw-map__nav">';
 				if ( $nav ) {
-					echo '<button type="button" class="wppmw-map__arrow wppmw-map__arrow--prev" aria-label="' . esc_attr__( 'Previous place', 'wp-pro-media-widgets' ) . '" aria-controls="' . esc_attr( $uid . '-card' ) . '"><svg width="7" height="12" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>';
-					echo '<button type="button" class="wppmw-map__arrow wppmw-map__arrow--next" aria-label="' . esc_attr__( 'Next place', 'wp-pro-media-widgets' ) . '" aria-controls="' . esc_attr( $uid . '-card' ) . '"><svg width="7" height="12" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>';
+					list( $prev, $next ) = 'small' === $s['arrow_style'] ? array( '<svg width="7" height="12" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>', '<svg width="7" height="12" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>' ) : wppmw_arrow_pair( $s['arrow_style'], isset( $s['arrow_next_icon'] ) ? $s['arrow_next_icon'] : array(), isset( $s['arrow_prev_icon'] ) ? $s['arrow_prev_icon'] : array() );
+					echo '<button type="button" class="wppmw-map__arrow wppmw-map__arrow--prev" aria-label="' . esc_attr__( 'Previous place', 'wp-pro-media-widgets' ) . '" aria-controls="' . esc_attr( $uid . '-card' ) . '">' . $prev . '</button>';
+					echo '<button type="button" class="wppmw-map__arrow wppmw-map__arrow--next" aria-label="' . esc_attr__( 'Next place', 'wp-pro-media-widgets' ) . '" aria-controls="' . esc_attr( $uid . '-card' ) . '">' . $next . '</button>';
 				}
 				if ( $cnt ) {
 					echo '<span class="wppmw-map__count"><span class="wppmw-map__count-now">' . (int) ( $active + 1 ) . '</span> / ' . (int) $n . '</span>';

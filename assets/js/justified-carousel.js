@@ -188,11 +188,14 @@
     }
 
     if (dotsWrap) {
+      var shape = dotsWrap.querySelector('template');
+      shape = shape ? shape.innerHTML : '';
       dotsWrap.innerHTML = '';
       real.forEach(function (_, i) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'wppmw__dot';
+        b.innerHTML = shape;
         b.setAttribute('aria-label', 'Go to item ' + (i + 1));
         b.addEventListener('click', function () {
           if (!infinite) { go(i); return; }

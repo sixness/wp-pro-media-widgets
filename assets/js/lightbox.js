@@ -109,7 +109,7 @@
         b.type = 'button';
         b.className = 'wppmw-lb__nav wppmw-lb__nav--' + dir;
         b.setAttribute('aria-label', dir === 'prev' ? 'Previous' : 'Next');
-        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
+        b.innerHTML = window.wppmwArrows ? window.wppmwArrows[dir === 'prev' ? 0 : 1] : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M16 3l-9 9 9 9' : 'M8 3l9 9-9 9') + '"/></svg>';
         b.addEventListener('click', function (e) { e.stopPropagation(); lb._step(dir === 'prev' ? -1 : 1); });
         return b;
       };

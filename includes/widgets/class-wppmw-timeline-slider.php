@@ -445,17 +445,8 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Arrow icon', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::SELECT,
-				'default'   => 'chevron',
-				'options'   => array(
-					'chevron'      => esc_html__( 'Chevron', 'wp-pro-media-widgets' ),
-					'chevron-bold' => esc_html__( 'Chevron, bold', 'wp-pro-media-widgets' ),
-					'arrow'        => esc_html__( 'Short arrow', 'wp-pro-media-widgets' ),
-					'line'         => esc_html__( 'Long arrow, thin', 'wp-pro-media-widgets' ),
-					'line-bold'    => esc_html__( 'Long arrow, bold', 'wp-pro-media-widgets' ),
-					'triangle'     => esc_html__( 'Triangle', 'wp-pro-media-widgets' ),
-					'circle'       => esc_html__( 'Arrow in a circle', 'wp-pro-media-widgets' ),
-					'custom'       => esc_html__( 'Custom: icon library or upload SVG', 'wp-pro-media-widgets' ),
-				),
+				'default'   => 'site',
+				'options'   => wppmw_arrow_options(),
 				'condition' => array( 'arrows!' => 'none' ),
 			)
 		);
@@ -621,7 +612,7 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 	}
 
 	protected function render() {
-		$s      = $this->get_settings_for_display();
+		$s      = wppmw_site_nav( $this->get_settings_for_display(), 'chevron' );
 		$slides = isset( $s['slides'] ) && is_array( $s['slides'] ) ? array_values( array_filter( $s['slides'], array( __CLASS__, 'has_content' ) ) ) : array();
 		$n      = count( $slides );
 		if ( ! $n ) {

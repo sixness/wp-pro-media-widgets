@@ -24,3 +24,10 @@ html.wppmw-lb-open{overflow:hidden}
 .wppmw-lb.has-caption .wppmw-lb__stage{margin-bottom:56px}
 .wppmw-lb.has-caption .wppmw-lb__stage img{max-height:calc(100vh - 2 * clamp(12px,4vw,56px) - 72px)}
 .wppmw-lb.has-caption .wppmw-lb__frame{width:min(calc(100vw - 2 * clamp(12px,4vw,56px)),calc((100vh - 2 * clamp(12px,4vw,56px) - 72px) * var(--wppmw-lb-r,1.7778)))}
+
+/* The site's own arrow (WP Pro Widgets › Arrows & dots) */
+.wppmw-lb__nav .wppmw-mirror{display:inline-flex;transform:scaleX(-1)}
+.wppmw-lb__nav .wppmw-ico circle{display:none}
+.wppmw-lb__nav .wppmw-ico:has(circle){width:44px;height:44px}
+.wppmw-lb__nav svg:not(.wppmw-ico) [fill]:not([fill="none"]),.wppmw-lb__nav svg:not(.wppmw-ico):not([fill]){fill:currentColor}
+.wppmw-lb__nav svg:not(.wppmw-ico) [stroke]:not([stroke="none"]){stroke:currentColor}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0 — 2027-01-01
+- New: **WP Pro Widgets › Arrows & dots**: one arrow and one dot for the whole site, from 7 arrows and 5 dots or your own SVG. Use it on widgets set to *Site default*, or on every widget.
+- Arrow icon and Dot style of each widget start at *Site default*. Until a site arrow or dot is chosen, widgets look as before, and a widget with its own choice keeps it.
+- Thumbnail Gallery Carousel has dot styles; Interactive Map has arrow icons. Both carousels: new dots (short lines, squares, diamonds, own icon). The lightbox follows the site's arrow.
+
 ## 1.13.1 — 2027-01-01
 - Fix: icons from the icon library were missing in the previews on sites that don't use Elementor's inline SVG icons.
 - Fix: Timeline Slider › Arrow icon › Arrow in a circle showed two circles, one inside the other.

@@ -101,6 +101,7 @@ function wppmw_preview_page( $slug, $style ) {
 	$html   = '';
 	$css    = '';
 	add_filter( 'pre_wp_nav_menu', 'wppmw_preview_menu' );
+	add_filter( 'wppmw_site_nav', '__return_empty_array' );
 
 	$el->frontend->register_styles();
 	$el->frontend->register_scripts();
