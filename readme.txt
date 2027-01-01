@@ -240,6 +240,7 @@ Style
 - Menu button (line width, thickness, space, button size, corners, colours closed / open), Menu panel (background, page shade, drawer width, max height, corners, padding, alignment), Menu items (typography, spacing, normal / hover / current page colours, hover effect, sub-menu), Under the menu (text, button)
 
 Changelog
+1.12.0 – New wp-admin page WP Pro Widgets: all widgets with categories, on/off switch, live preview in ready styles and links to the guide. A widget that is off is hidden from the Elementor panel; pages that use it keep it.
 1.11.1 – Scroll Scenes widget added (full-screen background that stays while container scenes scroll over it).
 1.11.0 – Interactive Map: markers from posts, number markers, text below the map with a large image beside; Thumbnail Gallery Carousel: dots, arrow blur, fix inside loop grids.
 1.10.0 – New widget: Animated Menu (hamburger that morphs to X / arrow; overlay, circle, drawer, sheet, drop-down, curtain or blur; items one by one).

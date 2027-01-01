@@ -26,6 +26,11 @@ class WPPMW_Media_Box extends Widget_Base {
 		return esc_html__( 'Media Box', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'media-box' );
+	}
+
 	public function get_icon() {
 		return 'eicon-youtube';
 	}

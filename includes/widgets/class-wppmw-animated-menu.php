@@ -22,6 +22,11 @@ class WPPMW_Animated_Menu extends Widget_Base {
 		return esc_html__( 'Animated Menu', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'animated-menu' );
+	}
+
 	public function get_icon() {
 		return 'eicon-menu-bar';
 	}

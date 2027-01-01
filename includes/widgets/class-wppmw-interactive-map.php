@@ -23,6 +23,11 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		return esc_html__( 'Interactive Map', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'interactive-map' );
+	}
+
 	public function get_icon() {
 		return 'eicon-google-maps';
 	}

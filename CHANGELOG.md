@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0 — 2027-01-01
+- New page **WP Pro Widgets** in wp-admin: every widget as a card with a picture, categories, where it is used, an on/off switch and a link to its guide on WP Pro.
+- **On/off** decides if a widget is offered in the Elementor panel. Pages that already use a widget keep showing it when it is off.
+- **Preview** page for each widget: the real widget with sample photos in ready styles, at desktop, tablet and mobile size, with the settings behind each style.
+- Animated Menu: keyboard focus shows by colour, without an outline.
+
 ## 1.11.1 — 2027-01-01
 - **Scroll Scenes** is now part of the plugin: a full-screen image or video background that stays in place while the scenes scroll over it. Each scene is a container for any widgets. (It was only in a separate 1.10.1 build; pages made with that build keep working.)
 - Scroll Scenes: keyboard focus on the pause button shows by colour, without an outline.
