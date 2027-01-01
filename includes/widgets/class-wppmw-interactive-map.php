@@ -168,6 +168,23 @@ class WPPMW_Interactive_Map extends Widget_Base {
 				'default'    => array( 'unit' => '%', 'size' => 50 ),
 			)
 		);
+		$rep->add_control(
+			'name_side',
+			array(
+				'label'       => $this->t( 'Name on the map' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'ur',
+				'options'     => array(
+					'ur' => $this->t( 'Above, right' ),
+					'ul' => $this->t( 'Above, left' ),
+					'dr' => $this->t( 'Below, right' ),
+					'dl' => $this->t( 'Below, left' ),
+					'r'  => $this->t( 'Right' ),
+					'l'  => $this->t( 'Left' ),
+				),
+				'description' => $this->t( 'For the marker shape "Dot with a line to its name".' ),
+			)
+		);
 		$rep->add_control( 'image', array( 'label' => $this->t( 'Card image' ), 'type' => Controls_Manager::MEDIA, 'dynamic' => array( 'active' => true ), 'separator' => 'before', 'condition' => array( 'content_from!' => 'post' ) ) );
 		$rep->add_control( 'text', array( 'label' => $this->t( 'Description' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'dynamic' => array( 'active' => true ), 'condition' => array( 'content_from!' => 'post' ) ) );
 		$rep->add_control( 'link', array( 'label' => $this->t( 'Button link' ), 'type' => Controls_Manager::URL, 'placeholder' => 'https://maps.google.com/…', 'dynamic' => array( 'active' => true ), 'condition' => array( 'content_from!' => 'post' ) ) );
@@ -222,6 +239,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 				'options'   => array(
 					'pin'    => $this->t( 'Pin with an icon, or your image' ),
 					'number' => $this->t( 'Circle with its number (1, 2, 3…)' ),
+					'dot'    => $this->t( 'Dot with a line to its name' ),
 				),
 				'separator' => 'before',
 			)
@@ -271,7 +289,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 					'skin'        => 'inline',
 					'label_block' => false,
 					'separator'   => '1' === $n ? 'before' : 'none',
-					'condition'   => array( 'marker_shape!' => 'number' ),
+					'condition'   => array( 'marker_shape' => 'pin' ),
 					'default'     => array( 'value' => '1' === $n ? 'fas fa-vihara' : ( '2' === $n ? 'fas fa-hotel' : 'fas fa-star' ), 'library' => 'fa-solid' ),
 				)
 			);
@@ -280,7 +298,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 				array(
 					'label'       => sprintf( $this->t( 'Style %s: image marker (optional)' ), $n ),
 					'type'        => Controls_Manager::MEDIA,
-					'condition'   => array( 'marker_shape!' => 'number' ),
+					'condition'   => array( 'marker_shape' => 'pin' ),
 					'description' => $this->t( 'Replaces the built-in pin with your own picture (PNG/SVG). Its tip should be at the bottom centre.' ),
 				)
 			);
@@ -289,7 +307,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 				array(
 					'label'     => sprintf( $this->t( 'Style %s: image when selected (optional)' ), $n ),
 					'type'      => Controls_Manager::MEDIA,
-					'condition' => array( 'style' . $n . '_image[url]!' => '', 'marker_shape!' => 'number' ),
+					'condition' => array( 'style' . $n . '_image[url]!' => '', 'marker_shape' => 'pin' ),
 				)
 			);
 		}
@@ -516,9 +534,9 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		);
 
 		$defaults = array(
-			'1' => array( '#8A8478', '#B8963E' ),
-			'2' => array( '#6E6A63', '#B8963E' ),
-			'3' => array( '#8A8478', '#B8963E' ),
+			'1' => array( '#1F2124', '#D9822B' ),
+			'2' => array( '#6B6E73', '#D9822B' ),
+			'3' => array( '#9A9CA0', '#D9822B' ),
 		);
 		foreach ( array( '1', '2', '3' ) as $n ) {
 			$this->add_control( 'style' . $n . '_heading', array( 'label' => sprintf( $this->t( 'Style %s' ), $n ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
@@ -529,6 +547,13 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		}
 
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'num_typo', 'label' => $this->t( 'Number typography' ), 'selector' => '{{WRAPPER}} .wppmw-map__num', 'condition' => array( 'marker_shape' => 'number' ) ) );
+
+		$dot = array( 'marker_shape' => 'dot' );
+		$this->add_control( 'name_heading', array( 'label' => $this->t( 'Name on the map' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before', 'condition' => $dot ) );
+		$this->add_control( 'name_color', array( 'label' => $this->t( 'Colour' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-name: {{VALUE}};' ), 'condition' => $dot ) );
+		$this->add_control( 'name_line', array( 'label' => $this->t( 'Line colour' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-name-line: {{VALUE}};' ), 'condition' => $dot ) );
+		$this->add_responsive_control( 'name_length', array( 'label' => $this->t( 'Line length' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 12, 'max' => 160 ) ), 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-name-l: {{SIZE}}px;' ), 'condition' => $dot ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'name_typo', 'selector' => '{{WRAPPER}} .wppmw-map__name', 'condition' => $dot ) );
 
 		$this->add_control( 'note_heading', array( 'label' => $this->t( 'Note on the map' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
 		$this->add_control( 'note_color', array( 'label' => $this->t( 'Colour' ), 'type' => Controls_Manager::COLOR, 'default' => '#8A8478', 'selectors' => array( '{{WRAPPER}} .wppmw-map__note' => 'color: {{VALUE}};' ) ) );
@@ -567,51 +592,14 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		/* ================= Style: Card ================= */
 		$this->start_controls_section( 'style_card', array( 'label' => $this->t( 'Info card' ), 'tab' => Controls_Manager::TAB_STYLE, 'condition' => array( 'card_position!' => 'none' ) ) );
 
-		$this->add_control(
-			'card_skin',
-			array(
-				'label'   => $this->t( 'Frame' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'notched',
-				'options' => array(
-					'notched' => $this->t( 'Notched frame (top & bottom)' ),
-					'framed'  => $this->t( 'Double frame, straight' ),
-					'plain'   => $this->t( 'Plain box' ),
-				),
-			)
-		);
-		$this->add_control( 'card_bg', array( 'label' => $this->t( 'Background' ), 'type' => Controls_Manager::COLOR, 'default' => '#111111', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-card-bg: {{VALUE}};' ) ) );
-		$this->add_control( 'card_outer', array( 'label' => $this->t( 'Outer frame colour' ), 'type' => Controls_Manager::COLOR, 'default' => '#4D4D4D', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-card-outer: {{VALUE}};' ), 'condition' => array( 'card_skin!' => 'plain' ) ) );
-		$this->add_control( 'card_line', array( 'label' => $this->t( 'Inner line colour' ), 'type' => Controls_Manager::COLOR, 'default' => '#8A7444', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-card-line: {{VALUE}};' ), 'condition' => array( 'card_skin!' => 'plain' ) ) );
-		$this->add_control(
-			'card_frame_w',
-			array(
-				'label'     => $this->t( 'Outer frame thickness' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
-				'default'   => array( 'unit' => 'px', 'size' => 8 ),
-				'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-card-fw: {{SIZE}}px;' ),
-				'condition' => array( 'card_skin!' => 'plain' ),
-			)
-		);
-		$this->add_control(
-			'card_notch',
-			array(
-				'label'     => $this->t( 'Notch width / depth' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array( 'px' => array( 'min' => 10, 'max' => 80 ) ),
-				'default'   => array( 'unit' => 'px', 'size' => 30 ),
-				'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-notch-w: {{SIZE}}px; --wppmw-notch-d: calc({{SIZE}}px * .47);' ),
-				'condition' => array( 'card_skin' => 'notched' ),
-			)
-		);
+		$this->add_control( 'card_bg', array( 'label' => $this->t( 'Background' ), 'type' => Controls_Manager::COLOR, 'default' => '#F6F5F2', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-card-bg: {{VALUE}};' ) ) );
 		$this->add_responsive_control(
 			'card_padding',
 			array(
 				'label'      => $this->t( 'Padding' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
-				'default'    => array( 'top' => 52, 'right' => 32, 'bottom' => 34, 'left' => 32, 'unit' => 'px', 'isLinked' => false ),
+				'default'    => array( 'top' => 28, 'right' => 28, 'bottom' => 28, 'left' => 28, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .wppmw-map__card-in' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -625,7 +613,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 					'center' => array( 'title' => 'Centre', 'icon' => 'eicon-text-align-center' ),
 					'right'  => array( 'title' => 'Right', 'icon' => 'eicon-text-align-right' ),
 				),
-				'default'   => 'center',
+				'default'   => 'left',
 				'selectors' => array( '{{WRAPPER}} .wppmw-map__slide' => 'text-align: {{VALUE}};' ),
 			)
 		);
@@ -641,10 +629,10 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		);
 
 		$texts = array(
-			'label' => array( $this->t( 'Small label' ), '.wppmw-map__label', 'rgba(245,245,245,0.6)' ),
-			'title' => array( $this->t( 'Name' ), '.wppmw-map__title', '#C9AE73' ),
-			'text'  => array( $this->t( 'Description' ), '.wppmw-map__text', 'rgba(245,245,245,0.85)' ),
-			'count' => array( $this->t( 'Counter' ), '.wppmw-map__count', 'rgba(245,245,245,0.75)' ),
+			'label' => array( $this->t( 'Small label' ), '.wppmw-map__label', '#6B6E73' ),
+			'title' => array( $this->t( 'Name' ), '.wppmw-map__title', '#1F2124' ),
+			'text'  => array( $this->t( 'Description' ), '.wppmw-map__text', '#4A4D52' ),
+			'count' => array( $this->t( 'Counter' ), '.wppmw-map__count', '#6B6E73' ),
 		);
 		foreach ( $texts as $k => $t ) {
 			$this->add_control( $k . '_heading', array( 'label' => $t[0], 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
@@ -655,7 +643,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 			}
 		}
 
-		$this->add_control( 'img_border', array( 'label' => $this->t( 'Image border colour' ), 'type' => Controls_Manager::COLOR, 'default' => 'rgba(158,132,83,0.35)', 'separator' => 'before', 'selectors' => array( '{{WRAPPER}} .wppmw-map__media' => 'border-color: {{VALUE}};' ) ) );
+		$this->add_control( 'img_border', array( 'label' => $this->t( 'Image border colour' ), 'type' => Controls_Manager::COLOR, 'default' => 'rgba(0,0,0,0)', 'separator' => 'before', 'selectors' => array( '{{WRAPPER}} .wppmw-map__media' => 'border-color: {{VALUE}};' ) ) );
 		$this->add_control(
 			'divider_w',
 			array(
@@ -671,8 +659,8 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		$this->add_control( 'btn_heading', array( 'label' => $this->t( 'Button' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
 		$this->add_control( 'btn_skin', array( 'label' => $this->t( 'Button style' ), 'type' => Controls_Manager::SELECT, 'default' => 'box', 'options' => array( 'box' => $this->t( 'Box with a border' ), 'line' => $this->t( 'Text with a line under it' ) ) ) );
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'btn_typo', 'selector' => '{{WRAPPER}} .wppmw-map__btn' ) );
-		$this->add_control( 'btn_color', array( 'label' => $this->t( 'Text & border' ), 'type' => Controls_Manager::COLOR, 'default' => '#F5F5F5', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-btn: {{VALUE}};' ) ) );
-		$this->add_control( 'btn_hover', array( 'label' => $this->t( 'Text & border on hover' ), 'type' => Controls_Manager::COLOR, 'default' => '#EBD091', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-btn-h: {{VALUE}};' ) ) );
+		$this->add_control( 'btn_color', array( 'label' => $this->t( 'Text & border' ), 'type' => Controls_Manager::COLOR, 'default' => '#1F2124', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-btn: {{VALUE}};' ) ) );
+		$this->add_control( 'btn_hover', array( 'label' => $this->t( 'Text & border on hover' ), 'type' => Controls_Manager::COLOR, 'default' => '#B86A1E', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-btn-h: {{VALUE}};' ) ) );
 
 		$this->add_control( 'nav_heading', array( 'label' => $this->t( 'Previous / next' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ) );
 		$this->add_control(
@@ -685,8 +673,8 @@ class WPPMW_Interactive_Map extends Widget_Base {
 				'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-nav-s: {{SIZE}}px;' ),
 			)
 		);
-		$this->add_control( 'nav_color', array( 'label' => $this->t( 'Colour' ), 'type' => Controls_Manager::COLOR, 'default' => '#F5F5F5', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-nav: {{VALUE}};' ) ) );
-		$this->add_control( 'nav_hover', array( 'label' => $this->t( 'Colour on hover' ), 'type' => Controls_Manager::COLOR, 'default' => '#EBD091', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-nav-h: {{VALUE}};' ) ) );
+		$this->add_control( 'nav_color', array( 'label' => $this->t( 'Colour' ), 'type' => Controls_Manager::COLOR, 'default' => '#1F2124', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-nav: {{VALUE}};' ) ) );
+		$this->add_control( 'nav_hover', array( 'label' => $this->t( 'Colour on hover' ), 'type' => Controls_Manager::COLOR, 'default' => '#B86A1E', 'selectors' => array( '{{WRAPPER}} .wppmw-map' => '--wppmw-nav-h: {{VALUE}};' ) ) );
 
 		$this->end_controls_section();
 	}
@@ -786,6 +774,7 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		$pos     = isset( $s['card_position'] ) ? $s['card_position'] : 'right';
 		$has     = 'none' !== $pos && $n > 0;
 		$split   = 'split' === $pos;
+		$dots    = isset( $s['marker_shape'] ) && 'dot' === $s['marker_shape'];
 		$number  = isset( $s['marker_shape'] ) && 'number' === $s['marker_shape'];
 		$active  = max( 0, min( $n - 1, (int) ( isset( $s['active_index'] ) ? $s['active_index'] : 1 ) - 1 ) );
 		$delay   = isset( $s['autoplay_delay'] ) && is_numeric( $s['autoplay_delay'] ) ? max( 2, min( 60, (float) $s['autoplay_delay'] ) ) : 6;
@@ -801,10 +790,9 @@ class WPPMW_Interactive_Map extends Widget_Base {
 		}
 
 		printf(
-			'<div class="wppmw-map wppmw-map--card-%1$s wppmw-map--stack-%2$s wppmw-map--skin-%3$s wppmw-map--hover-%4$s%5$s%11$s%12$s" data-wppmw="interactive-map" data-active="%6$d" data-trigger="%7$s" data-autoplay="%8$s" data-delay="%9$d" id="%10$s">',
+			'<div class="wppmw-map wppmw-map--card-%1$s wppmw-map--stack-%2$s wppmw-map--hover-%3$s%4$s%10$s%11$s" data-wppmw="interactive-map" data-active="%5$d" data-trigger="%6$s" data-autoplay="%7$s" data-delay="%8$d" id="%9$s">',
 			esc_attr( $pos ),
 			esc_attr( isset( $s['stack'] ) ? $s['stack'] : 'tablet' ),
-			esc_attr( isset( $s['card_skin'] ) ? $s['card_skin'] : 'notched' ),
 			esc_attr( isset( $s['pin_hover'] ) ? $s['pin_hover'] : 'lift' ),
 			( ! isset( $s['pin_hover_active_color'] ) || 'yes' === $s['pin_hover_active_color'] ) ? ' wppmw-map--hover-color' : '',
 			(int) $active,
@@ -852,6 +840,10 @@ class WPPMW_Interactive_Map extends Widget_Base {
 			if ( $number ) {
 				$inner = '<span class="wppmw-map__num">' . (int) ( $i + 1 ) . '</span>';
 				$cls  .= ' wppmw-map__pin--num';
+			} elseif ( $dots ) {
+				$side  = isset( $m['name_side'] ) && in_array( $m['name_side'], array( 'ur', 'ul', 'dr', 'dl', 'r', 'l' ), true ) ? $m['name_side'] : 'ur';
+				$inner = '<span class="wppmw-map__dot"></span>' . ( '' !== $nm ? '<span class="wppmw-map__lead" aria-hidden="true"></span><span class="wppmw-map__name" aria-hidden="true">' . esc_html( $nm ) . '</span>' : '' );
+				$cls  .= ' wppmw-map__pin--dot is-' . $side;
 			} elseif ( $styles[ $st ]['img'] ) {
 				$inner  = '<span class="wppmw-map__pin-img">' . self::img( $styles[ $st ]['img'], 'full', array( 'alt' => '', 'draggable' => 'false' ) ) . '</span>';
 				$inner .= $styles[ $st ]['imga'] ? '<span class="wppmw-map__pin-img wppmw-map__pin-img--a">' . self::img( $styles[ $st ]['imga'], 'full', array( 'alt' => '', 'draggable' => 'false' ) ) . '</span>' : '';
@@ -885,7 +877,6 @@ class WPPMW_Interactive_Map extends Widget_Base {
 			$btn_def = isset( $s['button_text'] ) ? $s['button_text'] : '';
 
 			echo '<div class="wppmw-map__card" id="' . esc_attr( $uid . '-card' ) . '">';
-			echo '<span class="wppmw-map__frame" aria-hidden="true"><span></span><span></span><span></span></span>';
 			echo '<div class="wppmw-map__card-in">';
 			echo '<div class="wppmw-map__slides" aria-live="polite">';
 			foreach ( $markers as $i => $m ) {

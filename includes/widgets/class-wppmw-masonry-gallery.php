@@ -436,7 +436,8 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 		$names = array_values( array_unique( array_merge( $order, $used ) ) );
 
 		printf(
-			'<div class="wppmw-mg" data-flush="%s" data-reveal="%s" data-captions="%s" data-videos="%s">',
+			'<div class="wppmw-mg%s" data-flush="%s" data-reveal="%s" data-captions="%s" data-videos="%s">',
+			empty( $s['caption_color'] ) && empty( $s['__globals__']['caption_color'] ) ? '' : ' has-cap-color',
 			! isset( $s['flush'] ) || 'yes' === $s['flush'] ? 'yes' : 'no',
 			! isset( $s['reveal'] ) || 'yes' === $s['reveal'] ? 'yes' : 'no',
 			esc_attr( $captions ),

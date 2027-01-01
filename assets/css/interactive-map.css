@@ -8,20 +8,15 @@
 	--wppmw-pin-as: 44px;
 	--wppmw-pin-is: 44%;
 	--wppmw-pin-t: 300ms;
-	--wppmw-s1-pin: #8A8478; --wppmw-s1-ic: #fff; --wppmw-s1-pin-a: #B8963E; --wppmw-s1-ic-a: #fff;
-	--wppmw-s2-pin: #6E6A63; --wppmw-s2-ic: #fff; --wppmw-s2-pin-a: #B8963E; --wppmw-s2-ic-a: #fff;
-	--wppmw-s3-pin: #8A8478; --wppmw-s3-ic: #fff; --wppmw-s3-pin-a: #B8963E; --wppmw-s3-ic-a: #fff;
-	--wppmw-card-bg: #111;
-	--wppmw-card-outer: #4D4D4D;
-	--wppmw-card-line: #8A7444;
-	--wppmw-card-fw: 8px;
-	--wppmw-notch-w: 30px;
-	--wppmw-notch-d: 14px;
-	--wppmw-btn: #F5F5F5;
-	--wppmw-btn-h: #EBD091;
+	--wppmw-s1-pin: #1F2124; --wppmw-s1-ic: #fff; --wppmw-s1-pin-a: #D9822B; --wppmw-s1-ic-a: #fff;
+	--wppmw-s2-pin: #6B6E73; --wppmw-s2-ic: #fff; --wppmw-s2-pin-a: #D9822B; --wppmw-s2-ic-a: #fff;
+	--wppmw-s3-pin: #9A9CA0; --wppmw-s3-ic: #fff; --wppmw-s3-pin-a: #D9822B; --wppmw-s3-ic-a: #fff;
+	--wppmw-card-bg: #F6F5F2;
+	--wppmw-btn: #1F2124;
+	--wppmw-btn-h: #B86A1E;
 	--wppmw-nav-s: 36px;
-	--wppmw-nav: #F5F5F5;
-	--wppmw-nav-h: #EBD091;
+	--wppmw-nav: #1F2124;
+	--wppmw-nav-h: #B86A1E;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) min(var(--wppmw-map-card-w), var(--wppmw-map-card-max));
 	gap: var(--wppmw-map-gap);
@@ -113,34 +108,22 @@
 .wppmw-map--hover-color .wppmw-map__pin.has-active-img:hover .wppmw-map__pin-img:not(.wppmw-map__pin-img--a) { opacity: 0; }
 
 /* ---------- Card ---------- */
-.wppmw-map__card { position: relative; width: 100%; min-width: 0; isolation: isolate; }
-.wppmw-map__frame, .wppmw-map__frame span { position: absolute; inset: 0; display: block; pointer-events: none; }
-.wppmw-map__frame { z-index: -1; }
-.wppmw-map__frame span:nth-child(1) { background: var(--wppmw-card-outer); }
-.wppmw-map__frame span:nth-child(2) { inset: var(--wppmw-card-fw); background: var(--wppmw-card-line); }
-.wppmw-map__frame span:nth-child(3) { inset: calc(var(--wppmw-card-fw) + 1px); background: var(--wppmw-card-bg); }
-.wppmw-map--skin-notched .wppmw-map__frame span {
-	clip-path: polygon(0 0, calc(50% - var(--wppmw-notch-w)) 0, 50% var(--wppmw-notch-d), calc(50% + var(--wppmw-notch-w)) 0, 100% 0, 100% 100%, calc(50% + var(--wppmw-notch-w)) 100%, 50% calc(100% - var(--wppmw-notch-d)), calc(50% - var(--wppmw-notch-w)) 100%, 0 100%);
-}
-.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(1),
-.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(2) { display: none; }
-.wppmw-map--skin-plain .wppmw-map__frame span:nth-child(3) { inset: 0; }
-
-.wppmw-map__card-in { padding: 52px 32px 34px; }
+.wppmw-map__card { position: relative; width: 100%; min-width: 0; background: var(--wppmw-card-bg); }
+.wppmw-map__card-in { padding: 28px; }
 .wppmw-map__slides { display: grid; }
 .wppmw-map__slide {
-	grid-area: 1 / 1; text-align: center;
+	grid-area: 1 / 1; text-align: left;
 	opacity: 0; visibility: hidden; transform: translateY(6px);
 	transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
 }
 .wppmw-map__slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .05s, transform .45s ease .05s, visibility 0s; }
 
-.wppmw-map .wppmw-map__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; line-height: 1.4; color: rgba(245,245,245,.6); }
-.wppmw-map .wppmw-map__title { margin: 0 0 18px; font-family: Forum, serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #C9AE73; }
-.wppmw-map__media { aspect-ratio: var(--wppmw-map-img-r); overflow: hidden; border: 1px solid rgba(158,132,83,.35); line-height: 0; }
+.wppmw-map .wppmw-map__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; line-height: 1.4; color: #6B6E73; }
+.wppmw-map .wppmw-map__title { margin: 0 0 18px; font-family: Forum, serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #1F2124; }
+.wppmw-map__media { aspect-ratio: var(--wppmw-map-img-r); overflow: hidden; border: 1px solid transparent; line-height: 0; }
 .wppmw-map__media img { width: 100%; height: 100%; object-fit: cover; max-width: none; border: 0; border-radius: 0; box-shadow: none; }
 .wppmw-map__divider { display: block; width: min(170px, 70%); height: auto; margin: 18px auto 0; }
-.wppmw-map .wppmw-map__text { margin: 16px 0 0; font-size: 13px; line-height: 1.7; color: rgba(245,245,245,.85); }
+.wppmw-map .wppmw-map__slide .wppmw-map__text { margin: 0; padding-top: 16px; font-size: 13px; line-height: 1.7; color: #4A4D52; }
 .wppmw-map .wppmw-map__btn {
 	display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 20px;
 	border: 1px solid var(--wppmw-btn); color: var(--wppmw-btn); background: transparent;
@@ -158,7 +141,7 @@
 }
 .wppmw-map .wppmw-map__arrow:hover, .wppmw-map .wppmw-map__arrow:focus-visible { color: var(--wppmw-nav-h) !important; border-color: var(--wppmw-nav-h) !important; }
 .wppmw-map__arrow--next { order: 3; }
-.wppmw-map__count { order: 2; min-width: 4em; text-align: center; font-family: Forum, serif; font-size: 16px; line-height: 1; color: rgba(245,245,245,.75); }
+.wppmw-map__count { order: 2; min-width: 4em; text-align: center; font-family: Forum, serif; font-size: 16px; line-height: 1; color: #6B6E73; }
 
 /* ---------- Title above the map ---------- */
 .wppmw-map .wppmw-map__heading { margin: 0 0 20px; line-height: 1.3; }
@@ -172,6 +155,35 @@
 .wppmw-map--hover-shadow .wppmw-map__pin--num:hover { filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
 .wppmw-map .wppmw-map__num { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: var(--pin); color: var(--ic); font-size: 14px; line-height: 1; transition: background-color var(--wppmw-pin-t) ease, color var(--wppmw-pin-t) ease; }
 .wppmw-map .wppmw-map__pin--num:focus-visible { outline: none; --pin: var(--wppmw-s1-pin-a); --ic: var(--wppmw-s1-ic-a); }
+
+/* ---------- Markers: dot, line, name ---------- */
+.wppmw-map { --wppmw-name: #1F2124; --wppmw-name-line: #55565A; --wppmw-name-l: 52px; }
+.wppmw-map .wppmw-map__pin--dot { --a: -40deg; --dx: .766; --dy: -.643; aspect-ratio: 1; transform: translate(-50%, -50%); transform-origin: 50% 50%; filter: none; }
+.wppmw-map .wppmw-map__pin--dot:hover, .wppmw-map .wppmw-map__pin--dot:focus-visible { transform: translate(-50%, -50%); filter: none; outline: none; }
+.wppmw-map .wppmw-map__pin--dot:focus-visible { --pin: var(--wppmw-s1-pin-a); }
+.wppmw-map .wppmw-map__pin--dot.is-ul { --a: -140deg; --dx: -.766; }
+.wppmw-map .wppmw-map__pin--dot.is-dr { --a: 40deg; --dy: .643; }
+.wppmw-map .wppmw-map__pin--dot.is-dl { --a: 140deg; --dx: -.766; --dy: .643; }
+.wppmw-map .wppmw-map__pin--dot.is-r { --a: 0deg; --dx: 1; --dy: 0; }
+.wppmw-map .wppmw-map__pin--dot.is-l { --a: 180deg; --dx: -1; --dy: 0; }
+.wppmw-map__dot { position: absolute; z-index: 1; inset: 33%; border-radius: 50%; background: var(--pin); transition: background-color var(--wppmw-pin-t) ease, box-shadow var(--wppmw-pin-t) ease; }
+.wppmw-map__pin--dot.is-active .wppmw-map__dot { box-shadow: 0 0 0 5px #fff, 0 2px 9px 5px rgba(0,0,0,.18); }
+.wppmw-map--hover-grow .wppmw-map__pin--dot:hover .wppmw-map__dot, .wppmw-map--hover-lift .wppmw-map__pin--dot:hover .wppmw-map__dot { box-shadow: 0 0 0 4px #fff; }
+.wppmw-map__lead { position: absolute; left: 50%; top: 50%; width: var(--wppmw-name-l); height: 1px; background: var(--wppmw-name-line); transform: rotate(var(--a)); transform-origin: 0 50%; }
+.wppmw-map .wppmw-map__name {
+	position: absolute; left: calc(50% + var(--wppmw-name-l) * var(--dx)); top: calc(50% + var(--wppmw-name-l) * var(--dy));
+	padding: 0 7px; transform: translateY(-50%); white-space: nowrap; letter-spacing: 0; text-transform: none;
+	font-size: 15px; line-height: 1.3; color: var(--wppmw-name);
+	text-shadow: 0 0 4px rgba(255,255,255,.9), 0 0 8px rgba(255,255,255,.7);
+}
+.wppmw-map .wppmw-map__pin--dot.is-ul .wppmw-map__name, .wppmw-map .wppmw-map__pin--dot.is-dl .wppmw-map__name, .wppmw-map .wppmw-map__pin--dot.is-l .wppmw-map__name { transform: translate(-100%, -50%); }
+.wppmw-map .wppmw-map__pin--dot.is-active .wppmw-map__name { font-weight: 600; }
+@media (max-width: 767px) {
+	/* Small screens: only the name of the chosen place, so names never cover each other. */
+	.wppmw-map { --wppmw-name-l: 26px; }
+	.wppmw-map .wppmw-map__name { font-size: 13px; }
+	.wppmw-map__pin--dot:not(.is-active) .wppmw-map__name, .wppmw-map__pin--dot:not(.is-active) .wppmw-map__lead { display: none; }
+}
 
 /* ---------- Text below the map, large image beside ---------- */
 .wppmw-map--card-split { grid-template-columns: minmax(0, 1fr) var(--wppmw-map-card-w); }

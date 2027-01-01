@@ -49,7 +49,7 @@
 .wppmw-am.is-open .wppmw-am__toggle{visibility:hidden}
 
 /* ---------- panel (moved to the end of <body>) ---------- */
-.wppmw-am-panel{--am-pbg:#111;--am-shade:rgba(0,0,0,.45);--am-ic:#fff;--am-ic-h:var(--am-ic);--am-ic-a:var(--am-ic);--am-sc:var(--am-ic);--am-xc:var(--am-ic);--am-btc:#111;--am-btb:#fff;--am-ta:left;--am-ai:flex-start;--am-jc:center;--am-is:.35em;--am-base:0ms;--am-c-o:var(--am-ic);--am-bg-o:transparent;position:fixed;inset:0;z-index:100000;pointer-events:none;visibility:hidden;transition:visibility 0s linear var(--am-dur)}
+.wppmw-am-panel{--am-pbg:#FBFAF8;--am-shade:rgba(31,33,36,.3);--am-ic:#1F2124;--am-ic-h:var(--am-ic);--am-ic-a:var(--am-ic);--am-sc:var(--am-ic);--am-xc:var(--am-ic);--am-btc:#fff;--am-btb:#1F2124;--am-ta:left;--am-ai:flex-start;--am-jc:center;--am-is:.35em;--am-base:0ms;--am-c-o:var(--am-ic);--am-bg-o:transparent;position:fixed;inset:0;z-index:100000;pointer-events:none;visibility:hidden;transition:visibility 0s linear var(--am-dur)}
 .wppmw-am-panel[hidden]{display:none}
 .wppmw-am-panel.is-open{pointer-events:auto;visibility:visible;transition:none}
 .wppmw-am-panel *,.wppmw-am-panel *::before,.wppmw-am-panel *::after{box-sizing:border-box}

@@ -651,7 +651,6 @@ class WPPMW_Media_Box extends Widget_Base {
 			array(
 				'label'     => esc_html__( 'Lightbox background', 'wp-pro-media-widgets' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => 'rgba(0,0,0,0.9)',
 				'alpha'     => true,
 				'separator' => 'before',
 				'conditions' => array(

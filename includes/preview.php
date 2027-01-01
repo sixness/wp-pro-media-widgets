@@ -107,11 +107,8 @@ function wppmw_preview_page( $slug, $style ) {
 	$el->frontend->register_scripts();
 	wppmw_register_assets();
 	$widget = $el->widgets_manager->get_widget_types( wppmw_widget_name( $slug ) );
-	$node   = $widget ? $el->elements_manager->create_element_instance( wppmw_preview_data( $slug, $style ) ) : null;
-	if ( $node ) {
-		ob_start();
-		$node->print_element();
-		$html   = ob_get_clean();
+	if ( $widget ) {
+		// The CSS first: Elementor keeps the list of settings it makes here, with the style settings in it.
 		$sheet  = new class( 0 ) extends \Elementor\Core\Files\CSS\Post {
 			public function add_tree( $node ) {
 				$this->render_styles( $node );
@@ -125,11 +122,20 @@ function wppmw_preview_page( $slug, $style ) {
 		if ( $lean ) {
 			\Elementor\Core\Frontend\Performance::set_use_style_controls( true );
 		}
-		$sheet->add_tree( $node );
+		$mode = $el->breakpoints->get_responsive_control_duplication_mode();
+		$el->breakpoints->set_responsive_control_duplication_mode( 'on' ); // Tablet and mobile values, as in Elementor's own CSS files.
+		$sheet->add_tree( $el->elements_manager->create_element_instance( wppmw_preview_data( $slug, $style ) ) );
+		$el->breakpoints->set_responsive_control_duplication_mode( $mode );
 		if ( $lean ) {
 			\Elementor\Core\Frontend\Performance::set_use_style_controls( false );
 		}
+		if ( 'interactive-map' === $slug ) {
+			$el->frontend->enqueue_font( 'Prata' );
+		}
 		$css    = (string) $sheet->get_stylesheet();
+		ob_start();
+		$el->elements_manager->create_element_instance( wppmw_preview_data( $slug, $style ) )->print_element();
+		$html   = ob_get_clean();
 		$styles = array_merge( $styles, $widget->get_style_depends() );
 		// Sites without Elementor's inline SVG icons draw them with the icon font, which Elementor only adds to its own pages.
 		foreach ( array( 'fas' => 'solid', 'far' => 'regular', 'fab' => 'brands' ) as $class => $font ) {
@@ -148,7 +154,7 @@ function wppmw_preview_page( $slug, $style ) {
 		. '.wppmw-p--gallery-carousel{max-width:920px;margin:auto}'
 		. '.wppmw-p--media-box{max-width:900px;margin:auto}'
 		. '.wppmw-p--justified-carousel{overflow:hidden}'
-		. '.wppmw-p--animated-menu{display:flex;justify-content:flex-end;background:#16302f url(' . esc_url( WPPMW_URL . 'assets/img/demo/3.webp' ) . ') center/cover}'
+		. '.wppmw-p--animated-menu{display:flex;justify-content:flex-end;background:#eef3f2 url(' . esc_url( WPPMW_URL . 'assets/img/demo/3.webp' ) . ') center/cover}'
 		. '@media(max-width:600px){.wppmw-p:not(.wppmw-p--scroll-scenes){padding:20px}}'
 		. $css;
 	?>
@@ -218,14 +224,14 @@ function wppmw_preview_styles( $slug ) {
 			array( 'Wipe up', array( 'effect' => 'wipe' ), 'Background change: Wipe up with the scroll' ),
 		),
 		'interactive-map'    => array(
-			array( 'Numbers, card on the right', array( 'marker_shape' => 'number', 'card_position' => 'right', 'card_skin' => 'notched' ), 'Marker shape: Circle with its number (1, 2, 3…) · Card position: Right of the map · Frame: Notched frame (top & bottom)' ),
-			array( 'Pins, framed card', array( 'marker_shape' => 'pin', 'card_position' => 'left', 'card_skin' => 'framed' ), 'Marker shape: Pin with an icon, or your image · Card position: Left of the map · Frame: Double frame, straight' ),
-			array( 'Photo, map and text', array( 'marker_shape' => 'number', 'card_position' => 'split', 'card_skin' => 'plain' ), 'Marker shape: Circle with its number (1, 2, 3…) · Card position: Text below the map, large image beside · Frame: Plain box' ),
+			array( 'Names on the map', array( 'marker_shape' => 'dot', 'card_position' => 'right', 'gap' => array( 'unit' => 'px', 'size' => 0 ), 'card_bg' => '#FFFFFF' ), 'Marker shape: Dot with a line to its name · Card position: Right of the map · Space between map and card: 0 · Card background: White' ),
+			array( 'Pins, card on the left', array( 'marker_shape' => 'pin', 'card_position' => 'left', 'style1_icon' => array( 'value' => 'fas fa-star', 'library' => 'fa-solid' ) ), 'Marker shape: Pin with an icon, or your image · Card position: Left of the map' ),
+			array( 'Numbers, large photo', array( 'marker_shape' => 'number', 'card_position' => 'split', 'card_width' => array( 'unit' => '%', 'size' => 38 ), 'image_ratio' => '3/4', 'show_nav' => '', 'show_counter' => '' ), 'Marker shape: Circle with its number (1, 2, 3…) · Card position: Text below the map, large image beside · Card column width: 38% · Image ratio: 3/4' ),
 		),
 		'animated-menu'      => array(
 			array( 'Fullscreen', array( 'style' => 'overlay' ), 'Menu opens as: Fullscreen overlay (fade)' ),
 			array( 'Side drawer', array( 'style' => 'drawer-right' ), 'Menu opens as: Side drawer from the right' ),
-			array( 'Circle', array( 'style' => 'circle', 'panel_bg' => '#1D5A55' ), 'Menu opens as: Circle expand (from the button)' ),
+			array( 'Circle', array( 'style' => 'circle', 'panel_bg' => '#DDEFEB' ), 'Menu opens as: Circle expand (from the button)' ),
 			array( 'Glass', array( 'style' => 'blur' ), 'Menu opens as: Blur zoom (glass)' ),
 		),
 	);
@@ -273,19 +279,23 @@ function wppmw_preview_data( $slug, $style = 0 ) {
 					'isInner'  => true,
 					'settings' => array( 'content_width' => 'full', 'min_height' => array( 'unit' => 'vh', 'size' => 100 ), 'flex_justify_content' => 'center', 'flex_align_items' => 'center' ),
 					'elements' => array(
-						array( 'id' => 'demoh0' . $i, 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => $t[1], 'title_color' => '#FFFFFF', 'align' => 'center', 'typography_typography' => 'custom', 'typography_font_size' => array( 'unit' => 'px', 'size' => 48 ), 'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 32 ) ), 'elements' => array() ),
+						array( 'id' => 'demoh0' . $i, 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => $t[1], 'title_color' => '#1F2124', 'align' => 'center', 'typography_typography' => 'custom', 'typography_font_size' => array( 'unit' => 'px', 'size' => 48 ), 'typography_font_size_mobile' => array( 'unit' => 'px', 'size' => 32 ) ), 'elements' => array() ),
 					),
 				);
 			}
 			break;
 		case 'interactive-map':
-			$set = array( 'map_image' => $img( 'map' ), 'map_alt' => 'Sample map', 'note' => '' );
-			foreach ( array( array( 'Beach', 'Soft sand and calm water a few steps from your room.', 3, 47, 35 ), array( 'Sunset Pool', 'The best seat for the end of the day.', 1, 51, 66 ), array( 'Spa', 'Quiet rooms facing the garden.', 4, 33, 34 ), array( 'Garden Walk', 'An easy path under the palm trees.', 6, 80, 62 ) ) as $i => $t ) {
-				$set['markers'][] = array( '_id' => 'demo00' . $i, 'name' => $t[0], 'label' => '', 'text' => $t[1], 'image' => $img( $t[2] ), 'link' => array( 'url' => '' ), 'marker_style' => '1', 'pos_x' => $pct( $t[3] ), 'pos_y' => $pct( $t[4] ) );
+			$type = array();
+			foreach ( array( 'title' => 24, 'count' => 15 ) as $k => $px ) {
+				$type += array( $k . '_typo_typography' => 'custom', $k . '_typo_font_family' => 'Prata', $k . '_typo_font_size' => array( 'unit' => 'px', 'size' => $px ) );
+			}
+			$set = $type + array( 'map_image' => $img( 'map' ), 'map_alt' => 'Map of Sample Bay', 'note' => '' );
+			foreach ( array( array( 'Sunset Beach', '5 minutes on foot', 'Soft sand and calm water, and the best seat for the end of the day.', 3, 66.4, 80.4, 'r' ), array( 'Riverside Café', '10 minutes by bicycle', 'Fresh seafood and cold coconuts where the river turns.', 5, 32.6, 50, 'dl' ), array( 'Palm Garden', '15 minutes by bicycle', 'An easy path under the palm trees.', 6, 43.6, 90.6, 'ur' ), array( 'Spa Village', '3 minutes on foot', 'Quiet rooms facing the garden.', 4, 56.6, 75, 'dl' ), array( 'North Bay Deck', '20 minutes by car', 'A pool with a wide view of the sea.', 1, 62.6, 13.5, 'ul' ) ) as $i => $t ) {
+				$set['markers'][] = array( '_id' => 'demo00' . $i, 'name' => $t[0], 'label' => $t[1], 'text' => $t[2], 'image' => $img( $t[3] ), 'link' => array( 'url' => '' ), 'marker_style' => '1', 'pos_x' => $pct( $t[4] ), 'pos_y' => $pct( $t[5] ), 'name_side' => $t[6] );
 			}
 			break;
 		case 'animated-menu':
-			$set = array( 'menu' => '1', 'toggle_color_closed' => '#FFFFFF', 'toggle_color_open' => '#FFFFFF' );
+			$set = array( 'menu' => '1', 'toggle_color_closed' => '#1F2124', 'toggle_bg_closed' => 'rgba(255,255,255,0.9)' );
 			break;
 	}
 	$styles = wppmw_preview_styles( $slug );
