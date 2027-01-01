@@ -22,6 +22,11 @@ class WPPMW_Masonry_Gallery extends Widget_Base {
 		return esc_html__( 'Masonry Gallery', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'masonry-gallery' );
+	}
+
 	public function get_icon() {
 		return 'eicon-gallery-masonry';
 	}

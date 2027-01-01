@@ -21,6 +21,11 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 		return esc_html__( 'Thumbnail Gallery Carousel', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'gallery-carousel' );
+	}
+
 	public function get_icon() {
 		return 'eicon-slider-push';
 	}

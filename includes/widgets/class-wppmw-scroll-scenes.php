@@ -24,6 +24,11 @@ class WPPMW_Scroll_Scenes extends Widget_Nested_Base {
 		return esc_html__( 'Scroll Scenes', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'scroll-scenes' );
+	}
+
 	public function get_icon() {
 		return 'eicon-parallax';
 	}

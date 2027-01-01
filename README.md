@@ -59,6 +59,9 @@ Updates come from GitHub Releases: "Update now" appears on the Plugins page.
 
 Full settings reference: [readme.txt](readme.txt).
 
+## The WP Pro Widgets page
+wp-admin › **WP Pro Widgets** lists every widget with an on/off switch (off = not offered in the Elementor panel, pages that use it keep it), a preview page with ready styles, and a link to the guide. Cards and categories are in `includes/dashboard.php`, sample content and styles in `includes/preview.php`, pictures in `assets/img/thumbs/{slug}-{style}.webp` (640 × 420).
+
 ## Adding a widget
 
 Class in `includes/widgets/class-wppmw-{slug}.php`, CSS in `assets/css/{slug}.css`, JS in `assets/js/{slug}.js`, then add it to `wppmw_widgets()` in `wp-pro-media-widgets.php`. Shared helpers are in `includes/helpers.php`.

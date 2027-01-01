@@ -24,6 +24,11 @@ class WPPMW_Timeline_Slider extends Widget_Base {
 		return esc_html__( 'Timeline Slider', 'wp-pro-media-widgets' );
 	}
 
+	/** Off in WP Pro Widgets = not offered in the panel; pages that already use it keep it. */
+	public function show_in_panel() {
+		return wppmw_widget_on( 'timeline-slider' );
+	}
+
 	public function get_icon() {
 		return 'eicon-time-line';
 	}
