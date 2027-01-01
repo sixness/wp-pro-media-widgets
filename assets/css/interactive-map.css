@@ -160,6 +160,46 @@
 .wppmw-map__arrow--next { order: 3; }
 .wppmw-map__count { order: 2; min-width: 4em; text-align: center; font-family: Forum, serif; font-size: 16px; line-height: 1; color: rgba(245,245,245,.75); }
 
+/* ---------- Title above the map ---------- */
+.wppmw-map .wppmw-map__heading { margin: 0 0 20px; line-height: 1.3; }
+.wppmw-map:not(.wppmw-map--card-split) > .wppmw-map__heading { grid-column: 1 / -1; margin-bottom: 0; }
+
+/* ---------- Markers: circle with a number ---------- */
+.wppmw-map .wppmw-map__pin--num { aspect-ratio: 1; transform: translate(-50%, -50%); transform-origin: 50% 50%; filter: none; }
+.wppmw-map .wppmw-map__pin--num:hover, .wppmw-map .wppmw-map__pin--num:focus-visible { filter: none; }
+.wppmw-map--hover-lift .wppmw-map__pin--num:hover { transform: translate(-50%, calc(-50% - 3px)); }
+.wppmw-map--hover-grow .wppmw-map__pin--num:hover { transform: translate(-50%, -50%) scale(1.1); }
+.wppmw-map--hover-shadow .wppmw-map__pin--num:hover { filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+.wppmw-map .wppmw-map__num { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: var(--pin); color: var(--ic); font-size: 14px; line-height: 1; transition: background-color var(--wppmw-pin-t) ease, color var(--wppmw-pin-t) ease; }
+.wppmw-map .wppmw-map__pin--num:focus-visible { outline: none; --pin: var(--wppmw-s1-pin-a); --ic: var(--wppmw-s1-ic-a); }
+
+/* ---------- Text below the map, large image beside ---------- */
+.wppmw-map--card-split { grid-template-columns: minmax(0, 1fr) var(--wppmw-map-card-w); }
+.wppmw-map__side { min-width: 0; }
+.wppmw-map--card-split .wppmw-map__card { max-width: none; margin-top: 20px; border-top: 1px solid var(--wppmw-side-line, transparent); }
+.wppmw-map.wppmw-map--card-split .wppmw-map__title { margin: 0; }
+.wppmw-map.wppmw-map--card-split .wppmw-map__text { margin-top: 0; padding-top: 10px; }
+.wppmw-map.wppmw-map--title-upper .wppmw-map__title { text-transform: uppercase !important; }
+.wppmw-map__photos { position: relative; aspect-ratio: var(--wppmw-map-img-r); overflow: hidden; line-height: 0; }
+.wppmw-map__photo { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.wppmw-map__photo.is-active { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; }
+.wppmw-map .wppmw-map__photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; box-shadow: none; transition: transform .3s ease; }
+.wppmw-map--zoom .wppmw-map__photos:hover img { transform: scale(1.1); }
+@media (max-width: 1024px) {
+	.wppmw-map--card-split.wppmw-map--stack-tablet { grid-template-columns: minmax(0, 1fr); }
+	.wppmw-map--card-split.wppmw-map--stack-tablet .wppmw-map__card { max-width: none; }
+	.wppmw-map--stack-tablet.wppmw-map--stack-no-image .wppmw-map__photos { display: none; }
+}
+@media (max-width: 767px) {
+	.wppmw-map--card-split.wppmw-map--stack-mobile { grid-template-columns: minmax(0, 1fr); }
+	.wppmw-map--card-split.wppmw-map--stack-mobile .wppmw-map__card { max-width: none; }
+	.wppmw-map--stack-mobile.wppmw-map--stack-no-image .wppmw-map__photos { display: none; }
+}
+
+/* ---------- Button: text with a line under it ---------- */
+.wppmw-map--btn-line .wppmw-map__btn { padding: 0; border-width: 0 0 1px; }
+.wppmw-map--btn-line .wppmw-map__btn svg { display: none; }
+
 /* ---------- Editor: drag markers ---------- */
 .wppmw-map.is-editing .wppmw-map__pin { cursor: grab; touch-action: none; }
 .wppmw-map.is-editing .wppmw-map__pin.is-dragging { cursor: grabbing; transition: none; z-index: 10; }
@@ -171,5 +211,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wppmw-map__slide, .wppmw-map .wppmw-map__pin { transition: none; }
+	.wppmw-map__slide, .wppmw-map__photo, .wppmw-map .wppmw-map__photo img, .wppmw-map .wppmw-map__num, .wppmw-map .wppmw-map__pin { transition: none; }
 }

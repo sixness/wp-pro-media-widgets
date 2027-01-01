@@ -375,6 +375,20 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 
 		$this->end_controls_section();
 
+		/* ================= Content: Dots ================= */
+		$this->start_controls_section( 'section_dots', array( 'label' => esc_html__( 'Dots', 'wp-pro-media-widgets' ) ) );
+		$this->add_control(
+			'dots',
+			array(
+				'label'        => esc_html__( 'Dots on the large image', 'wp-pro-media-widgets' ),
+				'description'  => esc_html__( 'One per image, at the bottom. Handy when the thumbnails are off, e.g. on a room card.', 'wp-pro-media-widgets' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => '',
+				'return_value' => 'yes',
+			)
+		);
+		$this->end_controls_section();
+
 		/* ================= Content: Thumbnails ================= */
 		$this->start_controls_section( 'section_thumbs', array( 'label' => esc_html__( 'Thumbnails', 'wp-pro-media-widgets' ) ) );
 
@@ -555,6 +569,18 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'arrow_blur',
+			array(
+				'label'       => esc_html__( 'Blur behind the button', 'wp-pro-media-widgets' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
+				'description' => esc_html__( 'Frosted glass look; use it with a see-through background.', 'wp-pro-media-widgets' ),
+				'selectors'   => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-blur: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+
 		$this->start_controls_tabs( 'tabs_arrow' );
 
 		$this->start_controls_tab( 'tab_arrow_normal', array( 'label' => esc_html__( 'Normal', 'wp-pro-media-widgets' ) ) );
@@ -597,6 +623,83 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 
 		$this->end_controls_tabs();
 
+		$this->end_controls_section();
+
+		/* ================= Style: Dots ================= */
+		$this->start_controls_section(
+			'section_style_dots',
+			array(
+				'label'     => esc_html__( 'Dots', 'wp-pro-media-widgets' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => array( 'dots' => 'yes' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_w',
+			array(
+				'label'      => esc_html__( 'Width', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 2, 'max' => 80 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dw: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_h',
+			array(
+				'label'      => esc_html__( 'Height', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 1, 'max' => 40 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dh: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_gap',
+			array(
+				'label'      => esc_html__( 'Space between', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dg: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_offset',
+			array(
+				'label'      => esc_html__( 'Distance from the bottom', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 100 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-do: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'dot_radius',
+			array(
+				'label'      => esc_html__( 'Corner radius', 'wp-pro-media-widgets' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
+				'selectors'  => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dr: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'dot_color',
+			array(
+				'label'     => esc_html__( 'Colour', 'wp-pro-media-widgets' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dc: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'dot_color_active',
+			array(
+				'label'     => esc_html__( 'Colour, current image', 'wp-pro-media-widgets' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .wppmw-gc' => '--wppmw-gc-dca: {{VALUE}};' ),
+			)
+		);
 		$this->end_controls_section();
 
 		/* ================= Style: Thumbnails ================= */
@@ -846,6 +949,18 @@ class WPPMW_Gallery_Carousel extends Widget_Base {
 			}
 			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--prev" aria-label="' . esc_attr__( 'Previous image', 'wp-pro-media-widgets' ) . '">' . ( isset( $prev_float ) ? $prev_float : $prev_icon ) . '</button>'; // phpcs:ignore
 			echo '<button type="button" class="wppmw-gc__arrow wppmw-gc__arrow--next" aria-label="' . esc_attr__( 'Next image', 'wp-pro-media-widgets' ) . '">' . ( isset( $next_float ) ? $next_float : $next_icon ) . '</button>'; // phpcs:ignore
+		}
+		if ( 'yes' === $yes( 'dots' ) && $n > 1 ) {
+			echo '<div class="wppmw-gc__dots">';
+			for ( $i = 0; $i < $n; $i++ ) {
+				printf(
+					'<button type="button" class="wppmw-gc__dot%1$s" aria-label="%2$s"%3$s></button>',
+					0 === $i ? ' is-active' : '',
+					esc_attr( sprintf( /* translators: %d: image number */ __( 'Show image %d', 'wp-pro-media-widgets' ), $i + 1 ) ),
+					0 === $i ? ' aria-current="true"' : ''
+				);
+			}
+			echo '</div>';
 		}
 		echo '</div>';
 

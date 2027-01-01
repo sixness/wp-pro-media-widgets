@@ -5,6 +5,8 @@
    container that wraps on mobile): without this the height is worked out at the thumbnail row's width
    and the next widget overlaps the gallery. max-width:100% keeps it inside the box at final layout. */
 .wppmw-gc::before{content:"";display:block;width:100vw;max-width:100%;height:0;pointer-events:none}
+/* ...but a card in a loop grid must not ask for it, or the card grows past its column */
+.e-loop-item:has(.wppmw-gc){min-width:0}
 
 /* Large image */
 .wppmw-gc__main{position:relative}
@@ -34,6 +36,15 @@
 @media (hover:none){.wppmw-gc[data-arrows="hover"] .wppmw-gc__arrow{opacity:1}}
 .wppmw-gc .wppmw-gc__arrow[disabled]{opacity:.3!important;cursor:default}
 .wppmw-gc .wppmw-gc__arrow:focus-visible,.wppmw-gc .wppmw-gc__thumb:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Blur only when it is set: backdrop-filter and the icon's drop shadow do not mix well otherwise */
+.wppmw-gc .wppmw-gc__arrow{-webkit-backdrop-filter:blur(var(--wppmw-gc-blur,0px));backdrop-filter:blur(var(--wppmw-gc-blur,0px))}
+
+/* Dots on the large image */
+.wppmw-gc__dots{position:absolute;left:0;right:0;bottom:var(--wppmw-gc-do,12px);z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--wppmw-gc-dg,6px);padding:0 12px;pointer-events:none}
+.wppmw-gc .wppmw-gc__dot,.wppmw-gc .wppmw-gc__dot:hover,.wppmw-gc .wppmw-gc__dot:focus,.wppmw-gc .wppmw-gc__dot:active{-webkit-appearance:none;appearance:none;position:relative;display:block;flex:0 0 auto;width:var(--wppmw-gc-dw,8px);height:var(--wppmw-gc-dh,8px);min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:var(--wppmw-gc-dr,50%)!important;box-shadow:none!important;outline:0;background:var(--wppmw-gc-dc,rgba(255,255,255,.5))!important;cursor:pointer;pointer-events:auto;transition:background-color .2s}
+.wppmw-gc .wppmw-gc__dot::before{content:"";position:absolute;inset:-9px calc(var(--wppmw-gc-dg,6px) / -2)}
+.wppmw-gc .wppmw-gc__dot.is-active,.wppmw-gc .wppmw-gc__dot.is-active:hover,.wppmw-gc .wppmw-gc__dot.is-active:focus,.wppmw-gc .wppmw-gc__dot:focus-visible{background:var(--wppmw-gc-dca,#fff)!important}
 
 /* Float: the arrow takes the place of the mouse pointer; each half of the image is the previous / next button */
 @media (hover:hover) and (pointer:fine){

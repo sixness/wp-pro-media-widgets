@@ -14,6 +14,7 @@
 
 		var pins = [].slice.call(root.querySelectorAll('.wppmw-map__pin'));
 		var slides = [].slice.call(root.querySelectorAll('.wppmw-map__slide'));
+		var photos = [].slice.call(root.querySelectorAll('.wppmw-map__photo'));
 		var now = root.querySelector('.wppmw-map__count-now');
 		var n = pins.length;
 		if (!n) return;
@@ -23,6 +24,7 @@
 		var cur = parseInt(root.getAttribute('data-active'), 10) || 0;
 		if (wid && memory[wid] != null && memory[wid] < n) cur = memory[wid];
 
+		var started = false;
 		function show(i) {
 			i = ((i % n) + n) % n;
 			cur = i;
@@ -42,6 +44,14 @@
 					else a.setAttribute('tabindex', '-1');
 				});
 			});
+			photos.forEach(function (f, k) {
+				var on = k === i, img = f.querySelector('img');
+				f.classList.toggle('is-active', on);
+				if (on) f.removeAttribute('aria-hidden');
+				else f.setAttribute('aria-hidden', 'true');
+				if (img && started && img.loading === 'lazy') img.loading = 'eager'; // the visitor is using the map: get the other photos ready
+			});
+			started = true;
 			if (now) now.textContent = String(i + 1);
 		}
 		show(cur);
@@ -155,7 +165,7 @@
 					if (!moved || !pos) return;
 					p.__wppmwDragged = true;
 					var c = container();
-					var item = c && c.repeaters && c.repeaters.markers && c.repeaters.markers.children[k];
+					var item = c && c.repeaters && c.repeaters.markers && c.repeaters.markers.children[parseInt(p.getAttribute('data-k'), 10)];
 					if (!item) return;
 					P.$e.run('document/elements/settings', {
 						container: item,

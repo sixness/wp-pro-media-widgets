@@ -239,6 +239,7 @@ Style
 - Menu button (line width, thickness, space, button size, corners, colours closed / open), Menu panel (background, page shade, drawer width, max height, corners, padding, alignment), Menu items (typography, spacing, normal / hover / current page colours, hover effect, sub-menu), Under the menu (text, button)
 
 Changelog
+1.11.0 – Interactive Map: markers from posts, number markers, text below the map with a large image beside; Thumbnail Gallery Carousel: dots, arrow blur, fix inside loop grids.
 1.10.0 – New widget: Animated Menu (hamburger that morphs to X / arrow; overlay, circle, drawer, sheet, drop-down, curtain or blur; items one by one).
 1.9.0 – New widget: Masonry Gallery (photos with YouTube / Vimeo videos between them, filters, shared lightbox with captions).
 1.8.0 – Thumbnail Gallery Carousel: floating arrows that follow the mouse, and Height per device.
