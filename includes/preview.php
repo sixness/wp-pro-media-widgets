@@ -130,6 +130,13 @@ function wppmw_preview_page( $slug, $style ) {
 		}
 		$css    = (string) $sheet->get_stylesheet();
 		$styles = array_merge( $styles, $widget->get_style_depends() );
+		// Sites without Elementor's inline SVG icons draw them with the icon font, which Elementor only adds to its own pages.
+		foreach ( array( 'fas' => 'solid', 'far' => 'regular', 'fab' => 'brands' ) as $class => $font ) {
+			if ( preg_match( '/class="[^"]*\b' . $class . ' fa-/', $html ) ) {
+				wp_enqueue_style( 'elementor-icons-fa-' . $font );
+				$styles[] = 'elementor-icons-fa-' . $font;
+			}
+		}
 		$js     = $widget->get_script_depends();
 	}
 	\Elementor\Core\Files\CSS\Post::create( $kit_id )->enqueue();

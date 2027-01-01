@@ -78,6 +78,9 @@
 .wppmw-ts .wppmw-ts__arrow:focus-visible{outline:2px solid var(--ts-ac,#fff);outline-offset:3px}
 .wppmw-ts__arrow svg{display:block;width:var(--ts-as,18px);height:auto;max-width:none}
 .wppmw-ts__arrow .wppmw-ico--line{width:calc(var(--ts-as,18px) * 1.3)}
+/* "Arrow in a circle": the button is the circle already, so the icon's own circle stays out */
+.wppmw-ts__arrow .wppmw-ico circle{display:none}
+.wppmw-ts__arrow .wppmw-ico:has(circle){width:calc(var(--ts-as,18px) * 1.7)}
 /* one-colour custom SVGs follow the arrow colour */
 .wppmw-ts__arrow svg:not(.wppmw-ico) [fill]:not([fill="none"]),.wppmw-ts__arrow svg:not(.wppmw-ico)[fill]:not([fill="none"]),.wppmw-ts__arrow svg:not(.wppmw-ico):not([fill]) path:not([fill]):not([stroke]){fill:currentColor}
 .wppmw-ts__arrow svg:not(.wppmw-ico) [stroke]:not([stroke="none"]){stroke:currentColor}

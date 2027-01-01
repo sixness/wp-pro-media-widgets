@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1 — 2027-01-01
+- Fix: icons from the icon library were missing in the previews on sites that don't use Elementor's inline SVG icons.
+- Fix: Timeline Slider › Arrow icon › Arrow in a circle showed two circles, one inside the other.
+
 ## 1.13.0 — 2027-01-01
 - Details links open the widget's own page on WP Pro (wpprodesign.com/widgets/…).
 - Shortcode **[wppmw_demo widget="media-box"]** puts the live demo of a widget on a normal page, and **[wppmw_cards]** lists the widgets as cards. Both are made for the WP Pro guide pages.
